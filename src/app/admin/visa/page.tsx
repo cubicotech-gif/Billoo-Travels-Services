@@ -11,7 +11,9 @@ import {
   flagUrl,
   money as fmtMoney,
   usd,
+  type DocGroup,
   type VisaCountry,
+  type VisaRoute,
   type VisaKind,
   type VisaType,
 } from "@/lib/visa";
@@ -50,6 +52,40 @@ const statusTone: Record<string, string> = {
 
 const field = "w-full px-3 py-2 rounded-lg border border-slate-200 text-[13px] outline-none focus:border-[#4DA3E8]";
 const lbl = "block text-[11px] font-semibold text-slate-500 mb-1";
+
+// Grouped checklist as editable text:  "## Group"  then  "- Document :: detail"
+function docsToText(groups: DocGroup[]) {
+  return groups.map((g) => `## ${g.group}\n` + g.items.map((i) => `- ${i.name}${i.detail ? ` :: ${i.detail}` : ""}`).join("\n")).join("\n\n");
+}
+function textToDocs(text: string): DocGroup[] {
+  const out: DocGroup[] = [];
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("##")) {
+      out.push({ group: line.replace(/^#+\s*/, ""), items: [] });
+      continue;
+    }
+    if (!out.length) out.push({ group: "Documents", items: [] });
+    const [name, ...rest] = line.replace(/^[-*•]\s*/, "").split(" :: ");
+    const detail = rest.join(" :: ").trim();
+    out[out.length - 1].items.push(detail ? { name: name.trim(), detail } : { name: name.trim() });
+  }
+  return out.filter((g) => g.items.length);
+}
+function parseRoutes(text: string): VisaRoute[] {
+  if (!text.trim()) return [];
+  const v = JSON.parse(text);
+  if (!Array.isArray(v)) throw new Error("Routes must be a JSON list [ … ]");
+  v.forEach((r, i) => {
+    if (!r || typeof r.name !== "string" || typeof r.id !== "string") throw new Error(`Route ${i + 1}: needs "id" and "name"`);
+    if (!Array.isArray(r.requiresAny)) r.requiresAny = [];
+    if (!Array.isArray(r.conditions)) r.conditions = [];
+    if (r.fee === undefined) r.fee = null;
+  });
+  if (v.length && v.filter((r) => r.main).length !== 1) throw new Error('Exactly one route needs "main": true');
+  return v as VisaRoute[];
+}
 
 function waLink(phone: string, text: string) {
   let digits = phone.replace(/\D/g, "");
@@ -274,6 +310,17 @@ function Countries() {
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [docsText, setDocsText] = useState("");
+  const [routesText, setRoutesText] = useState("");
+
+  // load a country into the editor (also fills the free-text editors)
+  function open(c: VisaCountry, fresh: boolean) {
+    setEdit(c);
+    setIsNew(fresh);
+    setMsg(null);
+    setDocsText(docsToText(c.docGroups || []));
+    setRoutesText(c.routes?.length ? JSON.stringify(c.routes, null, 2) : "");
+  }
 
   useEffect(() => {
     fetch("/api/visa/countries?all=1")
@@ -290,12 +337,19 @@ function Countries() {
 
   async function save() {
     if (!edit) return;
+    let full: VisaCountry;
+    try {
+      full = { ...edit, docGroups: textToDocs(docsText), routes: parseRoutes(routesText) };
+    } catch (e) {
+      setMsg({ ok: false, text: e instanceof Error ? e.message : "Routes JSON is invalid" });
+      return;
+    }
     setSaving(true);
     setMsg(null);
     const res = await fetch("/api/visa/countries", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug: edit.slug, data: clean(edit) }),
+      body: JSON.stringify({ slug: full.slug, data: clean(full) }),
     });
     const d = await res.json();
     setSaving(false);
@@ -303,7 +357,7 @@ function Countries() {
       setMsg({ ok: false, text: d.error || "Save failed" });
       return;
     }
-    const saved = clean(edit);
+    const saved = clean(full);
     setEdit(saved);
     setList((l) => {
       const i = l.findIndex((c) => c.slug === saved.slug);
@@ -342,9 +396,7 @@ function Countries() {
             <input className={field} placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
             <button
               onClick={() => {
-                setIsNew(true);
-                setMsg(null);
-                setEdit({ ...VISA_SEED_DEFAULTS, slug: "", name: "", sort: (list.length + 1) * 10 });
+                open({ ...VISA_SEED_DEFAULTS, slug: "", name: "", sort: (list.length + 1) * 10 }, true);
               }}
               className="shrink-0 px-3 rounded-lg bg-[#4DA3E8] text-white text-[12px] font-semibold border-none cursor-pointer"
             >
@@ -358,9 +410,7 @@ function Countries() {
                 <li key={c.slug}>
                   <button
                     onClick={() => {
-                      setEdit(JSON.parse(JSON.stringify(c)));
-                      setIsNew(false);
-                      setMsg(null);
+                      open(JSON.parse(JSON.stringify(c)), false);
                     }}
                     className={`w-full flex items-center gap-3 px-4 py-2.5 text-left border-none cursor-pointer border-b border-slate-50 ${edit?.slug === c.slug ? "bg-[#EBF5FF]" : "bg-white hover:bg-slate-50"}`}
                   >
@@ -520,9 +570,24 @@ function Countries() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="lg:col-span-2">
+                  <label className={lbl}>
+                    Documents checklist — start a group with <code>## Group name</code>, then one document per line as{" "}
+                    <code>- Document :: details</code>
+                  </label>
+                  <textarea rows={14} className={`${field} font-mono text-[12px]`} value={docsText} onChange={(e) => setDocsText(e.target.value)} />
+                </div>
+                <div className="lg:col-span-2">
+                  <label className={lbl}>
+                    Ways in (routes) — JSON. One route has <code>&quot;main&quot;: true</code>. <code>requiresAny</code> codes: US_VISA,
+                    UK_VISA, SCHENGEN_VISA, CANADA_VISA, AUSTRALIA_VISA, NZ_VISA, JAPAN_VISA, IRELAND_VISA, GCC_RESIDENCE,
+                    US_UK_EU_RESIDENCE. Leave empty for a single standard route.
+                  </label>
+                  <textarea rows={12} className={`${field} font-mono text-[12px]`} value={routesText} onChange={(e) => setRoutesText(e.target.value)} />
+                </div>
                 <div>
-                  <label className={lbl}>Required documents (one per line — empty uses a generic list)</label>
-                  <textarea rows={8} className={field} value={edit.documents.join("\n")} onChange={(e) => upd({ documents: lines(e.target.value) })} />
+                  <label className={lbl}>Fallback documents (one per line — used only if the checklist above is empty)</label>
+                  <textarea rows={6} className={field} value={edit.documents.join("\n")} onChange={(e) => upd({ documents: lines(e.target.value) })} />
                 </div>
                 <div>
                   <label className={lbl}>Important notes (one per line — shown in a yellow box)</label>

@@ -50,7 +50,7 @@ export default async function VisaCountryPage({ params }: { params: { slug: stri
   return (
     <>
       <Script id={`schema-visa-${country.slug}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <VisaCountryView country={country} related={related} rates={rates} />
+      <VisaCountryView country={country} related={related.map((r) => ({ ...r, docGroups: [], typeExtras: {}, documents: [], notes: [], sources: [] }))} rates={rates} />
     </>
   );
 }

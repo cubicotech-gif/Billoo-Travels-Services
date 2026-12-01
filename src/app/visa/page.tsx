@@ -3,7 +3,7 @@ import Script from "next/script";
 import VisaLanding from "@/components/visa/VisaLanding";
 import { getRates, getVisaCountries } from "@/lib/visaServer";
 import { SITE } from "@/lib/seo";
-import { VISA_BRAND, VISA_FAQ } from "@/lib/visa";
+import { VISA_BRAND, VISA_FAQ, type VisaCountry } from "@/lib/visa";
 
 export const revalidate = 300;
 
@@ -36,12 +36,26 @@ const faqSchema = {
   mainEntity: VISA_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
+// The landing grid only needs prices and route eligibility — drop checklists etc. to keep the page light.
+function lite(c: VisaCountry): VisaCountry {
+  return {
+    ...c,
+    documents: [],
+    docGroups: [],
+    typeExtras: {},
+    notes: [],
+    sources: [],
+    types: c.types.map((t) => ({ name: t.name, purpose: "", fee: t.fee })),
+    routes: c.routes.map((r) => ({ id: r.id, name: r.name, main: r.main, kind: r.kind, summary: "", requiresAny: r.requiresAny, conditions: [], fee: r.fee })),
+  };
+}
+
 export default async function VisaPage() {
   const [countries, rates] = await Promise.all([getVisaCountries(), getRates()]);
   return (
     <>
       <Script id="schema-visa-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <VisaLanding countries={countries} rates={rates} />
+      <VisaLanding countries={countries.map(lite)} rates={rates} />
     </>
   );
 }

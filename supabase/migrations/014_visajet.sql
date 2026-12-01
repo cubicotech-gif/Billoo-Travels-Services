@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS visa_applications (
   country_slug  TEXT NOT NULL,
   country_name  TEXT NOT NULL,
   visa_type     TEXT NOT NULL,
+  route         TEXT NOT NULL DEFAULT 'standard',  -- standard, or a conditional route id (e.g. evisa-with-us-uk-visa)
   speed         TEXT NOT NULL DEFAULT 'standard',
   nationality   TEXT,
   full_name     TEXT NOT NULL,
@@ -37,6 +38,8 @@ CREATE TABLE IF NOT EXISTS visa_applications (
   admin_notes   TEXT,
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE visa_applications ADD COLUMN IF NOT EXISTS route TEXT NOT NULL DEFAULT 'standard';
 
 CREATE INDEX IF NOT EXISTS visa_applications_created_idx ON visa_applications (created_at DESC);
 
