@@ -1,4 +1,4 @@
-import type { VisaKind, VisaType } from "@/lib/visa";
+import type { DocGroup, DocItem, VisaKind, VisaRoute, VisaType } from "@/lib/visa";
 
 // Researched from official government / embassy / official visa-partner
 // sources in December 2026 — see `sources` on each entry. Admin edits
@@ -12,6 +12,9 @@ export interface VisaResearch {
   notes: string[];
   sources: string[];
   checkedOn: string;
+  routes?: VisaRoute[];
+  docGroups?: DocGroup[];
+  typeExtras?: Record<string, DocItem[]>;
 }
 
 export const VISA_RESEARCH: VisaResearch[] = [
@@ -2233,9 +2236,278 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/business-visitor-stream",
       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771",
       "https://www.legislation.gov.au/F2026L00874/asmade/2026-06-30/text/original/pdf",
-      "https://pakistan.embassy.gov.au/islm/Visas_and_Migration.html"
+      "https://pakistan.embassy.gov.au/islm/Visas_and_Migration.html",
+      "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771/travellers-eligible-to-transit-without-visa",
+      "https://immi.homeaffairs.gov.au/help-support/meeting-our-requirements/health/what-health-examinations-you-need"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "visitor-600-online",
+        "name": "Visitor visa (subclass 600) via ImmiAccount",
+        "kind": "eVisa",
+        "summary": "Pakistani passport holders must get a Visitor visa (subclass 600) before travelling. You apply online and the visa is linked to your passport digitally, with no label. Pakistanis cannot use the ETA or eVisitor.",
+        "requiresAny": [],
+        "conditions": [
+          "Must be outside Australia when applying and when the visa is decided",
+          "Biometrics or health examinations may be requested after lodging"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the fee for each visa type (Tourist, Sponsored Family or Business Visitor stream).",
+        "stay": "Usually 3 months; up to 12 months in some cases",
+        "validity": "Set on the grant letter",
+        "processing": "Varies; see the Home Affairs processing time guide tool",
+        "howToApply": "Create an ImmiAccount, fill in the online form for the right stream, upload colour scans of all documents and pay the fee. If asked, give biometrics at an Australian Biometrics Collection Centre run by VFS Global in Pakistan (Islamabad, Karachi, Lahore)."
+      },
+      {
+        "id": "transit-771",
+        "name": "Transit visa (subclass 771)",
+        "kind": "eVisa",
+        "summary": "A free visa for passing through Australia on the way to another country within 72 hours. Pakistanis are not on Australia's 'transit without a visa' (TWOV) list, so they need this visa (or another Australian visa) even for a short connection.",
+        "requiresAny": [],
+        "conditions": [
+          "Confirmed booking out of Australia to a third country within 72 hours of arrival",
+          "Proof you can enter the next country (e.g. its visa)",
+          "Not needed if you already hold another valid Australian visa, such as a Visitor visa"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "AUD"
+        },
+        "feeNote": "Free. Getting a Transit visa can cancel another Australian visa you hold.",
+        "stay": "No longer than 72 hours",
+        "validity": "For the transit journey",
+        "processing": "See the Home Affairs processing time guide tool",
+        "howToApply": "Apply through ImmiAccount (or as Home Affairs directs) with certified copies of your passport and CNIC, a passport photo, and your onward booking.",
+        "documents": [
+          {
+            "name": "Passport copy",
+            "detail": "Certified copy of the passport pages showing your photo, personal details, and issue and expiry dates"
+          },
+          {
+            "name": "CNIC",
+            "detail": "Certified copy of the national identity card, both sides"
+          },
+          {
+            "name": "Photo",
+            "detail": "One recent passport-size photo of your full face against a plain background"
+          },
+          {
+            "name": "Onward booking",
+            "detail": "Confirmed ticket from Australia to another country within 72 hours of arrival"
+          },
+          {
+            "name": "Entry permission for next country",
+            "detail": "Visa or other entry authority for your destination"
+          },
+          {
+            "name": "Travel plans",
+            "detail": "Your plans while in Australia"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Current passport",
+            "detail": "Colour scan of the pages showing your photo, personal details, and issue and expiry dates. If you are getting a new passport, get it before you apply, because the visa is linked to the passport number."
+          },
+          {
+            "name": "CNIC",
+            "detail": "Colour scan of your Pakistani national identity card, front and back."
+          },
+          {
+            "name": "Change of name proof (if applicable)",
+            "detail": "Nikah nama or marriage certificate, divorce papers, or other documents showing other names you have been known by."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application in ImmiAccount",
+            "detail": "Fill in the online form for the right stream. Each family member, including children on a parent's passport, needs a separate application; family applications can be submitted together."
+          },
+          {
+            "name": "Biometrics (if requested)",
+            "detail": "Home Affairs will tell you if you need to give a photo and fingerprints. In Pakistan this is done at Australian Biometrics Collection Centres run by VFS Global."
+          },
+          {
+            "name": "Document scans",
+            "detail": "Colour scans or photos of every document, clear and legible. Save a multi-page document as one file."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Itemised personal bank statements covering a 3-month period, showing you can pay for your stay and your departure from Australia. Home Affairs sets no minimum balance."
+          },
+          {
+            "name": "Other financial evidence",
+            "detail": "As applicable: pay slips, audited accounts, tax records (e.g. FBR returns), term deposits, credit card statements."
+          },
+          {
+            "name": "Sponsor's funds (if someone else pays)",
+            "detail": "If a relative or friend in Australia will pay for your stay, include proof of their funds with their invitation letter."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer leave letter",
+            "detail": "Letter from your employer saying you are expected to return to your job after the trip."
+          },
+          {
+            "name": "Business owners",
+            "detail": "Business registration documents and audited accounts or tax records showing the business is active."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof that you are enrolled at a school, college or university in Pakistan."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Itinerary / plans in Australia",
+            "detail": "Description of what you plan to do in Australia and for how long. Home Affairs warns not to make travel arrangements until the visa is granted in writing."
+          },
+          {
+            "name": "Ties to Pakistan",
+            "detail": "Proof of immediate family in Pakistan, property or other major assets, and that you can return home."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter",
+            "detail": "Letter from your relative or friend in Australia stating your relationship, the purpose and length of your visit, and whether you will stay with them."
+          },
+          {
+            "name": "Host's proof of funds",
+            "detail": "Needed if the host is paying for your stay."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Birth certificate",
+            "detail": "Copy of the birth certificate naming both parents (NADRA CRC or birth certificate). If not available: family book, government ID or a court-issued identity document."
+          },
+          {
+            "name": "Form 1229 or statutory declaration",
+            "detail": "Consent from every person with the legal right to decide where the child lives who is not travelling with the child, plus a copy of an ID with their signature and photo (passport or driving licence)."
+          },
+          {
+            "name": "Form 1257 Undertaking declaration",
+            "detail": "Needed if the child will not stay with a relative or legal guardian; signed by the person the child will stay with."
+          },
+          {
+            "name": "Guardianship / custody papers",
+            "detail": "Adoption papers or court orders if someone other than the biological parents has legal guardianship."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "English translations",
+            "detail": "All Urdu or other non-English documents need English translations, uploaded together with the originals. Translators outside Australia need not be accredited, but each translation must give, in English, the translator's full name, address, phone number, and qualifications and experience. Certification is not needed unless requested."
+          },
+          {
+            "name": "Health examinations (if required)",
+            "detail": "Done through an approved panel physician, before you apply or when asked. For a temporary visa stay of 6 months or more, applicants from higher-TB-risk countries generally need a medical examination, a chest X-ray (age 11+) and serum creatinine/eGFR (age 15+). Shorter stays generally need none unless special circumstances apply."
+          },
+          {
+            "name": "Character documents",
+            "detail": "Military service record or discharge papers, if applicable. A police certificate only if Home Affairs asks."
+          },
+          {
+            "name": "Form 956 / 956A (if using an agent)",
+            "detail": "Needed if a registered migration agent gives immigration assistance (Form 956) or someone receives correspondence for you (Form 956A)."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visitor visa (subclass 600) – Tourist stream (apply outside Australia)": [
+        {
+          "name": "Longer stay request (if applicable)",
+          "detail": "If you ask for a longer visa (e.g. a parent or step-parent of an Australian citizen or PR), explain why and give proof such as your child's citizenship or PR evidence."
+        }
+      ],
+      "Visitor visa (subclass 600) – Sponsored Family stream": [
+        {
+          "name": "Form 1149 (sponsorship)",
+          "detail": "The Australian sponsor completes Form 1149 'Application for sponsorship for Sponsored Family Visitors'; attach a copy to the application."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "Documents that together prove the relationship between each applicant and the sponsor, e.g. birth certificates, passport pages showing parents' names, family register (NADRA FRC), marriage certificates. For an aunt, for example, you need birth certificates for yourself, your parent and the aunt."
+        },
+        {
+          "name": "Sponsor's status",
+          "detail": "Proof that the sponsor is an eligible Australian citizen or permanent resident."
+        },
+        {
+          "name": "Security bond (if requested)",
+          "detail": "Home Affairs may ask the sponsor to pay a security bond."
+        }
+      ],
+      "Visitor visa (subclass 600) – Business Visitor stream": [
+        {
+          "name": "Business purpose evidence",
+          "detail": "Invitation from the host organisation and/or conference registration details, plus details of your Australian business contacts."
+        },
+        {
+          "name": "Employer letter",
+          "detail": "Letter from your employer explaining why you are visiting Australia."
+        },
+        {
+          "name": "Proof of employment and qualifications",
+          "detail": "Proof of your current employment and professional qualifications."
+        },
+        {
+          "name": "Company activity",
+          "detail": "Evidence your company is an active business, such as an annual report, and evidence of prior contact with Australian businesses."
+        }
+      ],
+      "Transit visa (subclass 771)": [
+        {
+          "name": "Certified passport and CNIC copies",
+          "detail": "Certified copies of passport bio and issue/expiry pages and CNIC (both sides)."
+        },
+        {
+          "name": "Photo",
+          "detail": "One recent passport-size photo, full face, plain background."
+        },
+        {
+          "name": "Onward ticket within 72 hours",
+          "detail": "Confirmed booking out of Australia within 72 hours of arrival."
+        },
+        {
+          "name": "Destination visa",
+          "detail": "Visa or other entry authority for the next country."
+        }
+      ]
+    }
   },
   {
     "slug": "new-zealand",
@@ -2323,9 +2595,265 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.immigration.govt.nz/assets/inz/documents/forms-and-guides/Fees-Guide-INZ-1028.pdf",
       "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/fees-processing-times-and-refunds/how-much-visa-applications-cost-and-when-to-pay/",
       "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/fees-processing-times-and-refunds/paying-the-international-visitor-levy/",
-      "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/transit-visa-waiver-country"
+      "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/transit-visa-waiver-country",
+      "https://immigration.govt.nz/new-zealand-visas/visas/visa/nzeta",
+      "https://www.immigration.govt.nz/visit/transiting-through-new-zealand/transit-visa-waiver-countries-and-territories/",
+      "https://www.immigration.govt.nz/new-zealand-visas/preparing-a-visa-application/your-journey-to-new-zealand/before-you-travel-to-new-zealand/transit-passengers",
+      "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/tools-and-information/acceptable-photos",
+      "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/applying-online/uploading-documents-and-photos/fixing-errors-when-uploading-a-photo"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "visitor-visa-online",
+        "name": "Visitor visa applied for online with Immigration New Zealand",
+        "kind": "eVisa",
+        "summary": "Pakistanis are not visa-waiver nationals and cannot visit on an NZeTA. They must get a visa online from Immigration New Zealand (INZ) before travelling. The approved visa arrives by email as an eVisa.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport valid at least 3 months beyond your planned departure from New Zealand",
+          "Funds of at least NZD 1,000 per month of stay (NZD 400 per month if accommodation is prepaid), or an acceptable sponsor"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the fee for each visa type.",
+        "stay": "Depends on the visa type",
+        "validity": "Starts from the date of entry (offshore applicants)",
+        "processing": "Visitor Visa: 80% within 2.5 weeks; Business Visitor: 80% within 1 week; Parent and Grandparent: 80% within 3 months",
+        "howToApply": "Create an account at apply.immigration.govt.nz, fill in the form, upload documents and a digital photo, and pay online. There are no passport submissions or embassy visits."
+      },
+      {
+        "id": "nzeta-transit-australia",
+        "name": "Transit through Auckland to or from Australia with an NZeTA",
+        "kind": "ETA",
+        "summary": "Travellers of any nationality passing through Auckland Airport on the way to or from Australia can transit on an NZeTA instead of a Transit Visa. Going to Australia, you must hold a current Australian visa.",
+        "requiresAny": [
+          "AUSTRALIA_VISA"
+        ],
+        "conditions": [
+          "Only at Auckland International Airport; stay in the transit area for less than 24 hours",
+          "Travelling to Australia: must hold a current visa from the Australian government that allows entry to Australia",
+          "Travelling from Australia: allowed for any nationality, including journeys that began outside Australia",
+          "Cannot leave the transit area or collect bags; must meet INZ good character requirements"
+        ],
+        "fee": {
+          "amount": 17,
+          "currency": "NZD"
+        },
+        "feeNote": "From NZD 17 through the official NZeTA app; costs more on the website. Transit passengers do not pay the International Visitor Levy (IVL).",
+        "stay": "Under 24 hours, airside only",
+        "validity": "NZeTA valid for 2 years",
+        "processing": "Apply at least 72 hours before travel",
+        "howToApply": "Request an NZeTA through the official NZeTA app or the INZ website before departure.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid passport"
+          },
+          {
+            "name": "Australian visa",
+            "detail": "Current Australian visa when travelling to Australia"
+          },
+          {
+            "name": "Photo",
+            "detail": "Facial photo meeting INZ requirements (taken in the app)"
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed onward flight leaving Auckland within 24 hours"
+          }
+        ]
+      },
+      {
+        "id": "transit-visa",
+        "name": "Transit Visa (Auckland)",
+        "kind": "eVisa",
+        "summary": "Pakistan is not on the transit visa waiver list. A Pakistani connecting through Auckland to anywhere other than Australia needs a Transit Visa unless they already hold a valid NZ visa.",
+        "requiresAny": [],
+        "conditions": [
+          "Auckland International Airport only, up to 24 hours, staying in the transit area",
+          "Fully paid onward ticket and proof you can enter the destination country"
+        ],
+        "fee": null,
+        "feeNote": "See the Transit Visa type fee.",
+        "stay": "Up to 24 hours",
+        "validity": "As shown on the visa",
+        "processing": "80% within 3 days",
+        "howToApply": "Apply online with INZ before travel."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport scan",
+            "detail": "High-quality scan of the passport details page, uploaded separately, plus scans of pages with visas or entry/exit stamps. The passport must be valid at least 3 months after your planned departure from NZ."
+          },
+          {
+            "name": "Identity details",
+            "detail": "Enter your name and identity details exactly as in the passport. INZ warns that mistakes cause delays or refusal."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application",
+            "detail": "Filled in and paid at apply.immigration.govt.nz."
+          },
+          {
+            "name": "Digital photo",
+            "detail": "One acceptable photo: JPG/JPEG in portrait 3:4, about 900x1200 to 2250x3000 pixels, about 500 KB to 3 MB, taken in the last 6 months, plain background, natural and unedited (no filters, beautification or AI editing)."
+          },
+          {
+            "name": "Form INZ 1205 (if including family)",
+            "detail": "Additional Dependants form for a partner or dependent children (19 or younger), plus a letter listing each person's details."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Proof of funds",
+            "detail": "At least NZD 1,000 for each month of stay, or NZD 400 a month if accommodation is prepaid. Bank or credit card statements must show the account holder's name (yours), the bank's name and the currency."
+          },
+          {
+            "name": "Funds for the ticket out",
+            "detail": "If you have no ticket, money to buy one, kept separate from your living funds."
+          },
+          {
+            "name": "Sponsorship (alternative)",
+            "detail": "Sponsorship Form for Temporary Entry (INZ 1025) from an acceptable NZ sponsor, with the sponsor's sharing ID and supporting documents such as bank statements or pay slips."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Ties to Pakistan",
+            "detail": "Evidence that you are a genuine visitor who will leave at the end of the stay, e.g. an employer letter confirming your job and leave, business registration, or proof of study."
+          },
+          {
+            "name": "Remote work note",
+            "detail": "Visitor visas do not allow work for NZ employers. Remote work for an overseas employer or client is allowed."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Onward or return ticket",
+            "detail": "Ticket out of NZ, or proof of funds to buy one, or a sponsor's agreement to pay. INZ advises avoiding non-refundable bookings until the visa is approved."
+          },
+          {
+            "name": "Plans in NZ",
+            "detail": "Itinerary and accommodation details, or an invitation from family or friends."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation",
+            "detail": "Letter from the family member or friend you are visiting, with their NZ status."
+          },
+          {
+            "name": "INZ 1025 (if sponsored)",
+            "detail": "The sponsor's signed sponsorship form; the sponsor covers accommodation, living costs and the cost of leaving NZ."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Relationship and identity documents",
+            "detail": "For dependent children included in the application: proof of relationship (e.g. birth certificate or NADRA FRC), identity documents and photos."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Chest X-ray / medical (if required)",
+            "detail": "Pakistan is not a low-TB-incidence country, so a chest X-ray is generally needed for stays over 6 months. Most visits under 12 months do not need a medical certificate. Evidence must be under 3 months old when INZ receives it, done by an INZ panel physician."
+          },
+          {
+            "name": "Police certificates (if required)",
+            "detail": "Needed if you are 17 or older and your total time in NZ will reach 24 months, or if INZ asks. Must be under 6 months old when you apply."
+          },
+          {
+            "name": "English translations",
+            "detail": "Certified English translations of all non-English documents, from a translator meeting INZ requirements, together with scans of the originals."
+          },
+          {
+            "name": "NZ Traveller Declaration",
+            "detail": "Everyone travelling to NZ completes the NZTD; for air travel it can be submitted from 24 hours before the journey."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visitor Visa": [
+        {
+          "name": "Multiple-entry eligibility",
+          "detail": "For a multiple-entry visa you must have been outside NZ for at least 9 of the 18 months before applying. It allows up to 6 months in each 12-month period."
+        }
+      ],
+      "Business Visitor Visa": [
+        {
+          "name": "Business purpose letter",
+          "detail": "Letter from your employer and/or the NZ business confirming your employment and the business purpose of the visit (e.g. meetings, trade mission, buying or selling, negotiating a business setup)."
+        },
+        {
+          "name": "Financial support letter",
+          "detail": "If your employer or government pays for the trip, a letter confirming that support."
+        }
+      ],
+      "Parent and Grandparent Visitor Visa": [
+        {
+          "name": "INZ 1025 sponsorship form",
+          "detail": "Signed by your child or grandchild (or the grandchild's parent) who is an NZ citizen or resident and is not sponsoring anyone else."
+        },
+        {
+          "name": "Sponsor's status",
+          "detail": "Certified copy of the sponsor's NZ passport, birth certificate, citizenship certificate, NZ Resident Visa or Australian passport."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "Birth certificates, adoption papers or household/family registration papers linking you to the sponsor (and to the grandchild if the sponsor is the grandchild's parent)."
+        },
+        {
+          "name": "Chest X-ray and medical examination",
+          "detail": "Required unless you gave INZ medical certificates in the last 36 months; under 3 months old when received."
+        },
+        {
+          "name": "Health insurance",
+          "detail": "INZ recommends full medical insurance for the whole stay; you or your sponsor pay any healthcare costs."
+        }
+      ],
+      "Transit Visa": [
+        {
+          "name": "Onward ticket and itinerary",
+          "detail": "Fully paid onward ticket and a confirmed itinerary from the travel agent or airline showing arrival and departure times."
+        },
+        {
+          "name": "Destination entry proof",
+          "detail": "Evidence you can enter the destination country (e.g. its visa)."
+        },
+        {
+          "name": "Purpose statement",
+          "detail": "A written statement explaining the purpose of travel to your destination."
+        }
+      ]
+    }
   },
   {
     "slug": "south-africa",
@@ -2406,9 +2934,239 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/index.html",
       "https://www.vfsglobal.com/one-pager/southafrica/pakistan/english/pdf/CheckList_VisitorsVisa_Ver01.pdf",
       "https://www.gov.za/news/speeches/minister-leon-schreiber-launch-south-africa%E2%80%99s-electronic-travel-authorisation-12-aug",
-      "https://visasnews.com/en/south-africa-eta-expands-to-53-countries-ahead-of-e-visa-shutdown/"
+      "https://visasnews.com/en/south-africa-eta-expands-to-53-countries-ahead-of-e-visa-shutdown/",
+      "https://dirco.gov.za/paris/wp-content/uploads/sites/6/2024/12/COUNTRIES-EXEMPT-FROM-VISAS.pdf",
+      "https://www.fragomen.com/insights/south-africa-transit-visa-requirement-for-bangladesh-and-pakistan-passport-holders-implemented.html",
+      "https://eta.dha.gov.za/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "vfs-visitor-visa",
+        "name": "Visitor's visa via VFS Global (South African High Commission, Islamabad)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis need a visa before travel; South Africa has no visa on arrival for them. You apply in person at VFS Global with a paper application form and original passport, and the High Commission decides.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply in person; no fixed flight tickets until the visa is granted",
+          "Prepay the USD 50 VFS service fee online to get an appointment"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa type fee (PKR 5,300 at VFS Pakistan, plus a USD 50 VFS service fee).",
+        "stay": "Up to 90 days",
+        "validity": "As endorsed on the visa label",
+        "processing": "Minimum 10 calendar days",
+        "howToApply": "Book and prepay an appointment on the VFS Global South Africa–Pakistan site, then submit the hand-signed DHA-84 form, original passport and documents in person. Pakistanis living in the GCC, UK, US or EU normally apply through the South African mission or its VFS centre in their country of residence."
+      },
+      {
+        "id": "transit-visa",
+        "name": "Transit visa (required even for connections)",
+        "kind": "Embassy visa",
+        "summary": "Since 1 August 2022 South Africa requires ordinary Pakistani passport holders passing through to another country to hold a transit or port-of-entry visa. The exemption that used to apply was withdrawn.",
+        "requiresAny": [],
+        "conditions": [
+          "Onward ticket and proof you can enter the destination country"
+        ],
+        "fee": null,
+        "feeNote": "See the Transit visa type fee.",
+        "stay": "Transit only",
+        "validity": "For the transit journey",
+        "processing": "Minimum 10 calendar days",
+        "howToApply": "Apply through VFS Global in Pakistan in the same way as a visitor's visa."
+      },
+      {
+        "id": "eta-unconfirmed",
+        "name": "Electronic Travel Authorisation (ETA) – UNCONFIRMED for Pakistan",
+        "kind": "ETA",
+        "summary": "South Africa launched an online ETA (eta.dha.gov.za) on 12 August 2026. Secondary reports say it was extended to Pakistan in late 2026. No official Home Affairs or High Commission page confirms that Pakistanis can use it, so treat it as unconfirmed and check the portal before relying on it.",
+        "requiresAny": [],
+        "conditions": [
+          "UNCONFIRMED: eligibility for Pakistani passports is not shown publicly on the official portal; the portal rejects non-eligible passports at the start of the application",
+          "Applied for online with a passport scan and a live selfie"
+        ],
+        "fee": null,
+        "feeNote": "Home Affairs set an ETA electronic processing fee of R500 from 17 August 2026. Secondary reports say it is charged on top of the R425 visa tariff; this is not confirmed for Pakistan.",
+        "stay": "Not confirmed",
+        "validity": "Not confirmed",
+        "processing": "Not confirmed",
+        "howToApply": "Only via the official portal eta.dha.gov.za, if it accepts your Pakistani passport. Otherwise use VFS."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid at least 6 months (High Commission checklist) and at least 30 days beyond the intended stay (DHA rule), with at least two unused visa pages."
+          },
+          {
+            "name": "Passport bio-page copy and CNIC",
+            "detail": "Copy of the passport bio page and your CNIC (birth certificate for a minor)."
+          },
+          {
+            "name": "Previous passports",
+            "detail": "Old passports showing 10 years of travel history, where applicable."
+          },
+          {
+            "name": "Marriage certificate",
+            "detail": "Certified copy of the Nikah nama or marriage certificate, where applicable (with sworn English translation)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Form DHA-84 (Form 11)",
+            "detail": "Completed and signed visa application form, filled in by hand in black ink. It must be the original; scanned forms or signatures are not accepted."
+          },
+          {
+            "name": "Photos",
+            "detail": "2 colour photos, 35 x 45 mm, taken within the last 6 months, light background, facing the camera, face filling 70–80% of the frame, eyes open, no tinted glasses or glare. Religious head covering is allowed if the chin, forehead and both cheeks are visible. There is a photo booth at the VFS centre; non-compliant photos make the application incomplete."
+          },
+          {
+            "name": "Fee receipts",
+            "detail": "Visa fee PKR 5,300 (non-refundable) and the USD 50 VFS service fee, prepaid online when booking."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Last 3 months' bank statement in your own name, original, signed and stamped by the bank. No minimum balance is published."
+          },
+          {
+            "name": "Cash / other means",
+            "detail": "Evidence of cash available to you for the trip."
+          },
+          {
+            "name": "Funds from parent or spouse",
+            "detail": "If funds come from a parent's or spouse's account, a letter from them confirming the money is for your visit, with their statement."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Proof of employment",
+            "detail": "Employer letter (NOC/leave letter) confirming your job and approved leave."
+          },
+          {
+            "name": "Proof of business",
+            "detail": "For business owners: business registration documents and the business bank statement."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return or onward ticket",
+            "detail": "Proof of a return or onward booking, or that you can buy one. VFS advises not to buy fixed tickets until the visa is granted."
+          },
+          {
+            "name": "Purpose and duration",
+            "detail": "Cover letter explaining the purpose and length of the visit, or a written invitation from the host in South Africa."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Hotel booking or the host's address in South Africa."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Host's letter",
+            "detail": "Letter from the host confirming the purpose and length of the visit and that you will leave ('removal') at the end of it."
+          },
+          {
+            "name": "Host's ID and status",
+            "detail": "Certified copy of the host's SA ID or passport plus visa, or certified PR certificate if the host is a PR holder or naturalised citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "If the host is close family, e.g. birth certificates or NADRA FRC."
+          },
+          {
+            "name": "Host's bank statement",
+            "detail": "If the host pays your expenses: 3 months' statement certified by the bank."
+          },
+          {
+            "name": "Proof of accommodation",
+            "detail": "Where you will stay with the host."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Birth certificate",
+            "detail": "Certified copy of the child's birth certificate (with sworn English translation if not in English)."
+          },
+          {
+            "name": "Parental consent",
+            "detail": "Consent from one or both parents as a letter or affidavit. VFS says consent letters for children travelling with one parent or alone must be notarised; a parental consent affidavit certified by a Commissioner of Oaths, plus certified copies of both parents' passports."
+          },
+          {
+            "name": "Receiving person in SA",
+            "detail": "If someone in SA receives the child: their letter with the residential address, a copy of their ID or passport and visa or PR, and the parents' or guardian's contact details."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Yellow fever certificate",
+            "detail": "Needed if travelling from or through a yellow-fever-risk country."
+          },
+          {
+            "name": "Sworn translations and certified copies",
+            "detail": "All foreign-language documents translated into English by a sworn translator. Submit certified copies of originals; fake documents are an offence and may be referred to the police."
+          },
+          {
+            "name": "Polio certificate (Pakistan exit rule)",
+            "detail": "Pakistan requires outbound travellers to carry a valid polio vaccination certificate."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visitor's visa – Section 11(1) (tourism / family or friends visit)": [
+        {
+          "name": "Host invitation pack (family/friends visit)",
+          "detail": "Host letter, certified host ID/PR, proof of relationship for close family, and the host's certified 3-month bank statement if the host pays."
+        }
+      ],
+      "Visitor's visa – Section 11(1) for business purposes (business visitor)": [
+        {
+          "name": "Organiser's letter",
+          "detail": "Letter from the organisation running the event or activity confirming your attendance and whether you will be paid, and how much if so."
+        },
+        {
+          "name": "Employer letter",
+          "detail": "Letter from your employer or the organisation you are associated with, confirming the business purpose of the trip."
+        }
+      ],
+      "Transit visa – Section 10B": [
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed ticket out of South Africa to your final destination."
+        },
+        {
+          "name": "Destination visa",
+          "detail": "Visa or entry permission for the destination country."
+        }
+      ]
+    }
   },
   {
     "slug": "kenya",
@@ -2480,7 +3238,190 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.etakenya.go.ke/general-information",
       "https://www.etakenya.go.ke/how-to-apply"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "eta-online",
+        "name": "Electronic Travel Authorisation (eTA)",
+        "kind": "ETA",
+        "summary": "Pakistan is not on Kenya's exempt list, so every Pakistani traveller, including infants, needs an approved eTA before departure. Apply only at etakenya.go.ke or in the official 'Kenya Travel Authorisation' app.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply at least 2 weeks before travel",
+          "An eTA is permission to travel; admission is decided at the port of entry"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the eTA type fee. Expedited processing costs an extra USD 100.",
+        "stay": "Decided at entry (up to 90 days per secondary sources)",
+        "validity": "See type",
+        "processing": "Usually 3 working days (72 hours); expedited is immediate",
+        "howToApply": "Fill in the online form at etakenya.go.ke (or the app), upload documents and a selfie, and pay by card. Print the approved eTA PDF or keep it on your phone. The same process applies to Pakistanis living in the GCC, UK, US or EU."
+      },
+      {
+        "id": "airside-transit-exempt",
+        "name": "Airside transit without an eTA",
+        "kind": "Visa-free",
+        "summary": "Passengers transiting Kenya who arrive and leave on the same aircraft, or change aircraft without leaving the airport, are exempt from the eTA.",
+        "requiresAny": [],
+        "conditions": [
+          "Must not leave the airport precincts",
+          "Onward flight from the same airport"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No fee.",
+        "stay": "Airside only",
+        "howToApply": "Nothing to apply for. Check with the airline that bags are checked through."
+      },
+      {
+        "id": "transit-eta",
+        "name": "Transit eTA (leaving the airport)",
+        "kind": "ETA",
+        "summary": "If you need to leave the airport while transiting Kenya, apply for a Transit eTA.",
+        "requiresAny": [],
+        "conditions": [
+          "Onward ticket to another country"
+        ],
+        "fee": null,
+        "feeNote": "See the Transit eTA type fee.",
+        "stay": "Transit only (duration not stated on the official portal)",
+        "validity": "For the transit journey",
+        "processing": "Up to 3 working days",
+        "howToApply": "Apply at etakenya.go.ke and choose Transit eTA."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid at least 6 months with at least one blank page; details entered and scanned in the online form."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online eTA form",
+            "detail": "Filled in at etakenya.go.ke or in the official app; one application per traveller (groups use 'Apply as a Group'). Someone may apply on your behalf if they say so in the application."
+          },
+          {
+            "name": "Selfie or passport-type photo",
+            "detail": "Uploaded or taken during the application."
+          },
+          {
+            "name": "Contact details",
+            "detail": "Email address and phone number; the decision and eTA PDF arrive by email."
+          },
+          {
+            "name": "Card payment",
+            "detail": "Credit or debit card for the online fee."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Business: invitation letter",
+            "detail": "Invitation letter from the Kenyan company."
+          },
+          {
+            "name": "Business: company registration",
+            "detail": "Copy of the inviting company's registration."
+          },
+          {
+            "name": "Conference",
+            "detail": "Invitation or participation letter from the organiser."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Itinerary",
+            "detail": "Arrival and departure flight details."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Hotel or other accommodation booking confirmation."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Host invitation",
+            "detail": "Invitation letter from the host in Kenya."
+          },
+          {
+            "name": "Host ID",
+            "detail": "Copy of the host's ID, passport, alien card or entry permit."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Separate eTA",
+            "detail": "Every traveller, including infants and children, needs their own approved eTA."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Vaccination certificates",
+            "detail": "Vaccination or test certificates where required, e.g. yellow fever if arriving from a risk country."
+          },
+          {
+            "name": "Medical visit",
+            "detail": "Referral letter from a hospital, if travelling for treatment."
+          },
+          {
+            "name": "Polio certificate (Pakistan exit rule)",
+            "detail": "Pakistan requires outbound travellers to carry a valid polio vaccination certificate."
+          },
+          {
+            "name": "Printed eTA",
+            "detail": "Print the approved eTA PDF or keep it on your phone; it is checked at departure and arrival."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Standard eTA": [
+        {
+          "name": "Purpose documents",
+          "detail": "Host invitation and ID (family visit), company invitation and registration (business), or conference letter, according to the purpose selected."
+        }
+      ],
+      "One Year Multi-Entry eTA": [
+        {
+          "name": "Eligibility check",
+          "detail": "The portal lists this eTA at USD 300 but does not say whether Pakistani passports qualify. Confirm in the form before applying."
+        }
+      ],
+      "Transit eTA": [
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed onward flight out of Kenya."
+        },
+        {
+          "name": "Destination entry proof",
+          "detail": "Visa or entry permission for the next country, if required."
+        }
+      ]
+    }
   },
   {
     "slug": "tanzania",
@@ -2559,7 +3500,208 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.rw.tzembassy.go.tz/services/category/visa-information",
       "https://www.il.tzembassy.go.tz/services/type-of-visa"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "evisa-online",
+        "name": "Online e-Visa (Tanzania Immigration Services)",
+        "kind": "eVisa",
+        "summary": "Pakistanis must apply online and wait for the Visa Grant Notice before travelling. Pakistan is excluded from the Commonwealth visa exemption and from visa on arrival.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport valid at least 6 months with one unused visa page",
+          "Return ticket shown on arrival"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa type fee. Tanzanian mission pages list USD 200 for Pakistani nationals for Ordinary and Multiple visas; confirm at the payment step.",
+        "stay": "Up to 90 days",
+        "validity": "See type",
+        "processing": "Within 10 days (referral cases take longer)",
+        "howToApply": "Go to immigration.go.tz, choose e-Services, then e-Visa Application Form. Fill in the form, upload a photo and documents, pay by Visa or Mastercard and submit. Download the Visa Grant Notice. The same process applies to Pakistanis living in the GCC, UK, US or EU."
+      },
+      {
+        "id": "voa-with-cg-approval",
+        "name": "Visa on arrival with prior approval from the Commissioner General",
+        "kind": "On arrival",
+        "summary": "Pakistan is on Tanzania's list of nationalities that cannot get a visa on arrival unless they first get special permission from the Commissioner General of Immigration. Without that approval you must use the online e-Visa.",
+        "requiresAny": [],
+        "conditions": [
+          "Written prior approval from the Office of the Commissioner General of Immigration before travelling",
+          "Invitation or application letter addressed to the Commissioner General of Immigration"
+        ],
+        "fee": null,
+        "feeNote": "Same visa fee as the type issued.",
+        "stay": "Up to 90 days",
+        "validity": "As issued",
+        "processing": "Approval time not published; the online route is recommended",
+        "howToApply": "Obtain approval from the Commissioner General of Immigration (info@immigration.go.tz / visatanzania@immigration.go.tz) before travel, then get the visa at the official port of entry.",
+        "documents": [
+          {
+            "name": "Commissioner General's approval",
+            "detail": "Written permission to get a visa on arrival"
+          },
+          {
+            "name": "Passport",
+            "detail": "Valid at least 6 months"
+          },
+          {
+            "name": "Return ticket",
+            "detail": "Shown at entry"
+          }
+        ]
+      },
+      {
+        "id": "transit-visa",
+        "name": "Transit Visa",
+        "kind": "eVisa",
+        "summary": "For entering Tanzania only while passing through to another country, for up to 7 days. Not for tourism.",
+        "requiresAny": [],
+        "conditions": [
+          "Entry visa and/or onward ticket for the destination country"
+        ],
+        "fee": null,
+        "feeNote": "See the Transit Visa type fee.",
+        "stay": "Up to 7 days",
+        "validity": "Up to 7 days",
+        "processing": "Within 10 days",
+        "howToApply": "Apply online on the official Tanzania Immigration e-Visa portal."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport bio-page copy",
+            "detail": "Copy of the biographic data page; the passport must be valid at least 6 months with at least one unused visa page."
+          },
+          {
+            "name": "Separate application per person",
+            "detail": "Every passport holder, including minors listed on a parent's application, needs their own application."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application and declaration form",
+            "detail": "Filled in on the official portal (immigration.go.tz, then e-Services, then e-Visa Application Form). Choose the correct visa type, because a wrongly applied visa is rejected. Once submitted, it cannot be changed."
+          },
+          {
+            "name": "Photo",
+            "detail": "Colour, plain background, full face from the top of the hair to the bottom of the chin, eyes open, natural expression, no shadows. No larger than 45 mm x 35 mm; JPG/JPEG under 500 KB. Glasses are allowed if normally worn; head covering only for religious reasons, with the face fully visible."
+          },
+          {
+            "name": "Fee payment",
+            "detail": "Paid online by Visa or Mastercard; a payment confirmation is issued."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return ticket",
+            "detail": "Copy of the return or onward ticket; also shown at the port of entry."
+          },
+          {
+            "name": "Itinerary (referral cases)",
+            "detail": "Referral-category applicants may upload a trip itinerary instead of a purchased ticket and should not buy tickets until the visa is approved."
+          },
+          {
+            "name": "First destination",
+            "detail": "Choose Mainland or Zanzibar as the first destination; one visa covers both."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Local host details",
+            "detail": "Name, physical address and contacts of the host in Tanzania."
+          },
+          {
+            "name": "Invitation letter",
+            "detail": "From the host, addressed to the Commissioner General of Immigration if the application is referred; uploaded with the application."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Own application",
+            "detail": "Children need their own visa application and fee."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Yellow fever certificate",
+            "detail": "Needed if arriving from or transiting a yellow-fever-risk country."
+          },
+          {
+            "name": "Polio certificate (Pakistan exit rule)",
+            "detail": "Pakistan requires outbound travellers to carry a valid polio vaccination certificate."
+          },
+          {
+            "name": "Visa Grant Notice",
+            "detail": "Print or save it; download it from eservices.immigration.go.tz/visa/checkapplicationstatus if the email does not arrive. It is not final authority to enter."
+          },
+          {
+            "name": "Possible interview",
+            "detail": "The Commissioner General may ask you to attend an interview at the nearest Tanzanian mission."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Ordinary Visa (single entry)": [
+        {
+          "name": "Purpose",
+          "detail": "Tourism, visiting friends or relatives, or attending a meeting, workshop or exhibition. No work or business is allowed."
+        }
+      ],
+      "Multiple Entry Visa (family visit / company director / government consultancy)": [
+        {
+          "name": "Recent passport-size photo",
+          "detail": "Required for all Multiple Entry categories."
+        },
+        {
+          "name": "Family visit",
+          "detail": "Invitation letter from the spouse or child being visited; marriage certificate (visiting a spouse) or birth certificate (visiting a child); the spouse's or child's passport or national ID, or Residence Permit if they are residents."
+        },
+        {
+          "name": "Non-resident company director",
+          "detail": "Covering letter from the company, the company's registration certificate or certificate of compliance, and a BRELA SEARCH document proving you are a director."
+        },
+        {
+          "name": "Government consultancy / bilateral",
+          "detail": "Covering letter from the relevant Government Ministry or Institution, or from the Ministry of Foreign Affairs and East African Cooperation describing the bilateral agreement."
+        },
+        {
+          "name": "Other categories",
+          "detail": "A permission letter from the Commissioner General of Immigration (or the Commissioner of Immigration, Zanzibar)."
+        }
+      ],
+      "Business Visa": [
+        {
+          "name": "Proof of assignment",
+          "detail": "Work contract or other proof of the assignment to be done within 3 months, e.g. repair or installation, short training, audit or feasibility study."
+        }
+      ],
+      "Transit Visa": [
+        {
+          "name": "Destination visa / onward ticket",
+          "detail": "Entry visa and/or onward ticket for the destination country."
+        }
+      ]
+    }
   },
   {
     "slug": "sri-lanka",
@@ -2626,9 +3768,210 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.eta.gov.lk/slvisa/visainfo/center.jsp?locale=en_US",
       "https://www.eta.gov.lk/slvisa/visainfo/faq.jsp?locale=en_US",
       "https://www.immigration.gov.lk/content/files/visa/Free%20Tourist%20Visas%20for%20Nationals%20of%2040%20Selected%20Countries.pdf",
-      "https://propakistani.pk/2026/06/02/sri-lanka-waives-visa-fees-for-40-countries-including-pakistan/"
+      "https://propakistani.pk/2026/06/02/sri-lanka-waives-visa-fees-for-40-countries-including-pakistan/",
+      "https://www.eta.gov.lk/slvisa/visainfo/apply.jsp?locale=en_US",
+      "https://www.eta.gov.lk/slvisa/visainfo/shortvisit.jsp?locale=en_US",
+      "https://www.eta.gov.lk/slvisa/visainfo/weta.jsp?locale=en_US",
+      "https://www.eta.gov.lk/slvisa/visainfo/extsheta.jsp?locale=en_US",
+      "https://www.pakistanhc.lk/wp-content/uploads/2024/09/Notification-for-obtaining-Sri-Lanka-Visa-11-09-2024.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "online-eta",
+        "name": "Online ETA (eta.gov.lk)",
+        "kind": "ETA",
+        "summary": "All Pakistanis need an Electronic Travel Authorization (ETA) before they arrive. Since 25 May 2026 the 30-day double-entry tourist ETA is free for Pakistani nationals.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply before travel. You cannot apply for an ETA while you are in Sri Lanka.",
+          "You cannot get a new ETA on the same passport while a current ETA, residence visa or multiple-entry visa is still valid.",
+          "Online ETAs cover short visits only: tourism, business and transit. Media or journalist work, NGO/INGO activity and meetings with political groups need prior government approval and a visa from a mission."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Tourist ETA free for Pakistanis from 25 May 2026; see visa types for business and transit fees.",
+        "stay": "30 days from first arrival, double entry. The second entry only gets the days left of the 30. Extendable after arrival (paid) up to 270 days.",
+        "validity": "eta.gov.lk FAQ: valid 6 months from issue. Its 'How to apply' page says you must enter within 3 months of issue, so travel within 3 months to be safe.",
+        "processing": "Usually 24-72 hours (not an official guarantee). A refused application is sent to the nearest Sri Lanka mission.",
+        "howToApply": "Apply yourself or through a third party (travel agent, airline, relative) at www.eta.gov.lk only. Pay any fee by Visa, Mastercard or Amex. Print the approval notice and carry it."
+      },
+      {
+        "id": "mission-eta",
+        "name": "ETA through the Sri Lanka High Commission / Consulate in Pakistan",
+        "kind": "ETA",
+        "summary": "You can also apply for an ETA through a Sri Lanka overseas mission. This is the official channel for business ETAs, and for anyone who cannot pay online or whose online ETA was referred.",
+        "requiresAny": [],
+        "conditions": [
+          "Business ETAs can only be obtained from a Sri Lanka overseas mission, the Department of Immigration head office in Colombo, or on arrival (double entry only).",
+          "You must show documentary proof of the business purpose.",
+          "Missions: High Commission in Islamabad; Consulate General in Karachi; Honorary Consul in Lahore."
+        ],
+        "fee": null,
+        "feeNote": "Business ETA fee as per eta.gov.lk SAARC rate (see Business ETA type).",
+        "stay": "30 days (single, double or multiple entry business ETA from a mission)",
+        "validity": "As issued",
+        "processing": "Not published. Allow several working days.",
+        "howToApply": "Contact the Visa Section of the Sri Lanka High Commission in Islamabad (051-2828723) or the Consulate General in Karachi. They submit the ETA for you.",
+        "documents": [
+          {
+            "name": "Original passport + bio-page copy",
+            "detail": "Valid at least 6 months from arrival."
+          },
+          {
+            "name": "Entry visa form",
+            "detail": "The Department of Immigration's entry/visit visa form, filled in. This was in the 2024 Pakistan HC notice; check the current form with the mission."
+          },
+          {
+            "name": "Photos",
+            "detail": "2 passport-size photos, white background (2024 Pakistan HC notice). Third-party copies of the SLHC page say 3.5 x 4.5 cm on blue background, which is unconfirmed, so check with the mission."
+          },
+          {
+            "name": "Sri Lankan invitation/sponsor letter",
+            "detail": "From the inviting company or sponsor in Sri Lanka, with contact details of a focal person in Sri Lanka."
+          },
+          {
+            "name": "Employer / company letter",
+            "detail": "Recommendation or covering letter from the Pakistani employer or company stating the business purpose."
+          },
+          {
+            "name": "Police clearance certificate",
+            "detail": "Not older than 6 months. This was required in the 2024 notice for mission-route applications. Current need is unconfirmed, so check with the mission."
+          }
+        ]
+      },
+      {
+        "id": "eta-on-arrival",
+        "name": "ETA on arrival at the port of entry",
+        "kind": "On arrival",
+        "summary": "The Department of Immigration lists 'on arrival at the port of entry' as one way to submit an ETA. A double-entry business ETA can also be issued on arrival against documentary proof.",
+        "requiresAny": [],
+        "conditions": [
+          "Officially listed, but airlines and immigration expect travellers to hold an ETA before departure. Do not rely on this route for Pakistani passport holders without checking first.",
+          "Business ETA on arrival is double entry only and needs documentary proof of the business visit.",
+          "Unconfirmed whether the free tourist ETA applies when you apply on arrival."
+        ],
+        "fee": null,
+        "feeNote": "Not confirmed for on-arrival processing.",
+        "stay": "30 days",
+        "processing": "At the airport",
+        "howToApply": "At the ETA/visa counter at Bandaranaike International Airport (Colombo) on arrival."
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit (no ETA)",
+        "kind": "Visa-free",
+        "summary": "Passengers who stay inside the international transit area and do not pass immigration do not need an ETA. A free 2-day Transit ETA is needed if you leave the airport.",
+        "requiresAny": [],
+        "conditions": [
+          "Must not leave the airport transit area.",
+          "Onward ticket and any visa for the next country are needed."
+        ],
+        "fee": null,
+        "feeNote": "Free",
+        "stay": "Airside only",
+        "howToApply": "No application. Check transfer rules with your airline."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Pakistani passport valid for at least 6 months from the date of arrival in Sri Lanka (immigration requirement at the port of entry)."
+          },
+          {
+            "name": "Passport details for the online form",
+            "detail": "eta.gov.lk: no passport copies, documents or photos need to be uploaded for a standard online ETA. Enter details exactly as in the passport. Mistakes cannot be corrected after payment and need a fresh application."
+          },
+          {
+            "name": "One passport, one ETA",
+            "detail": "A new ETA cannot be issued on the same passport while a previous ETA is still valid. If the passport is lost, apply again on the new passport."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online ETA application",
+            "detail": "Filled in on www.eta.gov.lk only, by you or a third party such as a travel agent. Watch out for look-alike paid websites."
+          },
+          {
+            "name": "ETA approval notice",
+            "detail": "Print the approval notice from the email and carry it. The ETA is not endorsed in the passport. If an application is not approved, a referral notice sends you to the nearest Sri Lanka mission."
+          },
+          {
+            "name": "Payment card (if a fee applies)",
+            "detail": "Visa, Mastercard or American Express only. The tourist ETA is free for Pakistanis, but business ETAs and extensions are charged. Fees are non-refundable."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Sufficient funds",
+            "detail": "Immigration may ask for proof that you can cover your stay, e.g. cash, a card or a recent bank statement. No minimum amount is published."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Confirmed return or onward ticket",
+            "detail": "Required at the port of entry. A ticket is not needed to apply for the ETA itself."
+          },
+          {
+            "name": "Address in Sri Lanka",
+            "detail": "Hotel booking or the address where you will stay. The ETA form asks for it."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Extension (if staying beyond 30 days)",
+            "detail": "Apply after arrival through the Department of Immigration & Emigration (head office or online e-Visa extension portal). Extensions are paid even for free-ETA holders: 60 days at first extension, then 90 days twice, up to 270 days in total."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Business ETA": [
+        {
+          "name": "Business invitation from the Sri Lankan company",
+          "detail": "Letter from the Sri Lankan host company stating the purpose (meetings, conference, short training under one month, etc.), dates and contact person."
+        },
+        {
+          "name": "Covering letter from Pakistani employer/company",
+          "detail": "On letterhead, stating your position and the business purpose. Business ETAs for Pakistanis are processed through the Sri Lanka mission or on arrival with documentary proof."
+        },
+        {
+          "name": "Conference/event registration",
+          "detail": "If attending a conference, seminar or workshop: registration confirmation or invitation from the organiser."
+        }
+      ],
+      "Transit ETA": [
+        {
+          "name": "Onward ticket within 2 days",
+          "detail": "Confirmed ticket out of Sri Lanka within 48 hours."
+        },
+        {
+          "name": "Visa for the next destination",
+          "detail": "Documentary proof is needed for the free transit ETA, including a visa for the onward country if it requires one."
+        }
+      ],
+      "Tourist ETA (free scheme for 40 countries incl. Pakistan)": [
+        {
+          "name": "Return ticket and hotel booking",
+          "detail": "Carry them for the immigration check on arrival."
+        }
+      ]
+    }
   },
   {
     "slug": "maldives",
@@ -2679,9 +4022,198 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://immigration.gov.mv/visa/tourist-visa",
       "https://immigration.gov.mv/visa/business",
       "https://www.gov.uk/foreign-travel-advice/maldives/entry-requirements",
-      "https://one.gov.mv/services/6481758a-ad94-0147-7517-0507cfeedc33"
+      "https://one.gov.mv/services/6481758a-ad94-0147-7517-0507cfeedc33",
+      "https://immigration.gov.mv/visa/sponsorship-declaration",
+      "https://imuga.immigration.gov.mv"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "tourist-visa-on-arrival",
+        "name": "Free tourist visa on arrival",
+        "kind": "On arrival",
+        "summary": "Pakistani tourists do not need a visa in advance. A free 30-day tourist visa is given at the airport if you meet the entry requirements and have submitted the IMUGA Traveller Declaration.",
+        "requiresAny": [],
+        "conditions": [
+          "You need a prepaid, confirmed booking at a registered resort, hotel or guesthouse, or a sponsorship approved by Maldives Immigration.",
+          "Submit the IMUGA Traveller Declaration within 96 hours before arrival.",
+          "The immigration officer decides entry. A complete itinerary does not guarantee it."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Free",
+        "stay": "30 days",
+        "validity": "Granted on arrival",
+        "processing": "At the airport",
+        "howToApply": "No pre-application. Submit the free IMUGA Traveller Declaration at imuga.immigration.gov.mv up to 96 hours before arrival and show it with your documents on landing."
+      },
+      {
+        "id": "sponsored-visit",
+        "name": "Visit sponsored by a Maldivian citizen or professional work-visa holder (Sponsorship Declaration)",
+        "kind": "On arrival",
+        "summary": "If you are staying with family or friends rather than in a registered hotel, your sponsor files a Sponsorship Declaration with Maldives Immigration before you travel.",
+        "requiresAny": [],
+        "conditions": [
+          "The sponsor must be a Maldivian citizen or a foreigner with a valid Professional-category Work Visa.",
+          "Must be approved before you arrive. You must be outside the Maldives when the sponsor applies.",
+          "You must enter within 30 days of approval.",
+          "Buy tickets only after approval."
+        ],
+        "fee": null,
+        "feeNote": "Fee not published on the Immigration page.",
+        "stay": "As approved",
+        "validity": "Enter within 30 days of approval",
+        "processing": "Normally 5 working days",
+        "howToApply": "The sponsor logs into the IMUGA portal, selects Visa > Apply for a Visa > Sponsorship and uploads the documents. The approval slip is downloaded from IMUGA.",
+        "documents": [
+          {
+            "name": "Application form IM20",
+            "detail": "Completed by the sponsor. A company sponsor puts its seal on it."
+          },
+          {
+            "name": "Passport copy of the visitor",
+            "detail": "Clear copy of the bio page."
+          },
+          {
+            "name": "Sponsor ID",
+            "detail": "National ID card (Maldivian sponsor) or Work Permit Card / Employment Approval (foreign sponsor)."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "Where applicable, e.g. marriage or birth certificate."
+          },
+          {
+            "name": "Sponsorship Approval Slip",
+            "detail": "Downloaded from IMUGA after approval. Carry it on arrival together with the return ticket and IMUGA declaration."
+          }
+        ]
+      },
+      {
+        "id": "business-evisa",
+        "name": "Business eVisa via the Business Portal",
+        "kind": "eVisa",
+        "summary": "For business visits, a locally registered Maldivian business must invite you and apply for a business eVisa before you travel.",
+        "requiresAny": [],
+        "conditions": [
+          "Invitation and application by a locally registered Maldivian business or organisation through business.egov.mv.",
+          "Must be approved before arrival.",
+          "Passport valid at least 6 months."
+        ],
+        "fee": null,
+        "feeNote": "Not published on the Immigration page.",
+        "stay": "Cumulative 90 days within 12 months (multiple entry)",
+        "validity": "As approved",
+        "processing": "Ministry of Economic Development approval, then Immigration verification. No time is published.",
+        "howToApply": "The host company applies on the Business Portal (business.egov.mv). The approved eVisa is downloaded there."
+      },
+      {
+        "id": "airside-transit",
+        "name": "Transit without immigration clearance",
+        "kind": "Visa-free",
+        "summary": "Transit travellers who connect to another country through the Maldives without passing immigration need no visa.",
+        "requiresAny": [],
+        "conditions": [
+          "Must not clear immigration.",
+          "Hold documents for the next destination."
+        ],
+        "fee": null,
+        "feeNote": "Free",
+        "stay": "Airside only",
+        "howToApply": "No application."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Machine-readable passport (MRZ) valid at least 1 month beyond your stay. Passports with a handwritten or endorsed 'extended validity' are refused entry. Many airlines expect 6 months, so 6 months is advised."
+          },
+          {
+            "name": "Own passport for each child",
+            "detail": "Children and minors must hold their own passport."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "IMUGA Traveller Declaration",
+            "detail": "Free online form at imuga.immigration.gov.mv, submitted within 96 hours (4 days) before arrival. One declaration per traveller, including children. Show the QR/confirmation on arrival."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Sufficient funds for the stay",
+            "detail": "Proof that you can cover your stay (cash, cards or bank statement). No minimum amount is published by Maldives Immigration."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Confirmed return/onward ticket",
+            "detail": "Confirmed ticket out of the Maldives within the 30 days."
+          },
+          {
+            "name": "Prepaid confirmed accommodation",
+            "detail": "Booking at a registered tourist resort, hotel, guesthouse or liveaboard, prepaid and confirmed. A Sponsorship Declaration approved by Immigration replaces this."
+          },
+          {
+            "name": "Next-destination entry documents",
+            "detail": "Any visa or passport validity required by the country you travel to next."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Separate IMUGA declaration",
+            "detail": "Each child, including infants, needs their own Traveller Declaration."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Yellow fever certificate",
+            "detail": "Valid vaccination certificate if arriving from, or recently transiting through, a country with yellow fever risk. Children under 1 year exempt. Not normally needed for direct flights from Pakistan."
+          },
+          {
+            "name": "No work or business",
+            "detail": "The tourist visa does not allow any work or business activity."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Business Visa (eVisa via Business Portal)": [
+        {
+          "name": "Invitation from a registered Maldivian business",
+          "detail": "The host must be locally registered and submits the application on business.egov.mv."
+        },
+        {
+          "name": "Colour passport copy",
+          "detail": "Clear colour copy of the bio page. Passport valid at least 6 months."
+        },
+        {
+          "name": "Recent photograph",
+          "detail": "Taken within the last 3 months and meeting the Maldives Immigration photo standard."
+        },
+        {
+          "name": "Approved eVisa",
+          "detail": "Download it from the Business Portal before travel. Approval does not guarantee entry."
+        }
+      ]
+    }
   },
   {
     "slug": "uzbekistan",
@@ -2781,9 +4313,188 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://pakistan.mfa.uz/en/page/visa-general-info",
       "https://gov.uz/en/mfa/activity_page/o-zbekiston-respublikasi-vizasi",
       "https://kun.uz/en/news/2025/10/23/uzbekistan-simplifies-business-visa-process-for-15-countries",
-      "https://www.brecorder.com/news/40357039/uzbekistan-to-introduce-visa-on-arrival-facility-this-year"
+      "https://www.brecorder.com/news/40357039/uzbekistan-to-introduce-visa-on-arrival-facility-this-year",
+      "https://lex.uz/docs/5581376",
+      "https://m.kun.uz/en/news/2025/10/23/uzbekistan-simplifies-business-visa-process-for-15-countries"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "embassy-visa",
+        "name": "Visa from the Embassy of Uzbekistan, Islamabad",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis need a visa sticker from the Uzbek Embassy in Islamabad. It is issued only after the Uzbek Ministry of Foreign Affairs sends 'visa support' arranged by a licensed Uzbek tour operator, a business partner or a private host.",
+        "requiresAny": [],
+        "conditions": [
+          "Visa support (invitation) approved by the Uzbek MFA must reach the Embassy first.",
+          "Pakistan is not on the official e-visa list (Appendix 1) or the 5-day visa-free transit list (Appendix 2) of the Uzbek visa rules.",
+          "Collect the visa in person. Incomplete applications are not accepted."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Consular fee by duration (see visa types). Paid by bank transfer to the Embassy account at Dubai Islamic Bank, F-10 Markaz. Confirm the amount with the Consular Section before paying.",
+        "stay": "As issued (7 days to 1 year)",
+        "validity": "As issued",
+        "processing": "Up to 10 working days (urgent up to 5) after visa support reaches the Embassy",
+        "howToApply": "Your Uzbek tour operator, partner or host requests MFA visa support. You then fill in the form at evisa.mfa.uz and submit it with your passport at the Consular Section (House 40, Khayaban-e-Iqbal, F-8/3, Islamabad; Mon/Wed/Fri 09:30-12:00). Business applicants may also apply through a courier or by post."
+      },
+      {
+        "id": "tourist-group-simplified",
+        "name": "Simplified tourist group visa (Uzbekistan-Pakistan agreement)",
+        "kind": "Embassy visa",
+        "summary": "Under the 2021 Uzbekistan-Pakistan agreement on simplified visa procedures, tourist groups of 5 or more travelling together get faster processing for a tourist visa of up to 30 days.",
+        "requiresAny": [],
+        "conditions": [
+          "Group of 5 or more persons entering together for tourism, arranged through a tour operator.",
+          "The authority reviews documents within 3 working days (up to 10 days in exceptional cases), then the Embassy issues the visa.",
+          "The Embassy's discounted group fee (US$15 per person up to 15 days, US$25 up to 30 days) is listed for groups of 10 or more."
+        ],
+        "fee": null,
+        "feeNote": "Group fee US$15 (15 days) / US$25 (30 days) per person for groups of 10 or more; smaller groups pay the normal fee.",
+        "stay": "Up to 30 days",
+        "validity": "Up to 30 days",
+        "processing": "3 working days for confirmation (max 10), plus Embassy issuance",
+        "howToApply": "Through a licensed Uzbek tour operator working with a Pakistani travel agency. The operator files the group visa support with the Uzbek MFA."
+      },
+      {
+        "id": "business-simplified",
+        "name": "Simplified business visa (Uzbekistan-Pakistan agreement)",
+        "kind": "Embassy visa",
+        "summary": "Pakistani business people doing investment or business with Uzbekistan can get a multiple-entry business visa of up to 6 months under the 2021 agreement. Processing has been fast-tracked since October 2025.",
+        "requiresAny": [],
+        "conditions": [
+          "Must be doing investment or business activity with an Uzbek partner, who arranges visa support.",
+          "The 2021 agreement sets document review at 3 working days (up to 10 in exceptional cases).",
+          "October 2025 Cabinet resolution: Pakistani business visas are issued under the simplified-procedure agreement (2-3 working days)."
+        ],
+        "fee": null,
+        "feeNote": "Duration-based consular fee (multiple entry up to 6 months US$150).",
+        "stay": "Within visa validity",
+        "validity": "Multiple entry, up to 6 months",
+        "processing": "About 3 working days (up to 10)",
+        "howToApply": "The Uzbek partner requests MFA visa support. Then apply at the Embassy in Islamabad with the business visa documents."
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit (no visa)",
+        "kind": "Visa-free",
+        "summary": "No visa is needed if you stay inside the international transit area. To leave the airport you need a transit visa, because Pakistan is not on the 5-day visa-free transit list.",
+        "requiresAny": [],
+        "conditions": [
+          "Must stay in the international transit zone."
+        ],
+        "fee": null,
+        "feeNote": "Free",
+        "stay": "Airside only",
+        "howToApply": "No application."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "In good condition, with at least one blank page for the visa, valid at least 3 months beyond the visa's expiry."
+          },
+          {
+            "name": "Copy of all passport pages",
+            "detail": "Photocopy of every page, including blank pages (Embassy business list). The tourist list asks for 'copies of passport pages'."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online visa application form",
+            "detail": "Fill in at evisa.mfa.uz, print and sign. Tourist: one copy. Business: two signed copies."
+          },
+          {
+            "name": "Photograph",
+            "detail": "Recent passport-size photo 3.5 x 4.5 cm, glued to each application form (one for tourist/transit, two for business)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "MFA visa support / invitation",
+            "detail": "Copy of the invitation from the licensed Uzbek tour company (tourist), business partner (business) or host (private visit). The host arranges MFA visa support confirmation, which is sent directly to the Embassy. No visa is issued until it arrives."
+          },
+          {
+            "name": "Hotel registration",
+            "detail": "Stays over 3 days must be registered within 72 hours of arrival. Hotels do this automatically. Private hosts must register you with the Ministry of Internal Affairs."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Proof of consular fee payment",
+            "detail": "Bank transfer to the Embassy account (Dubai Islamic Bank, F-10 Markaz, A/C 0304959002) with your name as reference. Email the confirmation to consulislamabad@gmail.com. The tourist page says the fee is paid at collection, so confirm the method with the Consular Section."
+          },
+          {
+            "name": "Personal interview",
+            "detail": "The Consular Section may call you for an interview."
+          },
+          {
+            "name": "In-person collection",
+            "detail": "Visas must be collected personally (tourist/transit pages)."
+          },
+          {
+            "name": "Postal applications (business only)",
+            "detail": "Business applications can be sent by post or courier with a prepaid self-addressed special-delivery envelope."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Business Visa (B-1/B-2)": [
+        {
+          "name": "Two application forms + two photos",
+          "detail": "Both forms signed. 3.5 x 4.5 cm photos glued on."
+        },
+        {
+          "name": "Business partner's visa support",
+          "detail": "Invitation from the Uzbek company, with MFA visa support confirmation sent to the Embassy."
+        }
+      ],
+      "Private Visitor Visa (PV) - family/friends visit": [
+        {
+          "name": "Private invitation / visa support",
+          "detail": "Invitation from the relative or friend in Uzbekistan, processed as MFA visa support (host applies through Uzbek authorities)."
+        },
+        {
+          "name": "Host registration",
+          "detail": "The host must register you at their address within 72 hours of arrival."
+        }
+      ],
+      "Transit Visa (TRAN)": [
+        {
+          "name": "Onward visa and ticket",
+          "detail": "Visa and air ticket for the final/next destination."
+        },
+        {
+          "name": "Invitation copy",
+          "detail": "The Embassy's transit list asks for a copy of the invitation letter from the inviting partner in Uzbekistan."
+        }
+      ],
+      "Tourist Visa (T), single entry, up to 15 days": [
+        {
+          "name": "Tour operator invitation",
+          "detail": "Invitation from a licensed Uzbek tour company (with MFA visa support)."
+        }
+      ],
+      "Tourist Visa (T), single entry, up to 30 days": [
+        {
+          "name": "Tour operator invitation",
+          "detail": "Invitation from a licensed Uzbek tour company (with MFA visa support)."
+        }
+      ]
+    }
   },
   {
     "slug": "kazakhstan",
@@ -2885,9 +4596,259 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.gov.kz/memleket/entities/mfa-islamabad/activities/6354?lang=en",
       "https://www.gov.kz/org/mfa/press/article/details/6768?lang=en",
       "https://charyn.kz/eng/practical/visa/pakistan/",
-      "https://www.visasupdate.com/post/kazakhstan-qazeta-electronic-entry-permit-2026"
+      "https://www.visasupdate.com/post/kazakhstan-qazeta-electronic-entry-permit-2026",
+      "https://oq.gov.kz/en/qazalemnews/1429"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "embassy-visa",
+        "name": "Visa from the Embassy of Kazakhstan, Islamabad",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis need a visa from the Kazakh Embassy. You need an invitation (visa support number) registered with Kazakhstan's Ministry of Internal Affairs by your host, tour operator or company, and you must apply in person by appointment.",
+        "requiresAny": [],
+        "conditions": [
+          "Invitation registered with the Ministry of Internal Affairs (MIA) of Kazakhstan, or a petition from the inviting party.",
+          "In-person submission by online appointment. No postal applications. Fingerprints for applicants aged 16 and over.",
+          "Pakistanis are not visa-exempt and cannot use the QazETA (that is for visa-exempt nationals)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See visa types. Paid to the Embassy's MCB Islamic Bank account. Non-refundable.",
+        "stay": "Tourist up to 30 days; private visit for the visa's validity; business up to 60 days (single)",
+        "validity": "Up to 90 days single entry (longer for multiple entry)",
+        "processing": "5 working days from submission; extra checks can take up to 30 days",
+        "howToApply": "Book an online appointment on gov.kz (Embassy in Islamabad). Submit on Mon/Wed/Fri 10:30-12:30 at House 31, Street 18, F-6/2, and collect 16:00-17:00."
+      },
+      {
+        "id": "business-evisa-b3",
+        "name": "Business e-Visa B3 (vmp.gov.kz)",
+        "kind": "eVisa",
+        "summary": "Pakistan is on the list for a single-entry electronic business visa (B3) only, and only until 31 December 2026. It is for negotiations and signing contracts.",
+        "requiresAny": [],
+        "conditions": [
+          "Business purpose only (negotiations, contracts). There is no tourist or private-visit e-visa for Pakistanis.",
+          "Needs an MIA-registered invitation from the Kazakh company.",
+          "Official notice: Pakistan is eligible 'until December 31, 2026'. Check vmp.gov.kz for any extension from 2027.",
+          "A secondary source (charyn.kz) adds a Federation of Pakistan Chambers of Commerce & Industry (FPCCI) letter confirming financial standing, and entry/exit by international airports only. This is not confirmed on an official page."
+        ],
+        "fee": null,
+        "feeNote": "See 'Business e-Visa B3 (vmp.gov.kz)' type. Fee not officially confirmed.",
+        "stay": "Up to 30 days",
+        "validity": "Up to 90 days, single entry",
+        "processing": "Up to 5 working days",
+        "howToApply": "The inviting Kazakh company registers the invitation. You then apply online at vmp.gov.kz with the invitation number and print the e-visa.",
+        "documents": [
+          {
+            "name": "Invitation number",
+            "detail": "MIA-registered invitation from the Kazakh company."
+          },
+          {
+            "name": "Passport scan",
+            "detail": "Valid at least 3 months beyond the visa, with 2 blank pages."
+          },
+          {
+            "name": "FPCCI letter (reported)",
+            "detail": "Confirmation of financial standing and business reputation from the Federation of Pakistan Chambers of Commerce & Industry. Reported by a secondary source only."
+          },
+          {
+            "name": "Printed e-visa",
+            "detail": "Carry it with your passport. Enter and exit through an international airport."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply at a Kazakh consulate in your country of residence",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living abroad (e.g. in the UAE) can apply at the Kazakh mission there instead of in Islamabad. The visa type and invitation rules are the same.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Valid residence, work or study status in the country where you apply.",
+          "Still needs an MIA invitation. Residence does not remove the visa requirement.",
+          "Requirements per mission. The Dubai Consulate General list (residence visa copy, invitation, photo, form, request letter, in-person appointment) comes from a secondary source."
+        ],
+        "fee": null,
+        "feeNote": "Same consular fee scale; payable as instructed by that mission.",
+        "stay": "As per visa type",
+        "validity": "As per visa type",
+        "processing": "As per mission",
+        "howToApply": "Book with the Kazakh embassy or consulate in your country of residence, e.g. the Consulate General in Dubai.",
+        "documents": [
+          {
+            "name": "Residence visa / permit copy",
+            "detail": "Valid residence permit of the country where you apply."
+          }
+        ]
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit (no visa)",
+        "kind": "Visa-free",
+        "summary": "No Kazakh visa is needed if you stay in the international transit area. To leave the airport you need a B13 transit visa.",
+        "requiresAny": [],
+        "conditions": [
+          "Must not pass immigration."
+        ],
+        "fee": null,
+        "feeNote": "Free",
+        "stay": "Airside only",
+        "howToApply": "No application. Confirm with the airline."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Authentic and undamaged. No marks, erasures, corrections or torn/loose pages. At least 2 blank visa pages. Valid at least 3 months beyond the visa's expiry. No renewal/extension marks."
+          },
+          {
+            "name": "Passport copy",
+            "detail": "Copy of the bio page (listed in the embassy's tourist checklist as relayed by charyn.kz)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "Filled in legibly by hand or machine in Kazakh, Russian or English. Every question answered. Signed by the applicant. Parents/legal guardians sign for minors."
+          },
+          {
+            "name": "Photo",
+            "detail": "One colour or black-and-white photo, 3.5 x 4.5 cm, recent, clear full face. No dark glasses. Headwear only for religious/national reasons and only if it is also in the passport photo."
+          },
+          {
+            "name": "Fingerprints",
+            "detail": "Applicants aged 16 and over must give fingerprints in person at the Embassy."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Personal bank statement for the last 6 months (embassy tourist checklist, relayed by charyn.kz). No minimum balance is published."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "MIA invitation / visa support number",
+            "detail": "Invitation issued through the Ministry of Internal Affairs of Kazakhstan by the host, tour operator or company (or a petition from the inviting party)."
+          },
+          {
+            "name": "Flight booking",
+            "detail": "Return flight reservation (tourist checklist)."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Hotel reservation for the stay (tourist checklist)."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Valid for the stay in Kazakhstan (tourist checklist). No minimum cover is published."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Form signed by parent/guardian",
+            "detail": "The child's lawful representative completes and signs the application. Children under 16 are exempt from fingerprinting."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Original fee payment receipt",
+            "detail": "Original proof of consular fee payment to the Embassy account (MCB Islamic Bank, IBAN PK MCIB 1151002342820002). Non-refundable."
+          },
+          {
+            "name": "Online appointment + interview",
+            "detail": "All applicants book an appointment online and come for an interview. No postal applications."
+          },
+          {
+            "name": "Do not buy non-refundable tickets",
+            "detail": "Extra checks can take up to 30 days."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Private Visit Visa B10 (family/friends)": [
+        {
+          "name": "Host's MIA invitation",
+          "detail": "Invitation registered by the relative or friend in Kazakhstan."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "e.g. NADRA Family Registration Certificate (FRC), notarised. Pakistani public documents may need an apostille (Pakistan has been an Apostille Convention member since 2023). Confirm with the Embassy."
+        },
+        {
+          "name": "Supporting documents for the reason",
+          "detail": "For illness or funeral visits: the medical or death documents."
+        }
+      ],
+      "Business Visa B3": [
+        {
+          "name": "Company invitation (MIA)",
+          "detail": "Invitation from the Kazakh company for negotiations or contracts, registered with the MIA."
+        },
+        {
+          "name": "Employer/company letter",
+          "detail": "Covering letter from the Pakistani company on letterhead stating the purpose. Commonly requested, but not on the official checklist."
+        }
+      ],
+      "Business e-Visa B3 (vmp.gov.kz)": [
+        {
+          "name": "Invitation number",
+          "detail": "MIA-registered invitation from the Kazakh company."
+        },
+        {
+          "name": "FPCCI letter (reported)",
+          "detail": "Federation of Pakistan Chambers of Commerce & Industry confirmation of financial standing and business reputation. From a secondary source, so check on vmp.gov.kz."
+        }
+      ],
+      "Transit Visa B13": [
+        {
+          "name": "Onward travel documents",
+          "detail": "Ticket to the next country."
+        },
+        {
+          "name": "Visa for the destination",
+          "detail": "Visa already issued for the onward country."
+        },
+        {
+          "name": "Driving documents (overland)",
+          "detail": "Driving licence and vehicle documents if transiting in your own vehicle."
+        }
+      ],
+      "Tourist Visa B12": [
+        {
+          "name": "Tour operator visa support",
+          "detail": "Visa support number registered with the MIA by a Kazakh tour operator or host."
+        }
+      ],
+      "Tourist Visa B12 (multiple entry)": [
+        {
+          "name": "Tour operator visa support",
+          "detail": "Visa support number registered with the MIA by a Kazakh tour operator or host, for multiple entry."
+        }
+      ]
+    }
   },
   {
     "slug": "kyrgyzstan",
@@ -2964,9 +4925,200 @@ export const VISA_RESEARCH: VisaResearch[] = [
     "sources": [
       "https://www.evisa.e-gov.kg/",
       "https://evisa.e-gov.kg/get_information.php?lng=en",
-      "https://www.evisa.e-gov.kg/step_1.php?lng=en"
+      "https://www.evisa.e-gov.kg/step_1.php?lng=en",
+      "https://www.evisa.e-gov.kg/get_information.php?lng=en",
+      "https://www.evisa.e-gov.kg/api.php?method=getVisaTypeInfo (Pakistan eligibility response)",
+      "https://www.evisa.e-gov.kg/images/turism_ts.pdf",
+      "https://www.evisa.e-gov.kg/images/business_b.pdf",
+      "https://www.evisa.e-gov.kg/images/grajdanin.pdf",
+      "https://24.kg/english/262769_Cabinet_of_Ministers_extends_facilitated_visa_regime_for_11_countries_",
+      "https://www.turkestantravel.com/en/visa-regulations-kyrgyzstan/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "e-visa",
+        "name": "Kyrgyz e-Visa (evisa.e-gov.kg)",
+        "kind": "eVisa",
+        "summary": "Pakistani ordinary passport holders are not visa-free and need a visa before travel. The official e-visa portal accepts Pakistani applications for tourist, relatives, business and transit visas. Each needs a signed statement letter in the portal's format.",
+        "requiresAny": [],
+        "conditions": [
+          "Visa-free regime for Pakistani ordinary passports: no (official portal eligibility check). Service/diplomatic passports: up to 30 days visa-free.",
+          "Statement letter: from you (tourist/relatives) or from the inviting Kyrgyz organisation (business/organised tourism), using the portal's sample.",
+          "Supporting documents in Kyrgyz or Russian, or translated. The form is filled in English.",
+          "Cannot be applied for while inside Kyrgyzstan."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See visa types (charged in KGS by card; non-refundable).",
+        "stay": "Tourist up to 30 days; relatives/business up to 90 days; transit 3 days",
+        "validity": "1-3 months depending on type",
+        "processing": "5 working days (paid 2-business-day option available)",
+        "howToApply": "Apply online at www.evisa.e-gov.kg. Verify your email within 72 hours, upload documents, pay by card and print the e-visa."
+      },
+      {
+        "id": "gcc-resident-tourist",
+        "name": "Simplified tourist e-visa for holders of a GCC/Brunei resident card",
+        "kind": "eVisa",
+        "summary": "Pakistanis holding a resident card of the UAE, Kuwait, Qatar, Brunei, Oman, Bahrain or Saudi Arabia can get a tourist visa of up to 1 month through a simplified procedure.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "Valid resident card (temporary residence permit) of the UAE, Kuwait, Qatar, Brunei Darussalam, Oman, Bahrain or Saudi Arabia.",
+          "Tourist category only, up to 1 month.",
+          "Gulf press says the resident card/Emirates ID should be valid at least 6 months. Not stated on the Kyrgyz portal."
+        ],
+        "fee": null,
+        "feeNote": "Same as Tourist e-Visa (TS).",
+        "stay": "Up to 30 days",
+        "validity": "1 month",
+        "processing": "5 working days",
+        "howToApply": "Apply on evisa.e-gov.kg, choosing Pakistan and ordinary passport, and upload your resident card.",
+        "documents": [
+          {
+            "name": "Resident card copy",
+            "detail": "Clear scan of the valid GCC/Brunei residence card (e.g. Emirates ID / residence visa)."
+          },
+          {
+            "name": "Passport scan + photo",
+            "detail": "Passport valid 6 months beyond the visa, 2 blank pages."
+          }
+        ]
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit (no visa)",
+        "kind": "Visa-free",
+        "summary": "No visa is needed if you do not leave the international transit area (official e-visa FAQ).",
+        "requiresAny": [],
+        "conditions": [
+          "Must stay in the international transit area."
+        ],
+        "fee": null,
+        "feeNote": "Free",
+        "stay": "Airside only",
+        "howToApply": "No application."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid at least 6 months after the requested visa expires. At least 2 blank pages. Undamaged, with no unofficial remarks."
+          },
+          {
+            "name": "Passport scan",
+            "detail": "Scanned colour copy of the passport bio page, uploaded to the application."
+          },
+          {
+            "name": "Data must match passport",
+            "detail": "Any mismatch makes the e-visa invalid or rejected, with no refund."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application (in English)",
+            "detail": "Completed on evisa.e-gov.kg. The email verification link is valid for 72 hours."
+          },
+          {
+            "name": "Digital photo",
+            "detail": "Recent passport-style digital photo uploaded with the application. The portal does not publish exact specs; use a plain light background, full face."
+          },
+          {
+            "name": "Statement letter",
+            "detail": "Signed statement letter addressed to the Consular Department, MFA of the Kyrgyz Republic, in the portal's sample format: your name, citizenship, passport details, visa category/type, period and reason, plus an undertaking to follow the Law 'On External Migration'."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Payment card",
+            "detail": "Credit/debit card open to international payments. It need not be in your name. Fee non-refundable."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Do not buy tickets first",
+            "detail": "The portal advises buying air tickets only after the e-visa is approved."
+          },
+          {
+            "name": "Registration on arrival",
+            "detail": "Register at your place of stay within 5 working days of entry unless exempt."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Separate e-visa for each child",
+            "detail": "Every traveller, including infants, needs their own e-visa application."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Translations",
+            "detail": "All supporting documents in Kyrgyz or Russian, or translated into one of them."
+          },
+          {
+            "name": "Printed e-visa",
+            "detail": "Print the approved e-visa and carry it with your passport."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Tourist e-Visa (TS)": [
+        {
+          "name": "Tourist statement letter",
+          "detail": "Either your own statement (sample 'Tourist visa TS' - individual) or a letter on the letterhead of a Kyrgyz tour company confirming the invitation and that it will arrange accommodation and excursions, signed and stamped."
+        }
+      ],
+      "Relatives Visa (RL) - family visit": [
+        {
+          "name": "Statement letter (individual)",
+          "detail": "Statement in the portal's 'citizen' sample stating the family reason. It can be submitted by the relative on your behalf, stating the relationship."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "e.g. birth/marriage certificate or NADRA FRC, translated into Russian or Kyrgyz."
+        },
+        {
+          "name": "Relative's ID",
+          "detail": "Copy of the Kyrgyz relative's passport/ID."
+        }
+      ],
+      "Business e-Visa (B)": [
+        {
+          "name": "Business statement/invitation letter",
+          "detail": "On the Kyrgyz organisation's letterhead, signed by its head and stamped. States the activity (negotiations, conference, meeting, sports event, medical treatment), the duration and that no employment or profit is involved."
+        },
+        {
+          "name": "Company registration of the host",
+          "detail": "Registration details of the inviting Kyrgyz legal entity, if requested."
+        }
+      ],
+      "Transit e-Visa (TR)": [
+        {
+          "name": "Onward ticket and visa",
+          "detail": "Ticket leaving Kyrgyzstan within 3 days and visa for the next country if needed."
+        }
+      ]
+    }
   },
   {
     "slug": "morocco",
@@ -3035,9 +5187,266 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://en.wikipedia.org/wiki/Visa_policy_of_Morocco",
       "https://en.dailypakistan.com.pk/28-Dec-2022/morocco-s-visit-visa-from-pakistan-made-easy-here-is-the-process",
       "https://www.apricottours.pk/morocco-visit-visa-from-pakistan/",
-      "https://www.urdupoint.com/travel/visa/morocco.html"
+      "https://www.urdupoint.com/travel/visa/morocco.html",
+      "https://www.acces-maroc.ma/assets/langues/locale-en.json (official portal eligibility messages)"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "embassy-visa",
+        "name": "Visa from the Embassy of Morocco, Islamabad (or Consulate, Karachi)",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders without a qualifying third-country visa or residence permit must get a sticker visa from the Moroccan Embassy in Islamabad or the Consulate in Karachi. There is no visa on arrival.",
+        "requiresAny": [],
+        "conditions": [
+          "No visa on arrival.",
+          "The Embassy may call you for an interview and may refuse without giving reasons.",
+          "Fees and document lists are not published on an official Moroccan website. Confirm with the Embassy before submitting."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Not officially published (secondary sources: about 770 MAD single entry).",
+        "stay": "Up to 30 days typically (as granted)",
+        "validity": "Up to 3 months",
+        "processing": "About 2-3 weeks (secondary sources)",
+        "howToApply": "Submit in person at the Embassy of Morocco, House 6, Gomal Road, E-7, Islamabad (+92 51 265 4744/45), or at the Consulate in Karachi."
+      },
+      {
+        "id": "conditional-evisa",
+        "name": "Conditional e-Visa (acces-maroc.ma) for holders of a qualifying visa or residence permit",
+        "kind": "eVisa",
+        "summary": "Pakistanis holding a valid multiple-entry visa or a residence permit from the Schengen area, the US, UK, Canada, Australia, Japan, Ireland or New Zealand, or a UAE residence permit, can apply online for a single-entry 30-day e-visa.",
+        "requiresAny": [
+          "US_VISA",
+          "UK_VISA",
+          "SCHENGEN_VISA",
+          "CANADA_VISA",
+          "AUSTRALIA_VISA",
+          "NZ_VISA",
+          "JAPAN_VISA",
+          "IRELAND_VISA",
+          "US_UK_EU_RESIDENCE",
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "The additional visa must be MULTIPLE ENTRY, already in force and valid for more than 90 days (official portal rule).",
+          "A residence permit must be valid for more than 180 days (official portal rule).",
+          "Only physical visa stickers stamped in the passport or physical residence cards count. Electronic visas (e.g. UK eVisa, ETA/ESTA) do not.",
+          "GCC_RESIDENCE: only a UAE residence permit qualifies. Other GCC residence permits do not.",
+          "Residence permits from Canada, Australia, Japan, Ireland and NZ also qualify.",
+          "Passport valid more than 90 days (official portal rule; 6 months advised).",
+          "Your exit date cannot be after the expiry of your passport, residence permit or additional visa."
+        ],
+        "fee": null,
+        "feeNote": "Shown only during the application. Secondary sources cite about 770 MAD (not officially confirmed). Non-refundable.",
+        "stay": "Up to 30 days, single entry",
+        "validity": "Up to 180 days from issue (shown on the e-visa)",
+        "processing": "About 3 working days (secondary). Longer if extra checks are needed.",
+        "howToApply": "Apply only at www.acces-maroc.ma. Check eligibility, create an account, upload documents, pay online and print the e-visa (AEVM).",
+        "documents": [
+          {
+            "name": "Passport scan",
+            "detail": "Bio page. Passport valid more than 90 days (6 months recommended)."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent digital passport photo uploaded on the portal."
+          },
+          {
+            "name": "Qualifying visa or residence card",
+            "detail": "Scan of the physical multiple-entry visa (valid more than 90 days) or residence card (valid more than 180 days), with its number."
+          },
+          {
+            "name": "Hotel booking / host address",
+            "detail": "Accommodation details in Morocco."
+          },
+          {
+            "name": "Return ticket",
+            "detail": "Booking leaving Morocco within 30 days."
+          },
+          {
+            "name": "Printed e-visa",
+            "detail": "Carry it with your passport and the qualifying visa/residence card."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Sticker visa at a Moroccan consulate in your country of residence",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis legally resident abroad can apply at the Moroccan mission where they live (secondary sources).",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Valid residence permit of the country of application.",
+          "Mission-specific requirements apply."
+        ],
+        "fee": null,
+        "feeNote": "As per that mission.",
+        "stay": "As granted",
+        "validity": "As granted",
+        "processing": "As per mission",
+        "howToApply": "Contact the Moroccan embassy/consulate in your country of residence."
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit (no visa)",
+        "kind": "Visa-free",
+        "summary": "Airside transit without a visa is generally allowed for up to 24 hours if you do not leave the international zone (secondary source, so check with your airline).",
+        "requiresAny": [],
+        "conditions": [
+          "Do not pass immigration.",
+          "Connecting flight within 24 hours."
+        ],
+        "fee": null,
+        "feeNote": "Free",
+        "stay": "Airside only",
+        "howToApply": "No application."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Biometric passport valid at least 6 months beyond travel, with at least one blank page. Attach previous passports (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Passport photocopies",
+            "detail": "Bio pages plus all pages with visas from other countries, on full uncut A4 sheets (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of the national identity card (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Family Registration Certificate",
+            "detail": "NADRA FRC / birth registration certificate (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "Completed and signed. Details must match the passport (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Photos",
+            "detail": "2-3 recent photos, 4 x 3 cm, white (some sources say white or blue) background (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Covering letter",
+            "detail": "Addressed to the Embassy of the Kingdom of Morocco, Islamabad, stating purpose, dates and itinerary (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statement",
+            "detail": "Last 6 months, showing sufficient funds. No official minimum. Agencies suggest about PKR 300,000 (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Tax documents",
+            "detail": "Latest income tax return or NTN certificate (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employment letter",
+            "detail": "Job certificate/employer reference letter showing position and salary (salaried) (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Business proof",
+            "detail": "Business profile and registration documents (business owners) (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Flight reservation",
+            "detail": "Confirmed return air ticket reservation (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Hotel reservation for the whole stay, or host invitation (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Travel insurance",
+            "detail": "Travel medical insurance for the stay. Listed by some agencies (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter",
+            "detail": "From the host in Morocco, attested by Morocco's Ministry of Foreign Affairs, with a copy of the host's Moroccan ID or residence permit (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Fee confirmation",
+            "detail": "Confirm the visa fee with the Embassy/Consulate before submitting. The fee is not published officially (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          },
+          {
+            "name": "Interview",
+            "detail": "The Embassy may call you for an interview in Islamabad and can refuse without reasons (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Family/Friends Visit Visa (Embassy)": [
+        {
+          "name": "Attested invitation from family",
+          "detail": "Invitation from the relative in Morocco, attested by the Ministry of Foreign Affairs, African Cooperation and Moroccan Expatriates, with a copy of their CNIE/ID (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+        },
+        {
+          "name": "Undertaking for costs",
+          "detail": "Attested undertaking by the host to cover medical treatment or repatriation if needed (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "Marriage/birth certificate with Arabic or English translation if in Urdu (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+        }
+      ],
+      "Business Visa (Embassy)": [
+        {
+          "name": "Moroccan company invitation",
+          "detail": "Letter from the Moroccan company stating the purpose and dates (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+        },
+        {
+          "name": "Pakistani company documents",
+          "detail": "Business profile, registration and NTN (unconfirmed: no official Moroccan checklist is published online; taken from Pakistani travel-agency/press summaries of the Embassy's list)."
+        }
+      ],
+      "Conditional e-Visa (acces-maroc.ma)": [
+        {
+          "name": "Qualifying visa/residence card",
+          "detail": "Physical multiple-entry visa (US, UK, Schengen, Canada, Australia, Japan, Ireland or NZ) valid more than 90 days and already in force, or a residence card from those countries or the UAE valid more than 180 days. E-visas are not accepted."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "More than 90 days remaining (official portal rule)."
+        }
+      ]
+    }
   },
   {
     "slug": "malaysia",
@@ -3637,9 +6046,352 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list",
       "https://assets.publishing.service.gov.uk/media/69c4144a23fcbcd838a6f6be/Transit-v9.pdf",
       "https://assets.publishing.service.gov.uk/media/6a708e7f2d9e185c82e5b444/UK_Visa_requirements_August_2026.pdf",
-      "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk"
+      "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk",
+      "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+      "https://www.gov.uk/transit-visa/check-if-you-need-a-visa"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "standard-visitor-visa",
+        "name": "Standard Visitor visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a visitor visa before travelling to the UK. You apply online, then give fingerprints and a photo at a visa application centre.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply online on GOV.UK, no earlier than 3 months before you travel.",
+          "If you live in the GCC, the US or the EU, you can apply and give biometrics at the visa application centre in your country of residence. Include proof of legal residence there if your passport does not show it.",
+          "The ETA is not open to Pakistani passport holders."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Fees are set by visa length (6 months, 2, 5 or 10 years). See the visa types.",
+        "stay": "Up to 6 months per visit",
+        "validity": "6 months, or 2, 5 or 10 years for long-term visas",
+        "processing": "Usually within 3 weeks after the biometrics appointment",
+        "howToApply": "Apply and pay on GOV.UK, then book a biometrics appointment at the visa application centre (VFS Global). Approved visas are issued as an eVisa, which you view in a UKVI account."
+      },
+      {
+        "id": "direct-airside-transit-visa",
+        "name": "Direct Airside Transit visa (DATV)",
+        "kind": "Embassy visa",
+        "summary": "Pakistan is on the UK's airside-transit visa list. You need a DATV to change planes at a UK airport without passing border control, unless you hold one of the exempting documents below.",
+        "requiresAny": [],
+        "conditions": [
+          "Your onward flight must leave from the same airport, and you must stay airside.",
+          "You need confirmed onward travel and any visa needed for your destination."
+        ],
+        "fee": null,
+        "feeNote": "See the DATV type for the fee.",
+        "stay": "Airside only",
+        "validity": "Per journey",
+        "processing": "Usually within 3 weeks",
+        "howToApply": "Apply online on GOV.UK and give biometrics at a visa application centre.",
+        "documents": [
+          {
+            "name": "Confirmed onward ticket",
+            "detail": "Booking showing the connecting flight from the same UK airport."
+          },
+          {
+            "name": "Entry permission for your destination",
+            "detail": "A visa or other proof that you can enter the country you are flying to."
+          }
+        ]
+      },
+      {
+        "id": "airside-transit-without-visa",
+        "name": "Airside transit without a visa (DATV exemption)",
+        "kind": "Visa-free",
+        "summary": "You can change planes airside at a UK airport without a DATV if you hold one of the documents listed in the UK's Passenger Transit Visa Order.",
+        "requiresAny": [
+          "US_VISA",
+          "CANADA_VISA",
+          "AUSTRALIA_VISA",
+          "NZ_VISA",
+          "IRELAND_VISA",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "A valid visa for Australia, Canada, New Zealand or the USA counts. You do not have to be travelling to that country.",
+          "An expired visa for one of those four countries also counts if you last entered that country on a valid visa less than 6 months ago.",
+          "A valid Irish biometric visa counts.",
+          "These residence documents count: a valid US green card (I-551), a Canadian PR card issued on or after 28 June 2002, an Australian or New Zealand permanent resident visa, or an EEA or Swiss residence permit in the common format.",
+          "A long-stay national (type D) visa from an EEA state or Switzerland counts. An ordinary short-stay Schengen (C) visa is not on the list.",
+          "Electronic visas, and printouts of them, are not accepted unless the airline can verify them.",
+          "You must stay airside and leave from the same airport."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "GBP"
+        },
+        "feeNote": "No UK visa fee.",
+        "stay": "Airside only, same-day connection",
+        "howToApply": "No application. Carry the exempting document and show it at check-in and at the transfer desk.",
+        "documents": [
+          {
+            "name": "Exempting document (original)",
+            "detail": "A physical visa or residence card from the list. eVisas and printouts are not accepted unless the airline can verify them."
+          },
+          {
+            "name": "Onward boarding pass or ticket",
+            "detail": "A same-day connecting flight from the same airport."
+          }
+        ]
+      },
+      {
+        "id": "visitor-in-transit-visa",
+        "name": "Visitor in Transit visa (landside, up to 48 hours)",
+        "kind": "Embassy visa",
+        "summary": "This visa is for passing through UK border control on the way to another country, for example to change airports or collect bags. You must leave within 48 hours.",
+        "requiresAny": [],
+        "conditions": [
+          "You must be genuinely travelling to a country outside the Common Travel Area. Travel to Ireland via the UK needs a Standard Visitor visa.",
+          "You need confirmed onward travel within 48 hours and evidence that you can enter your destination.",
+          "If you will stay longer than 48 hours, or transit often over 6 months, you need a Standard Visitor visa instead."
+        ],
+        "fee": null,
+        "feeNote": "See the Visitor in Transit visa type for the fee.",
+        "stay": "Up to 48 hours",
+        "validity": "Per journey",
+        "processing": "Usually within 3 weeks",
+        "howToApply": "Apply online on GOV.UK and give biometrics at a visa application centre.",
+        "documents": [
+          {
+            "name": "Confirmed onward travel within 48 hours",
+            "detail": "Ticket or booking leaving the UK within 48 hours of arrival."
+          },
+          {
+            "name": "Entry permission for your destination",
+            "detail": "A visa or residence permit for the country you are going to, if you need one."
+          }
+        ]
+      },
+      {
+        "id": "landside-transit-without-visa",
+        "name": "Transit Without Visa scheme (landside, leave by 23:59 next day)",
+        "kind": "Visa-free",
+        "summary": "If you hold certain US, Canadian, Australian, New Zealand, Irish or EEA documents, a UK Border Force officer can let you transit landside without a UK visa. You must arrive and leave by air and fly out by 23:59 the day after you arrive.",
+        "requiresAny": [
+          "US_VISA",
+          "CANADA_VISA",
+          "AUSTRALIA_VISA",
+          "NZ_VISA",
+          "IRELAND_VISA",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must arrive and leave by air, with a confirmed flight leaving the UK before 23:59 on the day after you arrive.",
+          "You must be travelling to or from Australia, Canada, New Zealand or the USA (or on a reasonable route to or from it) and hold a valid visa for that country. If you are coming from one of them, you can instead have entered it on a valid visa less than 6 months ago.",
+          "These also qualify: Australian, Canadian (issued after 28 June 2002) or New Zealand permanent residence, a US green card (I-551) issued on or after 21 April 1998, an EEA or Swiss common-format residence permit, or an EEA or Swiss type D visa.",
+          "An Irish biometric visa qualifies if you are travelling on to Ireland, or if you are coming from Ireland and were admitted there on it less than 3 months ago.",
+          "Electronic visas, including printouts, are not accepted.",
+          "The route must be reasonable, and you must be assured of entry to your destination. A Border Force officer decides at the border.",
+          "The scheme was dropped from the Immigration Rules by mistake in March 2026. It now runs as a published concession on the same terms (Home Office transit guidance v9, 25 March 2026)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "GBP"
+        },
+        "feeNote": "No UK visa fee.",
+        "stay": "Until 23:59 on the day after arrival",
+        "processing": "Decided at the UK border",
+        "howToApply": "No application. Show the qualifying document and your onward booking to Border Force on arrival.",
+        "documents": [
+          {
+            "name": "Qualifying document (original, physical)",
+            "detail": "A valid visa or residence document from the list. Electronic versions are not accepted."
+          },
+          {
+            "name": "Confirmed onward flight",
+            "detail": "A booking in your name leaving before 23:59 on the day after arrival."
+          },
+          {
+            "name": "Entry permission for your destination",
+            "detail": "A visa or residence permit for the onward country, if one is needed."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Current passport",
+            "detail": "Must be valid for the whole of your stay in the UK. Bring the original to the visa application centre; it is returned the same day."
+          },
+          {
+            "name": "Previous passports",
+            "detail": "Copies of old passports showing travel to other countries. The online form asks for 10 years of travel history."
+          },
+          {
+            "name": "Proof of legal residence (if applying outside Pakistan)",
+            "detail": "For example a GCC residence permit, a US green card or an EU residence card, if your passport does not already show your right to live where you apply."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online visa application",
+            "detail": "Completed and paid on GOV.UK, no earlier than 3 months before travel. You give your travel dates, UK address, trip cost, home address, parents' details, income and any criminal or immigration history."
+          },
+          {
+            "name": "Biometrics appointment",
+            "detail": "Fingerprints and a digital photo are taken at the visa application centre, so you do not need to bring a printed photo."
+          },
+          {
+            "name": "Appointment confirmation and document upload",
+            "detail": "Upload or scan your supporting documents through the visa application centre service before or at the appointment. Where possible, use digital images of originals, not photocopies."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Must clearly show you can access the funds and where the money comes from. Statements or bank letters must be less than 1 year old; recent months are most useful. Credit-card statements and photocopies of bank cards are not useful."
+          },
+          {
+            "name": "Proof of income",
+            "detail": "Salary slips or an employer letter confirming salary. Property or rental income documents and tax returns can also help show ties and income."
+          },
+          {
+            "name": "Sponsor's finances (if someone else pays)",
+            "detail": "Evidence that the sponsor has enough money for themselves, their dependants and your trip, and what support they give and how. Their utility or council tax bills are not useful."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer letter",
+            "detail": "On company letterhead, stating your role, salary and length of employment, plus employer contact details. It should confirm your approved leave if possible."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Business registration documents or recent invoices. In Pakistan this is typically SECP or chamber registration and NTN or tax records."
+          },
+          {
+            "name": "Students",
+            "detail": "A letter from your school or university confirming enrolment and your leave of absence."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Travel dates and planned activities",
+            "detail": "Give these in the online form. Hotel and flight bookings are listed by the Home Office as not useful evidence, unless you are transiting."
+          },
+          {
+            "name": "Accommodation details",
+            "detail": "Your UK address or host's address. If a host provides accommodation, include their letter (see below)."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter from the host",
+            "detail": "Says who you are visiting, your relationship, how long you will stay, and what accommodation or money they provide."
+          },
+          {
+            "name": "Host's UK immigration status",
+            "detail": "A copy of the host's British passport, eVisa share code or other residence document."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "For example a birth certificate, a marriage certificate or a NADRA Family Registration Certificate (FRC), with a certified English translation if it is not in English."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Proof of relationship to a parent or guardian",
+            "detail": "Mandatory. A birth certificate, adoption papers or equivalent legal document."
+          },
+          {
+            "name": "Parent's passport copy",
+            "detail": "If the parent or guardian is not also applying, a copy of the photo page of their passport showing their signature and passport number."
+          },
+          {
+            "name": "Parental consent letter (if not travelling with a parent)",
+            "detail": "Signed by the parent or guardian. It must give consent to the trip, who the child travels with (with that adult's passport number), who will care for the child in the UK, and how the child will travel. The application may be refused without it."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Certified translations",
+            "detail": "Every document not in English or Welsh needs a full translation. It must include the translator's confirmation of accuracy, the date, the translator's full name and signature, and contact details. Urdu documents such as NADRA records are included."
+          },
+          {
+            "name": "TB test certificate",
+            "detail": "Only if staying more than 6 months. It must come from a Home Office-approved clinic in Pakistan."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Standard Visitor visa (up to 6 months)": [
+        {
+          "name": "Business invitation (business visits)",
+          "detail": "A letter from the UK company or event organiser describing the activity, dates, and whether they cover any costs. For intra-company visits, an employer letter confirming the purpose and that client work is not the main purpose."
+        },
+        {
+          "name": "Medical treatment (if visiting for treatment)",
+          "detail": "A doctor's letter giving the condition, estimated cost and length of treatment, and where it will happen, plus proof that you can pay."
+        }
+      ],
+      "Long-term Standard Visitor visa (2 years)": [
+        {
+          "name": "Evidence of a continuing need to visit",
+          "detail": "For example regular family visits or repeated business trips, plus a travel history showing previous visits complied with visa conditions. If refused for the long-term visa, the fee is not refunded even if a shorter visa is granted."
+        }
+      ],
+      "Long-term Standard Visitor visa (5 years)": [
+        {
+          "name": "Evidence of a continuing need to visit",
+          "detail": "The same as for the 2-year visa: a record of compliant UK visits and a clear reason for frequent travel."
+        }
+      ],
+      "Long-term Standard Visitor visa (10 years)": [
+        {
+          "name": "Evidence of a continuing need to visit",
+          "detail": "The same as for the 2-year visa: a record of compliant UK visits and a clear reason for frequent travel."
+        }
+      ],
+      "Direct Airside Transit visa (DATV)": [
+        {
+          "name": "Confirmed onward ticket",
+          "detail": "A same-day connecting flight from the same UK airport."
+        },
+        {
+          "name": "Visa or entry permission for your destination",
+          "detail": "Proof that you can enter the final country."
+        }
+      ],
+      "Visitor in Transit visa": [
+        {
+          "name": "Onward travel within 48 hours",
+          "detail": "A confirmed booking leaving the UK within 48 hours of arrival."
+        },
+        {
+          "name": "Visa or entry permission for your destination",
+          "detail": "Proof that you can enter the final country."
+        }
+      ]
+    }
   },
   {
     "slug": "usa",
@@ -3695,9 +6447,228 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://travel.state.gov/content/travel/en/News/visas-news/niv-fee-increases-to-take-effect-june-17-2023.html",
       "https://gy.usembassy.gov/nonimmigrant-visas/",
       "https://bg.usembassy.gov/wp-content/uploads/sites/231/2026/04/2026-03-30_Schedule-of-Fees-Poster.pdf",
-      "https://pk.usembassy.gov/visas/"
+      "https://pk.usembassy.gov/visas/",
+      "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+      "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html",
+      "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/frequently-asked-questions.html",
+      "https://pk.usembassy.gov/consular-services-update-april-3-2026/",
+      "https://www.dawn.com/news/2020480/pakistan-gets-a-pass-on-new-us-visa-bond-rule",
+      "https://www.boundless.com/blog/us-embassy-and-consulate-statuses"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "b1-b2-visitor-visa",
+        "name": "B1/B2 visitor visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis need a B1/B2 visa for tourism, family visits or business trips. You fill in the online DS-160 form, pay the fee and attend an in-person interview.",
+        "requiresAny": [],
+        "conditions": [
+          "You must apply in your country of nationality or residence.",
+          "Pakistan is not on the visa-bond country list (secondary reports, October 2026)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the fee. A separate Visa Integrity Fee may be charged when the visa is issued; its collection could not be confirmed officially.",
+        "stay": "Set by US border officers at entry, usually up to 6 months",
+        "validity": "Up to 60 months, at the consular officer's discretion",
+        "processing": "Interview waits in Pakistan are long. Islamabad was reported at about a year ahead in October 2026 (secondary estimate). Some cases need extra administrative processing after the interview.",
+        "howToApply": "Complete the DS-160 online, pay the MRV fee and book an interview through the official US visa appointment service for Pakistan. The interview is at the US Embassy in Islamabad or the Consulate General in Karachi."
+      },
+      {
+        "id": "b1-b2-in-country-of-residence",
+        "name": "B1/B2 visa applied for in your country of residence",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis who live legally in another country, such as a GCC state, the UK or an EU country, can apply for the same B1/B2 visa at the US embassy or consulate there instead of in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a resident of that country. US rules from September 2025 say visa applicants should apply in their country of nationality or residence.",
+          "Bring proof of your residence status, such as a residence permit or Emirates ID."
+        ],
+        "fee": null,
+        "feeNote": "Same MRV fee as the B1/B2 visa.",
+        "stay": "Usually up to 6 months per entry",
+        "validity": "Up to 60 months",
+        "processing": "Depends on wait times at that post",
+        "howToApply": "Use the US visa appointment service for that country and attend an interview there.",
+        "documents": [
+          {
+            "name": "Residence permit or visa of the country where you apply",
+            "detail": "A valid residence permit, plus an ID card where one is issued, such as an Emirates ID or Saudi Iqama."
+          }
+        ]
+      },
+      {
+        "id": "c1-transit-visa",
+        "name": "C1 transit visa",
+        "kind": "Embassy visa",
+        "summary": "This visa is for immediate, continuous transit through the US to another country. A valid B1/B2 visa can also be used for transit.",
+        "requiresAny": [],
+        "conditions": [
+          "The US has no transit-without-visa option for Pakistani passport holders. All international passengers pass through US immigration, even when connecting.",
+          "You need an onward ticket and any visa needed for your final destination."
+        ],
+        "fee": null,
+        "feeNote": "See the C1 transit visa type for the fee.",
+        "stay": "Up to 29 days for transit",
+        "validity": "Not confirmed",
+        "processing": "Same interview process as the B1/B2 visa",
+        "howToApply": "Same process as the B1/B2: DS-160, fee payment and an interview.",
+        "documents": [
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed onward travel out of the US."
+          },
+          {
+            "name": "Visa for your final destination",
+            "detail": "If your destination country requires one."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Current passport",
+            "detail": "Valid for at least 6 months beyond your intended stay in the US, unless a country-specific agreement exempts you. Must have a blank page."
+          },
+          {
+            "name": "Previous passports",
+            "detail": "Bring all old passports, especially any with earlier US visas or other travel."
+          },
+          {
+            "name": "CNIC",
+            "detail": "Your Pakistani national ID card. Usual practice for Pakistani applicants; bring it to the interview."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "DS-160 confirmation page",
+            "detail": "Print the confirmation page with the barcode from the online nonimmigrant visa application, and keep the application ID."
+          },
+          {
+            "name": "Photo",
+            "detail": "Color, 2 x 2 inches (51 x 51 mm), taken within the last 6 months, plain white or off-white background, full face, no glasses (since 1 November 2016), not digitally altered. It is uploaded with the DS-160, and some posts ask for a printed copy."
+          },
+          {
+            "name": "MRV fee receipt and appointment letter",
+            "detail": "Proof of payment of the non-refundable application fee and your interview appointment confirmation."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statements",
+            "detail": "Recent personal bank statements showing you can pay for the trip. Show them only if the officer asks."
+          },
+          {
+            "name": "Tax records",
+            "detail": "Income tax returns or NTN certificate (FBR) showing declared income."
+          },
+          {
+            "name": "Property and assets",
+            "detail": "Property documents or other assets that show ties to Pakistan."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer letter",
+            "detail": "On letterhead, stating your position, salary, length of service and approved leave."
+          },
+          {
+            "name": "Business documents (business owners)",
+            "detail": "Business registration (SECP, chamber or partnership deed) and business bank statements or tax records."
+          },
+          {
+            "name": "Student documents",
+            "detail": "An enrolment letter from your school or university, if applicable."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Trip purpose and itinerary",
+            "detail": "A short description of where you will go and why. Do not buy non-refundable tickets before the visa is issued."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter from the host",
+            "detail": "Gives the host's name, US address and status (citizen, green card holder or visa holder), your relationship and visit dates. Bring it if you have one; it is not mandatory."
+          },
+          {
+            "name": "Host's status documents (copies)",
+            "detail": "A copy of the host's US passport, green card or visa, if you are visiting family."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Birth certificate and B-Form (CRC)",
+            "detail": "Proof of the child's relationship to the parents. Usual practice; check the embassy instructions for children's interview attendance."
+          },
+          {
+            "name": "Parents' documents",
+            "detail": "Copies of the parents' passports and visas. If one parent is not travelling, a consent letter is advisable (usual practice, not an official list)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Ties to Pakistan",
+            "detail": "Anything showing you will return: family, job, business, property or studies. The interviewing officer assesses this."
+          },
+          {
+            "name": "Social media identifiers",
+            "detail": "The DS-160 asks for the social media handles you have used in the last 5 years. Answer completely."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "B1/B2 Visitor visa (business/tourism)": [
+        {
+          "name": "Business invitation (B1 trips)",
+          "detail": "A letter from the US company or conference organiser describing the purpose, dates and who pays. Add a letter from your Pakistani employer confirming the business trip."
+        },
+        {
+          "name": "Medical treatment (if visiting for treatment)",
+          "detail": "A letter from the US doctor or hospital with the diagnosis, treatment plan and estimated cost, plus proof of funds to pay."
+        }
+      ],
+      "C1 Transit visa": [
+        {
+          "name": "Onward ticket",
+          "detail": "A confirmed booking for the onward flight out of the US."
+        },
+        {
+          "name": "Destination visa",
+          "detail": "A visa or residence permit for the final country, if needed."
+        }
+      ]
+    }
   },
   {
     "slug": "canada",
@@ -3777,9 +6748,286 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html",
       "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/transit-visa.html",
       "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/transit-visa/apply.html",
-      "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=420&top=16"
+      "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=420&top=16",
+      "https://ircc.canada.ca/english/pdf/kits/forms/IMM5853E.pdf",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/letter-invitation.html",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/parent-grandparent-super-visa/eligibility.html",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/parent-grandparent-super-visa/get-documents.html",
+      "https://visa.vfsglobal.com/pak/en/can/passport-submission"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "visitor-visa-trv",
+        "name": "Visitor visa (Temporary Resident Visa)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis need a visitor visa for Canada; the eTA is not open to them. You apply online and give biometrics at a visa application centre. After approval you send in your passport for the visa to be stamped.",
+        "requiresAny": [],
+        "conditions": [
+          "Your passport should be valid for at least 6 months from your travel date.",
+          "Pakistanis living in a GCC country apply online in the same way and give biometrics at a VFS centre in that country. Include a copy of your Gulf residence visa if it is not in your current passport."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "CAD 100 processing fee plus CAD 85 biometrics. See the visa types.",
+        "stay": "Usually up to 6 months, as set by the border officer",
+        "validity": "Single or multiple entry; multiple-entry visas run up to 10 years or until the passport expires",
+        "processing": "Varies; check the IRCC processing-times tool. Applications filed in Pakistan are handled by the Abu Dhabi visa office.",
+        "howToApply": "Apply on the IRCC Portal, pay online, and book biometrics at VFS Global in Islamabad, Lahore or Karachi after you receive the instruction letter. If approved, send your passport with the IRCC passport request letter to VFS."
+      },
+      {
+        "id": "super-visa",
+        "name": "Super Visa (parents and grandparents)",
+        "kind": "Embassy visa",
+        "summary": "This is a long-stay multiple-entry visa for parents and grandparents of Canadian citizens or permanent residents. It allows stays of up to 5 years per entry.",
+        "requiresAny": [],
+        "conditions": [
+          "The host must be your child or grandchild (biological or adopted), aged 18 or over, living in Canada, and a Canadian citizen, permanent resident or registered Indian.",
+          "The host must meet the minimum income for the family size (LICO) and sign an invitation letter promising financial support for the whole visit.",
+          "You need private health insurance from a Canadian insurer or an approved foreign insurer. It must cover at least CAD 100,000 for emergencies and be valid for at least 1 year from entry.",
+          "You need an immigration medical exam.",
+          "You must be outside Canada when you apply."
+        ],
+        "fee": null,
+        "feeNote": "Same CAD 100 visa fee plus CAD 85 biometrics.",
+        "stay": "Up to 5 years per entry",
+        "validity": "Up to 10 years",
+        "processing": "Varies",
+        "howToApply": "Apply on the IRCC Portal under the super visa option, then give biometrics at VFS Global.",
+        "documents": [
+          {
+            "name": "Invitation letter with promise of financial support",
+            "detail": "From the child or grandchild in Canada, listing everyone counted in the family size."
+          },
+          {
+            "name": "Proof of host's income",
+            "detail": "Evidence that the host meets the LICO minimum income for their family size."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "Birth certificates showing the parent or grandparent link to the host."
+          },
+          {
+            "name": "Medical insurance",
+            "detail": "Canadian or approved insurer, at least CAD 100,000 coverage, valid at least 1 year from entry."
+          },
+          {
+            "name": "Immigration medical exam",
+            "detail": "Done by an IRCC panel physician."
+          }
+        ]
+      },
+      {
+        "id": "transit-visa",
+        "name": "Transit visa (airport connection under 48 hours)",
+        "kind": "Embassy visa",
+        "summary": "This visa is for connecting between international flights at a Canadian airport within 48 hours. It is free.",
+        "requiresAny": [],
+        "conditions": [
+          "Pakistan is not eligible for Canada's Transit Without Visa program, so a transit visa is needed even to stay airside.",
+          "Stays over 48 hours, or travel by land or sea, need a visitor visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "CAD"
+        },
+        "feeNote": "Free, including biometrics.",
+        "stay": "48 hours or less, in the airport",
+        "validity": "Per journey (1 or 2 entries)",
+        "processing": "Varies",
+        "howToApply": "Apply on the IRCC Portal and choose the transit option.",
+        "documents": [
+          {
+            "name": "Onward ticket",
+            "detail": "A connecting flight within 48 hours."
+          },
+          {
+            "name": "Visa for your destination",
+            "detail": "If needed for the final country."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Current passport (scan)",
+            "detail": "Valid for at least 6 months from your travel date, with at least one blank page. Each traveller, including children, needs their own passport."
+          },
+          {
+            "name": "Copies of current and previous passports",
+            "detail": "For applications through the Islamabad, Lahore or Karachi visa centres: copies of the bio page and every non-blank page of current and previous passports. Submit a copy for each application even if you also submit the original."
+          },
+          {
+            "name": "Original passport after approval",
+            "detail": "Sent to VFS with the IRCC passport request letter so the visa can be stamped in."
+          },
+          {
+            "name": "Gulf residence visa (GCC residents)",
+            "detail": "A copy if your latest Gulf residence visa is not in your current passport."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application (IRCC Portal)",
+            "detail": "The visitor visa application with all questions answered. A personalised checklist is generated from your answers."
+          },
+          {
+            "name": "Family Information form (IMM 5645)",
+            "detail": "Required if it appears on your checklist. It covers your spouse, parents and children."
+          },
+          {
+            "name": "Schedule 1 (IMM 5257 SCH1)",
+            "detail": "Only if you answered yes to any background question on the application form."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "Fingerprints and photo at a VFS Global centre after you receive the biometric instruction letter. Book soon after the letter arrives to avoid delays. Valid for 10 years."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statements",
+            "detail": "IRCC asks for at least 6 months of account history including balances, showing the bank's name and contact details and your name and address. The Abu Dhabi office checklist asks for at least the last 3 months."
+          },
+          {
+            "name": "Other income proof",
+            "detail": "Employment letter, pay slips, pension, investments, property or business registration documents."
+          },
+          {
+            "name": "Sponsor documents (if someone else pays)",
+            "detail": "A signed letter from the payer explaining the relationship, a copy of their passport or photo ID, and a bank certificate proving sufficient funds, all dated within 3 months of applying."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer letter",
+            "detail": "Confirms your position, salary, length of service and approved leave. IRCC guidance asks for one dated within 3 months."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Copies of the company trade licence or registration showing its expiry date and number of shareholders, with an English or French translation, plus personal bank statements for the last 3 months."
+          },
+          {
+            "name": "Students",
+            "detail": "An official document confirming your enrolment at an academic institution."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Purpose of travel and itinerary",
+            "detail": "How long you will stay and what you will do in Canada, including registrations for any events or programs."
+          },
+          {
+            "name": "Flight itinerary, hotel booking and travel insurance",
+            "detail": "Where applicable. Do not buy non-refundable tickets before approval."
+          },
+          {
+            "name": "Travel history",
+            "detail": "Copies of previous passports or visas used for travel outside Pakistan in the last 10 years. Recommended."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Letter of invitation",
+            "detail": "From the host. About you: name, date of birth, address and phone, relationship, purpose, length of stay, where you will stay and who pays, and departure date. About the host: name, date of birth, Canadian address and phone, job title, status in Canada, and family details."
+          },
+          {
+            "name": "Host's status proof",
+            "detail": "A copy of the host's Canadian passport, citizenship certificate, PR card or IMM 1000/5292, or Indian status card."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "For example a birth certificate, marriage certificate or NADRA FRC, translated into English or French if needed."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Consent letter from the non-travelling parent",
+            "detail": "Required if the child travels alone or with only one parent. Attach a copy of that parent's ID showing their signature, such as the passport bio and signature pages."
+          },
+          {
+            "name": "Proof of custody",
+            "detail": "Where applicable, instead of or as well as the consent letter."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Certified translations",
+            "detail": "Required for every document not in English or French."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Super Visa (parents and grandparents)": [
+        {
+          "name": "Invitation letter with promise of financial support",
+          "detail": "Must also list the people counted in the host's family size."
+        },
+        {
+          "name": "Host's minimum income proof",
+          "detail": "Proof that the host's income meets the LICO minimum for their family size, using the documents IRCC specifies (for example a CRA notice of assessment)."
+        },
+        {
+          "name": "Private medical insurance",
+          "detail": "From a Canadian insurer or an approved foreign insurer, at least CAD 100,000 emergency coverage, valid at least 1 year from entry."
+        },
+        {
+          "name": "Immigration medical exam",
+          "detail": "Done by an IRCC panel physician in Pakistan."
+        },
+        {
+          "name": "Proof of parent or grandparent relationship",
+          "detail": "Birth certificates linking you to the host."
+        }
+      ],
+      "Transit visa": [
+        {
+          "name": "Onward ticket within 48 hours",
+          "detail": "A confirmed international connecting flight."
+        },
+        {
+          "name": "Visa for your destination",
+          "detail": "If needed."
+        }
+      ],
+      "Visitor visa (Temporary Resident Visa) - single entry": [
+        {
+          "name": "Business visit documents (if travelling for business)",
+          "detail": "Letters from your employer and the Canadian host company outlining the purpose of the visit and who pays the travel costs."
+        }
+      ],
+      "Visitor visa (Temporary Resident Visa) - multiple entry": [
+        {
+          "name": "Business visit documents (if travelling for business)",
+          "detail": "Letters from your employer and the Canadian host company outlining the purpose of the visit and who pays the travel costs."
+        }
+      ]
+    }
   },
   {
     "slug": "mexico",
@@ -3833,9 +7081,244 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.gob.mx/sre/acciones-y-programas/visas-para-extranjeros-8036",
       "https://portales.sre.gob.mx/guiadeviaje/103-ficha-de-paises/390-pakistan",
       "https://embamex.sre.gob.mx/iran/index.php/en/honorary-consul",
-      "https://pakobserver.net/mexico-shares-official-visit-visa-requirements-for-pakistani-citizens/"
+      "https://pakobserver.net/mexico-shares-official-visit-visa-requirements-for-pakistani-citizens/",
+      "https://consulmex.sre.gob.mx/sandiego/images/visasespanol2026/1b_Turista_-_Solvencia_economica.pdf",
+      "https://embamex.sre.gob.mx/iran/index.php/en/visas",
+      "https://embamex.sre.gob.mx/iran/index.php/en/legalization",
+      "https://embamex.sre.gob.mx/iran/index.php/en/alertas-de-viaje",
+      "https://consulmex.sre.gob.mx/guangzhou/index.php/avisos/659-visas-y-permisos-de-residencia-de-otros-paises-para-entrar-a-mexico",
+      "https://embamex.sre.gob.mx/serbia/index.php/consular/traveling-to-mexico",
+      "https://embamex.sre.gob.mx/suecia/index.php/en/travel-to-mexico/visa-information/exemption-from-the-mexican-visa",
+      "https://consulmex.sre.gob.mx/delrio/index.php/servicios-para-extranjeros/visas"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "visitor-visa-embassy",
+        "name": "Visitor visa without permission to work",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis without a qualifying US, UK, Canadian, Japanese or Schengen visa or residence need a Mexican visitor visa. Mexico has no visa-issuing office in Pakistan; the Embassy of Mexico in Tehran covers Pakistan.",
+        "requiresAny": [],
+        "conditions": [
+          "You must attend in person at the embassy for fingerprints, a photo and an interview. The interview is held in Spanish or English.",
+          "The honorary consuls in Karachi and Lahore cannot issue visas.",
+          "The Embassy of Mexico in Iran's travel alert (March 2026) advises against non-essential travel to Iran, so check that visa services are open before you plan."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the fee: USD 56 in cash, non-refundable, under the 2026 fee law.",
+        "stay": "Up to 180 days, as set by immigration at entry",
+        "validity": "Usually 180 days to enter; up to 10 years for the long-term visa",
+        "processing": "1 to 10 working days after the interview (official target)",
+        "howToApply": "Book an appointment through MiConsulado (citas.sre.gob.mx) with the Embassy of Mexico in Tehran, then attend with original documents. Book only once you have every document, because the fee is charged before review."
+      },
+      {
+        "id": "visa-free-with-us-uk-canada-japan-schengen-visa",
+        "name": "Visa-free entry with a valid US, UK, Canadian, Japanese or Schengen visa",
+        "kind": "Visa-free",
+        "summary": "If you hold a valid US, UK, Canadian, Japanese or Schengen visa, you can enter Mexico for tourism, business or transit without a Mexican visa, for up to 180 days.",
+        "requiresAny": [
+          "US_VISA",
+          "UK_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be valid and multiple-entry. Mexican consular pages describe it as 'valid and multiple entries'.",
+          "Some consulates say the visa must stay valid for your whole stay in Mexico; the safest course is a visa valid beyond your departure date.",
+          "Work permits do not count.",
+          "Applies to tourism, business and transit only. You cannot do paid work.",
+          "The immigration officer at the port of entry checks the document, can refuse entry and sets the length of stay (up to 180 days).",
+          "Not confirmed: whether electronic visas, such as a UK eVisa with no sticker, are accepted. Ask the airline or a Mexican consulate before relying on one."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No visa fee. Mexico's non-resident entry fee (Derecho de Estancia), usually included in the air fare, still applies.",
+        "stay": "Up to 180 days",
+        "howToApply": "No application. Show your passport with the qualifying visa at check-in and to Mexican immigration.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid Pakistani passport."
+          },
+          {
+            "name": "Qualifying visa (original, in passport)",
+            "detail": "A valid multiple-entry US, UK, Canadian, Japanese or Schengen visa."
+          },
+          {
+            "name": "Return or onward ticket and accommodation details",
+            "detail": "Immigration may ask for these, plus proof of funds."
+          },
+          {
+            "name": "Completed FMM / entry form",
+            "detail": "The immigration entry record, completed as directed at entry."
+          }
+        ]
+      },
+      {
+        "id": "visa-free-with-permanent-residence",
+        "name": "Visa-free entry with permanent residence in the US, Canada, UK, Japan, Schengen area or Pacific Alliance",
+        "kind": "Visa-free",
+        "summary": "Permanent residents of the US, Canada, the UK, Japan, a Schengen country, or a Pacific Alliance member (Chile, Colombia or Peru) can visit Mexico without a visa for up to 180 days.",
+        "requiresAny": [
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "It must be permanent residence. Mexican consulates state that temporary residence cards do not qualify.",
+          "Canadian, Japanese and Pacific Alliance permanent residence also qualify, though no tag covers them here.",
+          "For tourism, business or transit only. The immigration officer sets the stay, up to 180 days."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No visa fee. The entry fee (Derecho de Estancia) applies.",
+        "stay": "Up to 180 days",
+        "howToApply": "No application. Show your passport and your permanent residence card at check-in and on arrival.",
+        "documents": [
+          {
+            "name": "Permanent residence card (original)",
+            "detail": "For example a US green card, Canadian PR card or UK ILR. It must be permanent, not temporary."
+          }
+        ]
+      },
+      {
+        "id": "visitor-visa-in-country-of-residence",
+        "name": "Visitor visa from a Mexican consulate in your country of residence",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad, for example in the GCC, can apply for the same visitor visa at the Mexican embassy or consulate in that country instead of Tehran.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must show proof of legal stay in the country where you apply.",
+          "Documents issued outside Mexico and that country may need an apostille and an official Spanish translation, depending on the post."
+        ],
+        "fee": null,
+        "feeNote": "Same consular fee as the visitor visa.",
+        "stay": "Up to 180 days",
+        "validity": "Usually 180 days to enter",
+        "processing": "1 to 10 working days after the interview",
+        "howToApply": "Book through MiConsulado (citas.sre.gob.mx) with the Mexican embassy or consulate covering your place of residence.",
+        "documents": [
+          {
+            "name": "Residence permit (original and copy)",
+            "detail": "Proof of legal stay in the country where you apply, such as a UAE residence visa with Emirates ID or a Saudi Iqama."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport (original)",
+            "detail": "Valid and current. Bring copies of the data page, the last page, and all pages with visas or stamps."
+          },
+          {
+            "name": "Proof of legal stay (if not applying in your own country)",
+            "detail": "Original and copy of your residence permit for the country where you apply."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "The Mexican visa application form, fully completed."
+          },
+          {
+            "name": "Photograph",
+            "detail": "One recent passport-size colour photo: face uncovered, front view, no glasses, white background, printed on photo paper."
+          },
+          {
+            "name": "MiConsulado appointment",
+            "detail": "Booked on citas.sre.gob.mx in the visa department. Appointments cannot be transferred between departments."
+          },
+          {
+            "name": "Biometrics and interview",
+            "detail": "You must attend in person for fingerprints, a photo and a consular interview in Spanish or English."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank or investment statements (option 1)",
+            "detail": "Original monthly statements for the last 3 months with your full name and address, bank-stamped or with an official bank letter, showing the required minimum average monthly balance. The 2026 figure at the Mexican consulate in San Diego is USD 4,510. The figure set by the embassy covering Pakistan could not be confirmed."
+          },
+          {
+            "name": "Proof of employment or pension income (option 2)",
+            "detail": "Original documents showing monthly income for the last 3 months above the consulate's threshold (USD 1,460 a month at San Diego in 2026; figures are tied to Mexico's UMA and vary by post). The employment letter must show at least 1 year of service, your name, nationality, role and monthly salary, and the employer's legal name, business, address and contact details. Attach a photo-ID copy of the signer, with matching name and signature."
+          },
+          {
+            "name": "University students",
+            "detail": "Proof of enrolment plus employment, pension or scholarship income meeting the student threshold (USD 860 a month at San Diego in 2026)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer letter",
+            "detail": "On company letterhead, signed. See the details under Financial proof."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Itinerary, return ticket and hotel booking",
+            "detail": "The officer may request these. Do not buy tickets before the visa is issued; the consulate advises against it."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter",
+            "detail": "From the host or company in Mexico, if requested. The officer may ask for one."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Apostille and translation",
+            "detail": "Documents must be in Spanish or English. Pakistani public documents for Mexico must be apostilled by Pakistan's Ministry of Foreign Affairs (Pakistan has been in the Apostille Convention since 11 January 2024); the Embassy of Mexico no longer legalises them. Posts outside Pakistan may ask for an official Spanish translation of foreign documents."
+          },
+          {
+            "name": "Consular fee",
+            "detail": "USD 56 in cash, non-refundable, paid at the appointment. It is charged whether or not the visa is approved."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visitor visa without permission to work (Visa de Visitante sin permiso para realizar actividades remuneradas)": [
+        {
+          "name": "Business invitation (business visits)",
+          "detail": "A letter from the Mexican company describing the meetings, dates and who pays. The officer may request it."
+        }
+      ],
+      "Long-term visitor visa without permission to work (10 years)": [
+        {
+          "name": "Same documents as the visitor visa",
+          "detail": "Issued at the consul's discretion. No extra document list could be confirmed from official sources."
+        }
+      ]
+    }
   },
   {
     "slug": "brazil",
@@ -3886,8 +7369,186 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.gov.br/mre/pt-br/embaixada-islamabad/english/consular-sector/copy_of_vivis-tourism-or-business-visa",
       "https://ec-islamabad.itamaraty.gov.br/",
       "https://www.gov.br/mre/pt-br/embaixada-viena/vistos/vivis",
-      "https://www.gov.br/mre/pt-br/embaixada-liubliana/servicos-consulares-1/vistos-vizumi-visas-1/visto-de-visita-vivis"
+      "https://www.gov.br/mre/pt-br/embaixada-liubliana/servicos-consulares-1/vistos-vizumi-visas-1/visto-de-visita-vivis",
+      "https://www.gov.br/mre/pt-br/consulado-londres/visa-section/types-of-visa/visitor-visa-vivis/visitor-visa-vivis-tourism-and-transit",
+      "https://www.gov.br/mre/pt-br/embaixada-abu-dhabi/abu-dhabi-arquivos/english/consular-services/visa",
+      "https://www.gov.br/mre/pt-br/embaixada-abu-dhabi/abu-dhabi-arquivos/english/consular-services/visa/types-of-visa/business-visa-vitem-ii",
+      "http://www.altayaba.com/images/visa/Punjab&NWFPRegion/VisaRequirments/Brazil.pdf",
+      "https://mofa.gov.pk/press-releases/pakistan-brazil-exchanged-diplomatic-notes-on-business-visas"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "vivis-embassy-islamabad",
+        "name": "Visit visa (VIVIS)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis need a VIVIS visit visa for Brazil for tourism, family visits, business or transit. You apply to the Embassy of Brazil in Islamabad and attend a personal interview.",
+        "requiresAny": [],
+        "conditions": [
+          "Brazil's e-visa is not open to Pakistani passport holders.",
+          "The application must be complete; incomplete files are not accepted."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types; the fee is not officially confirmed.",
+        "stay": "Up to 90 days, extendable by the Federal Police to 180 days in any 12 months",
+        "validity": "Usually up to 1 year",
+        "processing": "No official processing time is published. The embassy reviews the uploaded documents and then sets an interview by email.",
+        "howToApply": "Fill in the online visa form and submit your documents to the Embassy of Brazil in Islamabad (House 72, Street 72, F-8/3), directly or through a Brazilian honorary consulate. Bring originals to the interview."
+      },
+      {
+        "id": "vivis-in-country-of-residence",
+        "name": "VIVIS from a Brazilian embassy or consulate in your country of residence",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad, for example in the GCC, may apply for the VIVIS at the Brazilian embassy or consulate covering where they live.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_UK_EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Unconfirmed: each post sets its own rules. For a business visa, the Embassy of Brazil in Abu Dhabi asks for a UAE residence visa issued at least one year earlier; whether the same applies to the VIVIS could not be confirmed.",
+          "Applications are usually by appointment only. Some nationalities need clearance from Brazil, which can take up to 30 days (Abu Dhabi embassy)."
+        ],
+        "fee": null,
+        "feeNote": "The post's own VIVIS fee applies.",
+        "stay": "Up to 90 days",
+        "validity": "Usually up to 1 year",
+        "processing": "At least 5 working days, or up to 30 days if clearance from Brazil is needed (Abu Dhabi)",
+        "howToApply": "Contact the Brazilian embassy or consulate in your country of residence and book an appointment.",
+        "documents": [
+          {
+            "name": "Residence permit",
+            "detail": "A copy of your valid residence visa or permit for the country where you apply. Some posts require it to be at least a year old."
+          },
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 6 months with at least two blank visa pages (Abu Dhabi embassy)."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 6 months beyond your stay, with blank visa pages. Include a copy of the data page on A4 paper."
+          },
+          {
+            "name": "Previous passport",
+            "detail": "Brazilian consular VIVIS lists ask for your previous passport, if you have one."
+          },
+          {
+            "name": "Birth certificate",
+            "detail": "A NADRA birth certificate, or a marriage certificate if married. It must be attested or apostilled by Pakistan's Ministry of Foreign Affairs."
+          },
+          {
+            "name": "Family Registration Certificate (FRC)",
+            "detail": "From NADRA, attested or apostilled by Pakistan's Ministry of Foreign Affairs. Listed on the embassy page (seen only as a search excerpt)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online visa application form",
+            "detail": "Completed in full on the Brazilian visa form system and printed. Incomplete applications are not accepted."
+          },
+          {
+            "name": "Photograph",
+            "detail": "A recent colour photo, 3x4 cm size under Brazilian consular practice. An older Islamabad embassy sheet asked for two photos."
+          },
+          {
+            "name": "Personal interview",
+            "detail": "In person at the embassy, with originals of all documents."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Personal statement for the last 6 months."
+          },
+          {
+            "name": "Consular fee deposit receipt",
+            "detail": "Original bank deposit slip for the visa fee. The current amount is not officially confirmed."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer letter",
+            "detail": "From your current employer, stating your position and salary."
+          },
+          {
+            "name": "Business documents (business owners)",
+            "detail": "Business registration and recent trade documents."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Flight reservation",
+            "detail": "Round-trip reservation or itinerary."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Required if you do not have an invitation letter from a host in Brazil."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter from the host in Brazil",
+            "detail": "Gives the host's details and address, your relationship, and the dates of your stay. Include a copy of the host's Brazilian ID or residence document."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Police character certificate",
+            "detail": "From the police in your province, verified, attested or apostilled by Pakistan's Ministry of Foreign Affairs."
+          },
+          {
+            "name": "Attestation / apostille",
+            "detail": "Pakistan and Brazil are both in the Apostille Convention (Pakistan since 11 January 2024), so an MOFA apostille is likely to replace attestation. Not confirmed by the embassy; ask which it requires."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visit visa - VIVIS (business)": [
+        {
+          "name": "Invitation letter from the Brazilian company",
+          "detail": "Original letter addressed to the Embassy, in Portuguese, describing the business activities and dates (from an older Islamabad embassy sheet)."
+        },
+        {
+          "name": "Recent import/export or trade documents",
+          "detail": "Showing business links with Brazil (from an older Islamabad embassy sheet)."
+        },
+        {
+          "name": "Letter from your company in Pakistan",
+          "detail": "Confirms your position and the purpose of the trip, and who pays the costs."
+        }
+      ],
+      "Visit visa - VIVIS (tourism/family visit)": [
+        {
+          "name": "Proof of relationship (family visits)",
+          "detail": "NADRA FRC, birth certificate or marriage certificate linking you to the host, attested or apostilled by MOFA."
+        }
+      ]
+    }
   }
 ];

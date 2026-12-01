@@ -14,29 +14,90 @@ export const VISA_BRAND = {
 };
 
 export type VisaKind = "eVisa" | "Embassy visa" | "ETA" | "On arrival";
+/** a way in can also be visa-free (e.g. with a valid US/UK/Schengen visa) */
+export type RouteKind = VisaKind | "Visa-free";
 
-export const KIND_INFO: Record<VisaKind, { label: string; short: string; tone: string }> = {
+export const KIND_INFO: Record<RouteKind, { label: string; short: string; tone: string; stamp: string }> = {
   eVisa: {
+    stamp: "ok",
     label: "eVisa",
     short: "Applied online, approval arrives by email. No passport submission.",
     tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
   ETA: {
+    stamp: "blue",
     label: "ETA",
     short: "Electronic travel authorisation linked to your passport.",
     tone: "bg-teal-50 text-teal-700 border-teal-200",
   },
   "On arrival": {
+    stamp: "blue",
     label: "On arrival",
     short: "Issued at the airport — we prepare everything you must carry.",
     tone: "bg-sky-50 text-sky-700 border-sky-200",
   },
   "Embassy visa": {
+    stamp: "amber",
     label: "Embassy visa",
     short: "Submitted at the embassy / visa centre, often with biometrics or interview.",
     tone: "bg-amber-50 text-amber-700 border-amber-200",
   },
+  "Visa-free": {
+    stamp: "ok",
+    label: "Visa-free",
+    short: "No visa needed if you meet the conditions — just the right documents at the border.",
+    tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
 };
+
+// ─── "WHAT'S IN YOUR PASSPORT" ───
+// Visas / residence permits that unlock easier routes in many countries.
+export const HOLDINGS = {
+  US_VISA: "US visa",
+  UK_VISA: "UK visa",
+  SCHENGEN_VISA: "Schengen visa",
+  CANADA_VISA: "Canada visa",
+  AUSTRALIA_VISA: "Australia visa",
+  NZ_VISA: "New Zealand visa",
+  JAPAN_VISA: "Japan visa",
+  IRELAND_VISA: "Ireland visa",
+  GCC_RESIDENCE: "GCC residence / iqama",
+  US_UK_EU_RESIDENCE: "US, UK or EU residence",
+} as const;
+export type Holding = keyof typeof HOLDINGS;
+
+export interface DocItem {
+  name: string;
+  /** the specifics: size, months, attestation, original vs copy… */
+  detail?: string;
+}
+export interface DocGroup {
+  group: string;
+  items: DocItem[];
+}
+
+export interface VisaRoute {
+  id: string;
+  name: string;
+  /** the standard way in — its fees come from the visa types */
+  main?: boolean;
+  kind: RouteKind;
+  summary: string;
+  /** route is open if the applicant holds ANY of these (empty = open to all) */
+  requiresAny: Holding[];
+  conditions: string[];
+  fee: VisaFee | null;
+  feeNote?: string;
+  stay?: string;
+  validity?: string;
+  processing?: string;
+  howToApply?: string;
+  documents?: DocItem[];
+}
+
+export function routeOpen(r: VisaRoute, held: Holding[]): boolean {
+  return r.requiresAny.length === 0 || r.requiresAny.some((h) => held.includes(h));
+}
 
 export const REGIONS = [
   "Middle East",
@@ -91,7 +152,13 @@ export interface VisaCountry {
   /** extra USD for urgent handling — null = quoted */
   urgentFeeUsd: number | null;
   types: VisaType[];
-  /** full document checklist for Pakistani applicants (empty = generic list) */
+  /** ways in for Pakistani passport holders (main route first) */
+  routes: VisaRoute[];
+  /** detailed, grouped checklist for the main route */
+  docGroups: DocGroup[];
+  /** extra documents for a specific visa type, keyed by type name */
+  typeExtras: Record<string, DocItem[]>;
+  /** flat checklist (older data / fallback when docGroups is empty) */
   documents: string[];
   notes: string[];
   /** official pages the fees and rules were taken from */
@@ -123,6 +190,22 @@ export function documentsFor(c: VisaCountry): string[] {
   return Array.from(new Set(list));
 }
 
+/** Grouped checklist for a route + visa type: researched groups, else the flat list. */
+export function checklistFor(c: VisaCountry, route: VisaRoute | undefined, typeName: string): DocGroup[] {
+  if (route && !route.main && route.documents?.length) {
+    return [{ group: `For the ${route.name}`, items: route.documents }];
+  }
+  const groups: DocGroup[] = c.docGroups.length
+    ? c.docGroups.map((g) => ({ group: g.group, items: [...g.items] }))
+    : [{ group: "Documents", items: documentsFor(c).map((name) => ({ name })) }];
+  const extra = c.typeExtras[typeName];
+  if (extra?.length) groups.push({ group: `Only for: ${typeName}`, items: extra });
+  if (!groups.some((g) => g.items.some((i) => /polio/i.test(i.name + " " + (i.detail || ""))))) {
+    groups[0].items.push({ name: "Polio vaccination certificate", detail: "Required for international travel from Pakistan; issued by NIMS / designated centres." });
+  }
+  return groups;
+}
+
 export const GENERIC_TYPE: VisaType = { name: "Tourist visa", purpose: "Holidays, sightseeing and short leisure trips", fee: null };
 
 export const VISA_SEED_DEFAULTS: Omit<VisaCountry, "slug" | "name"> = {
@@ -137,6 +220,9 @@ export const VISA_SEED_DEFAULTS: Omit<VisaCountry, "slug" | "name"> = {
   urgent: true,
   urgentFeeUsd: null,
   types: [GENERIC_TYPE],
+  routes: [],
+  docGroups: [],
+  typeExtras: {},
   documents: [],
   notes: [],
   sources: [],
@@ -182,6 +268,15 @@ export function totalUsd(c: VisaCountry, t: VisaType | undefined, rates: Rates, 
   const gov = toUsd(t.fee, rates);
   if (gov === null) return null;
   if (urgent && c.urgentFeeUsd === null) return null;
+  return gov + c.serviceFeeUsd + (urgent ? (c.urgentFeeUsd as number) : 0);
+}
+
+/** Price of a route: main route uses the visa type, others carry their own fee. Visa-free → null (nothing to buy). */
+export function routeTotalUsd(c: VisaCountry, route: VisaRoute | undefined, t: VisaType | undefined, rates: Rates, urgent = false): number | null {
+  if (!route || route.main) return totalUsd(c, t, rates, urgent);
+  if (route.kind === "Visa-free" || !route.fee) return null;
+  const gov = toUsd(route.fee, rates);
+  if (gov === null || (urgent && c.urgentFeeUsd === null)) return null;
   return gov + c.serviceFeeUsd + (urgent ? (c.urgentFeeUsd as number) : 0);
 }
 

@@ -89,6 +89,9 @@ export const VISA_SEED: VisaCountry[] = META.map((m, i) => {
           notes: r.notes,
           sources: r.sources,
           checkedOn: r.checkedOn,
+          routes: r.routes ?? [],
+          docGroups: r.docGroups ?? [],
+          typeExtras: r.typeExtras ?? {},
         }
       : {}),
   };

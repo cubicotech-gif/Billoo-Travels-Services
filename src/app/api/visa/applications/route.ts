@@ -3,7 +3,7 @@ import { randomBytes } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/lib/supabase/requireAdmin";
 import { getRates, getVisaCountry } from "@/lib/visaServer";
-import { APPLICATION_STATUSES, totalUsd } from "@/lib/visa";
+import { APPLICATION_STATUSES, routeTotalUsd } from "@/lib/visa";
 
 export const dynamic = "force-dynamic";
 
@@ -38,12 +38,14 @@ export async function POST(request: NextRequest) {
   const country = await getVisaCountry(str(body.countrySlug, 60));
   if (!country) return NextResponse.json({ error: "Unknown destination." }, { status: 400 });
 
+  const route = country.routes.find((r) => r.id === str(body.routeId, 80));
+  const conditional = route && !route.main ? route : undefined;
   const type = country.types.find((t) => t.name === str(body.visaType, 120)) ?? country.types[0];
   const speed = body.speed === "urgent" && country.urgent ? "urgent" : "standard";
   const travellers = Math.min(Math.max(parseInt(String(body.travellers)) || 1, 1), 20);
 
   // Price (USD) is worked out here from the catalogue — never trusted from the browser.
-  const unit = totalUsd(country, type, await getRates(), speed === "urgent");
+  const unit = routeTotalUsd(country, conditional, type, await getRates(), speed === "urgent");
   const quoted = unit !== null ? Math.round(unit * travellers * 100) / 100 : null;
 
   const documents = Array.isArray(body.documents)
@@ -65,7 +67,8 @@ export async function POST(request: NextRequest) {
       ref,
       country_slug: country.slug,
       country_name: country.name,
-      visa_type: type.name,
+      visa_type: conditional ? conditional.name : type.name,
+      route: conditional ? conditional.id : "standard",
       speed,
       nationality: str(body.nationality, 60) || "Pakistan",
       full_name: fullName,
