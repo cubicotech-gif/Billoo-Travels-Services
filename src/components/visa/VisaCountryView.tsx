@@ -86,7 +86,7 @@ export default function VisaCountryView({ country: c, related, rates }: Props) {
               ...(type?.stay ? [["Stay", type.stay]] : []),
               ...(type?.validity ? [["Validity", type.validity]] : []),
               ...(type?.entries ? [["Entries", type.entries]] : []),
-            ].map(([k, v]) => (
+            ].filter(([, v]) => v.length <= 40).map(([k, v]) => (
               <div key={k} className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-2.5">
                 <div className="font-mono text-[9px] tracking-[1.5px] uppercase text-white/40">{k}</div>
                 <div className="font-heading text-[14px] font-semibold text-white">{v}</div>
@@ -169,7 +169,8 @@ export default function VisaCountryView({ country: c, related, rates }: Props) {
                   );
                 })}
               </div>
-              <p className="text-[12px] text-slate-400 mt-2.5">Urgent speeds up our side of the work. The embassy&apos;s own decision time stays the same.</p>
+              {c.processingNote && <p className="text-[13px] text-slate-500 mt-3 mb-0"><strong className="text-midnight">Typical timing:</strong> {c.processingNote}</p>}
+              <p className="text-[12px] text-slate-400 mt-2">Urgent speeds up our side of the work. The embassy&apos;s own decision time stays the same.</p>
             </div>
 
             {/* documents */}
@@ -257,7 +258,15 @@ export default function VisaCountryView({ country: c, related, rates }: Props) {
                     <span className="font-medium text-midnight">{c.urgentFeeUsd !== null ? usd(c.urgentFeeUsd) : "On quote"}</span>
                   </div>
                 )}
-                {type?.feeNote && <p className="text-[11.5px] text-slate-400 leading-snug mt-1 mb-0">{type.feeNote}</p>}
+                {type?.feeNote && (
+                  <details className="mt-1 rounded-lg bg-amber-50/70 border border-amber-100 px-3 py-2 group">
+                    <summary className="text-[12px] font-semibold text-amber-800 cursor-pointer list-none flex items-center justify-between">
+                      Fee details &amp; extra charges
+                      <span className="transition-transform group-open:rotate-180">▾</span>
+                    </summary>
+                    <p className="text-[12px] text-amber-900/80 leading-relaxed mt-2 mb-0">{type.feeNote}</p>
+                  </details>
+                )}
                 <div className="flex justify-between items-end gap-3 pt-4 mt-3 border-t border-slate-100">
                   <span className="font-heading text-[14px] font-semibold text-midnight">Total per traveller</span>
                   <span className="text-right">

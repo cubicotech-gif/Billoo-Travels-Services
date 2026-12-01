@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
-import { FALLBACK_RATES, mergeCountries, VISA_SEED, type Rates, type VisaCountry } from "@/lib/visa";
+import { FALLBACK_RATES, type Rates, type VisaCountry } from "@/lib/visa";
+import { mergeCountries, VISA_SEED } from "@/lib/visaCatalog";
 
 /**
  * The full VisaJet catalogue: researched data merged with admin edits.

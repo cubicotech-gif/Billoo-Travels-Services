@@ -416,6 +416,10 @@ function Countries() {
                   <label className={lbl}>Processing time</label>
                   <input className={field} value={edit.processing} onChange={(e) => upd({ processing: e.target.value })} placeholder="3–5 working days" />
                 </div>
+                <div className="sm:col-span-2 lg:col-span-4">
+                  <label className={lbl}>Timing details (shown on the country page)</label>
+                  <input className={field} value={edit.processingNote ?? ""} onChange={(e) => upd({ processingNote: e.target.value || undefined })} />
+                </div>
                 <div>
                   <label className={lbl}>Sort order</label>
                   <input className={field} type="number" value={edit.sort} onChange={(e) => upd({ sort: Number(e.target.value) || 0 })} />

@@ -4,7 +4,8 @@ import Script from "next/script";
 import VisaCountryView from "@/components/visa/VisaCountryView";
 import { getRates, getVisaCountries } from "@/lib/visaServer";
 import { SITE } from "@/lib/seo";
-import { VISA_BRAND, VISA_SEED } from "@/lib/visa";
+import { VISA_BRAND } from "@/lib/visa";
+import { VISA_SEED } from "@/lib/visaCatalog";
 
 export const revalidate = 300;
 // countries added later in admin are rendered on first visit
