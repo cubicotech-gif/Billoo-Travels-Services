@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { CONTACT } from "@/lib/data";
-import { documentsFor, NATIONALITIES, pkr, VISA_BRAND, type VisaCountry } from "@/lib/visa";
+import { documentsFor, NATIONALITIES, pkr, usd, VISA_BRAND, type VisaCountry } from "@/lib/visa";
 import { ArrowIcon, CheckIcon, ShieldIcon } from "@/components/ui/Icons";
 
 interface Props {
@@ -10,8 +10,10 @@ interface Props {
   visaType: string;
   speed: "standard" | "urgent";
   passport: string;
-  /** per-traveller total, or null when not priced yet */
+  /** per-traveller total in USD, or null when not priced yet */
   unitTotal: number | null;
+  /** PKR per USD, for the approximate rupee amount */
+  pkrRate: number | null;
 }
 
 interface Doc {
@@ -26,7 +28,7 @@ const input =
   "w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-[14px] text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/15";
 const labelCls = "block font-heading text-[12px] font-semibold text-slate-600 mb-1.5";
 
-export default function VisaApplyForm({ country, visaType, speed, passport, unitTotal }: Props) {
+export default function VisaApplyForm({ country, visaType, speed, passport, unitTotal, pkrRate }: Props) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
     fullName: "",
@@ -268,7 +270,7 @@ export default function VisaApplyForm({ country, visaType, speed, passport, unit
           ))}
           <div className="flex justify-between gap-4 pt-3 mt-2 border-t border-slate-200">
             <span className="font-heading font-semibold text-midnight">Estimated total</span>
-            <span className="font-heading font-bold text-midnight">{total !== null ? pkr(total) : "We'll send your quote"}</span>
+            <span className="font-heading font-bold text-midnight">{total !== null ? `${usd(total)}${pkrRate ? ` (≈ ${pkr(total * pkrRate)})` : ""}` : "We'll send your quote"}</span>
           </div>
           <p className="text-[12px] text-slate-400 mt-3">
             Nothing is charged now. Our team confirms the final amount with you before filing. Billoo Travels is a private

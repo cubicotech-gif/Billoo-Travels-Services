@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import VisaCountryView from "@/components/visa/VisaCountryView";
-import { getVisaCountries } from "@/lib/visaServer";
+import { getRates, getVisaCountries } from "@/lib/visaServer";
 import { SITE } from "@/lib/seo";
 import { VISA_BRAND, VISA_SEED } from "@/lib/visa";
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function VisaCountryPage({ params }: { params: { slug: string } }) {
-  const all = await getVisaCountries();
+  const [all, rates] = await Promise.all([getVisaCountries(), getRates()]);
   const country = all.find((c) => c.slug === params.slug);
   if (!country) notFound();
 
@@ -49,7 +49,7 @@ export default async function VisaCountryPage({ params }: { params: { slug: stri
   return (
     <>
       <Script id={`schema-visa-${country.slug}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <VisaCountryView country={country} related={related} />
+      <VisaCountryView country={country} related={related} rates={rates} />
     </>
   );
 }

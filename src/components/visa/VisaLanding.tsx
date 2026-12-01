@@ -10,9 +10,9 @@ import VisaDestinations from "@/components/visa/VisaDestinations";
 import { FaqList, Flag, VisaJetMark } from "@/components/visa/VisaParts";
 import { CheckIcon, XIcon, ArrowIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { CONTACT } from "@/lib/data";
-import { KIND_INFO, VISA_COMPARE, VISA_FAQ, VISA_STEPS, type VisaCountry, type VisaKind } from "@/lib/visa";
+import { KIND_INFO, SERVICE_FEE_USD, VISA_COMPARE, VISA_FAQ, VISA_STEPS, type Rates, type VisaCountry, type VisaKind } from "@/lib/visa";
 
-export default function VisaLanding({ countries }: { countries: VisaCountry[] }) {
+export default function VisaLanding({ countries, rates }: { countries: VisaCountry[]; rates: Rates }) {
   const floating = countries.filter((c) => c.popular).slice(0, 10);
 
   return (
@@ -98,11 +98,11 @@ export default function VisaLanding({ countries }: { countries: VisaCountry[] })
           <div className="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <SectionHeading label="Destinations" title="Where are you" highlight="headed?" />
             <p className="text-slate-500 text-[14px] max-w-[420px]">
-              Prices shown include the embassy fee and our service fee. Not seeing a price? We&apos;ll quote you within 30
-              minutes in working hours.
+              Prices are the official government fee plus our flat USD {SERVICE_FEE_USD} service fee, shown in USD and
+              approximate PKR at today&apos;s exchange rate.
             </p>
           </div>
-          <VisaDestinations countries={countries} />
+          <VisaDestinations countries={countries} rates={rates} />
         </div>
       </section>
 
@@ -180,8 +180,8 @@ export default function VisaLanding({ countries }: { countries: VisaCountry[] })
           <SectionHeading centered label="Clear pricing" title="You see every rupee" highlight="before you apply." />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
             {[
-              { t: "Embassy fee", d: "Set by the destination country and paid to them. We show it separately, at cost." },
-              { t: "Service fee", d: "Our fee for checking documents, filling forms, booking appointments and support until the decision." },
+              { t: "Government fee", d: "The official visa fee set by the destination country, shown in its own currency and passed on at cost." },
+              { t: `Service fee — USD ${SERVICE_FEE_USD}`, d: "One flat fee for every visa: document checks, form filling, appointment booking and support until the decision." },
               { t: "Urgent (optional)", d: "Your file jumps our queue — same-day checking and filing. It can't speed up the embassy itself." },
             ].map((x, i) => (
               <ScrollReveal key={x.t} delay={i * 0.06}>

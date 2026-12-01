@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS visa_applications (
   travellers    INT NOT NULL DEFAULT 1,
   notes         TEXT,
   documents     JSONB NOT NULL DEFAULT '[]'::jsonb,
-  quoted_total  INT,
+  quoted_total  NUMERIC(10,2),          -- USD estimate at time of applying
   status        TEXT NOT NULL DEFAULT 'new',
   admin_notes   TEXT,
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()

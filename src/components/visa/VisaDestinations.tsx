@@ -2,14 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { REGIONS, fromPrice, pkr, type VisaCountry } from "@/lib/visa";
+import { REGIONS, fromUsd, pkr, usd, type Rates, type VisaCountry } from "@/lib/visa";
 import { ArrowIcon, ClockIcon } from "@/components/ui/Icons";
 import { Flag, KindBadge } from "@/components/visa/VisaParts";
 
 const TABS = ["Popular", "All", ...REGIONS] as const;
 
-export function DestinationCard({ c }: { c: VisaCountry }) {
-  const from = fromPrice(c);
+export function DestinationCard({ c, rates }: { c: VisaCountry; rates: Rates }) {
+  const from = fromUsd(c, rates);
   return (
     <Link
       href={`/visa/${c.slug}`}
@@ -32,8 +32,9 @@ export function DestinationCard({ c }: { c: VisaCountry }) {
       </div>
       <div className="mt-auto flex items-end justify-between pt-3 border-t border-slate-100">
         <div>
-          <div className="font-mono text-[9px] tracking-[1.5px] uppercase text-slate-400">{from ? "All-in from" : "Price"}</div>
-          <div className="font-heading text-[15px] font-bold text-midnight">{from ? pkr(from) : "Quote in 30 min"}</div>
+          <div className="font-mono text-[9px] tracking-[1.5px] uppercase text-slate-400">{from !== null ? "All-in from" : "Price"}</div>
+          <div className="font-heading text-[15px] font-bold text-midnight">{from !== null ? usd(from) : "On quote"}</div>
+          {from !== null && rates.PKR && <div className="text-[11px] text-slate-400">≈ {pkr(from * rates.PKR)}</div>}
         </div>
         <span className="w-8 h-8 rounded-full bg-accent-pale text-accent flex items-center justify-center transition-colors group-hover:bg-accent group-hover:text-white">
           <ArrowIcon size={14} />
@@ -43,7 +44,7 @@ export function DestinationCard({ c }: { c: VisaCountry }) {
   );
 }
 
-export default function VisaDestinations({ countries }: { countries: VisaCountry[] }) {
+export default function VisaDestinations({ countries, rates }: { countries: VisaCountry[]; rates: Rates }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Popular");
   const [q, setQ] = useState("");
 
@@ -89,7 +90,7 @@ export default function VisaDestinations({ countries }: { countries: VisaCountry
       {shown.length ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {shown.map((c) => (
-            <DestinationCard key={c.slug} c={c} />
+            <DestinationCard key={c.slug} c={c} rates={rates} />
           ))}
         </div>
       ) : (

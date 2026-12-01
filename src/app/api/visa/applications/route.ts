@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/lib/supabase/requireAdmin";
-import { getVisaCountry } from "@/lib/visaServer";
-import { APPLICATION_STATUSES } from "@/lib/visa";
+import { getRates, getVisaCountry } from "@/lib/visaServer";
+import { APPLICATION_STATUSES, totalUsd } from "@/lib/visa";
 
 export const dynamic = "force-dynamic";
 
@@ -42,12 +42,9 @@ export async function POST(request: NextRequest) {
   const speed = body.speed === "urgent" && country.urgent ? "urgent" : "standard";
   const travellers = Math.min(Math.max(parseInt(String(body.travellers)) || 1, 1), 20);
 
-  // Price is worked out here from the catalogue — never trusted from the browser.
-  let quoted: number | null = null;
-  if (type.govFee !== null && type.serviceFee !== null) {
-    const urgent = speed === "urgent" ? country.urgentFee : 0;
-    if (urgent !== null) quoted = (type.govFee + type.serviceFee + urgent) * travellers;
-  }
+  // Price (USD) is worked out here from the catalogue — never trusted from the browser.
+  const unit = totalUsd(country, type, await getRates(), speed === "urgent");
+  const quoted = unit !== null ? Math.round(unit * travellers * 100) / 100 : null;
 
   const documents = Array.isArray(body.documents)
     ? (body.documents as unknown[])
