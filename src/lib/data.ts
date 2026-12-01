@@ -73,6 +73,7 @@ export const FAQS = [
 export const NAV_LINKS: { label: string; href: string; highlight?: boolean }[] = [
   { label: "Home", href: "/" },
   { label: "Hajj 2027", href: "/hajj", highlight: true },
+  { label: "Visa", href: "/visa" },
   { label: "Packages", href: "/packages" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },

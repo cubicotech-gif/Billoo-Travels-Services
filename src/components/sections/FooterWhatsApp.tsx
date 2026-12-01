@@ -44,7 +44,7 @@ export function Footer() {
   const serviceLinks = [
     { label: "Hajj Packages", href: "/packages" },
     { label: "Umrah Packages", href: "/packages" },
-    { label: "Visa Processing", href: "/#services" },
+    { label: "VisaJet — Online Visas", href: "/visa" },
     { label: "Luxury Tours", href: "/packages" },
     { label: "Group Bookings", href: "/contact" },
   ];
