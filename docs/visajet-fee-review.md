@@ -18,6 +18,27 @@ Government fees, visa types and checklists on `/visa` were researched from offic
 - **Mexico** — no embassy in Pakistan (Tehran covers Pakistan); confirm the application route.
 - **South Africa** — new ETA system (Aug 2026); Pakistan's inclusion unconfirmed.
 
+## Ways in (routes) to confirm
+
+Each country page now lists every route for Pakistanis, with a “what's in your passport” checker. These routes rest on secondary sources or conflicting official pages. Please confirm them before relying on them:
+
+- **Saudi Arabia**: eVisa / visa on arrival for holders of used US, UK or Schengen visas. The 96-hour stopover visa is marked unconfirmed for Pakistan routes.
+- **Qatar**: Hayya A3 for US/UK/Schengen/Canada/Australia/NZ visa holders. Pakistanis must book the hotel through Discover Qatar (sources conflict).
+- **Jordan**: entry without prior approval for GCC, US, Europe and similar residents (Arab News, Mar 2025).
+- **Egypt**: visa on arrival with a used US, UK or Schengen visa (unconfirmed for Pakistanis).
+- **Turkey**: the conditional eVisa is confirmed by the Turkish Foreign Ministry. Its fee (about USD 50–60) and whether electronic visas count are unconfirmed.
+- **Georgia**: the GCC permit must be valid for at least 1 year (news reports).
+- **Mexico**: the main route is the Embassy in Tehran. Whether a UK eVisa (no sticker) counts for visa-free entry is unconfirmed.
+- **China**: 24-hour transit, with reported exclusions at Urumqi and Xiamen.
+- **Japan**: eVISA for residents of the US, UK, Canada, Australia and Saudi Arabia (taken from search excerpts of MOFA pages).
+- **South Africa**: whether the new ETA covers Pakistan is unconfirmed.
+- **Kyrgyzstan**: some agencies say the eVisa needs a Gulf resident card. The official portal shows an open path.
+- **Morocco**: list of qualifying visas for the conditional eVisa (partly from Wikipedia); eVisa fee unknown.
+- **Brazil**: applying from your country of residence is unconfirmed.
+- **Ireland**: transit and processing office details. irishimmigration.ie blocked automated access.
+
+Residence-based routes use separate options for US, UK and EU residence, because they open different routes. For example, only an EU/Schengen permit allows visa-free Schengen visits.
+
 ## All countries
 
 | Country | Kind | Confidence | Government fees |

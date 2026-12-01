@@ -62,7 +62,9 @@ export const HOLDINGS = {
   JAPAN_VISA: "Japan visa",
   IRELAND_VISA: "Ireland visa",
   GCC_RESIDENCE: "GCC residence / iqama",
-  US_UK_EU_RESIDENCE: "US, UK or EU residence",
+  US_RESIDENCE: "US residence (green card)",
+  UK_RESIDENCE: "UK residence permit",
+  EU_RESIDENCE: "EU / Schengen residence",
 } as const;
 export type Holding = keyof typeof HOLDINGS;
 
@@ -97,6 +99,12 @@ export interface VisaRoute {
 
 export function routeOpen(r: VisaRoute, held: Holding[]): boolean {
   return r.requiresAny.length === 0 || r.requiresAny.some((h) => held.includes(h));
+}
+
+/** Conditional routes that are genuinely easier than the standard one (not just "apply where you live"). */
+export function easierRoutesFor(routes: VisaRoute[], held: Holding[]): VisaRoute[] {
+  if (!held.length) return [];
+  return routes.filter((r) => !r.main && r.kind !== "Embassy visa" && r.requiresAny.length > 0 && r.requiresAny.some((h) => held.includes(h)));
 }
 
 export const REGIONS = [

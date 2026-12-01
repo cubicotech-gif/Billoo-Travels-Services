@@ -581,7 +581,7 @@ function Countries() {
                   <label className={lbl}>
                     Ways in (routes) — JSON. One route has <code>&quot;main&quot;: true</code>. <code>requiresAny</code> codes: US_VISA,
                     UK_VISA, SCHENGEN_VISA, CANADA_VISA, AUSTRALIA_VISA, NZ_VISA, JAPAN_VISA, IRELAND_VISA, GCC_RESIDENCE,
-                    US_UK_EU_RESIDENCE. Leave empty for a single standard route.
+                    US_RESIDENCE, UK_RESIDENCE, EU_RESIDENCE. Leave empty for a single standard route.
                   </label>
                   <textarea rows={12} className={`${field} font-mono text-[12px]`} value={routesText} onChange={(e) => setRoutesText(e.target.value)} />
                 </div>

@@ -6,15 +6,13 @@ import VisaSearch from "@/components/visa/VisaSearch";
 import VisaDestinations from "@/components/visa/VisaDestinations";
 import { FaqList, HoldingPicker, KindStamp, Leader, Overline, Rubber, VisaJetMark, useHoldings } from "@/components/visa/VisaParts";
 import { CONTACT } from "@/lib/data";
-import { KIND_INFO, SERVICE_FEE_USD, VISA_COMPARE, VISA_FAQ, VISA_STEPS, type Holding, type Rates, type RouteKind, type VisaCountry } from "@/lib/visa";
+import { easierRoutesFor, KIND_INFO, SERVICE_FEE_USD, VISA_COMPARE, VISA_FAQ, VISA_STEPS, type Holding, type Rates, type RouteKind, type VisaCountry } from "@/lib/visa";
 
-const PICK: Holding[] = ["US_VISA", "UK_VISA", "SCHENGEN_VISA", "CANADA_VISA", "AUSTRALIA_VISA", "JAPAN_VISA", "GCC_RESIDENCE"];
+const PICK: Holding[] = ["US_VISA", "UK_VISA", "SCHENGEN_VISA", "CANADA_VISA", "AUSTRALIA_VISA", "JAPAN_VISA", "GCC_RESIDENCE", "UK_RESIDENCE", "EU_RESIDENCE"];
 
 export default function VisaLanding({ countries, rates }: { countries: VisaCountry[]; rates: Rates }) {
   const [held, setHeld] = useHoldings();
-  const unlocked = held.length
-    ? countries.filter((c) => c.routes.some((r) => !r.main && r.requiresAny.some((h) => held.includes(h)))).length
-    : 0;
+  const unlocked = countries.filter((c) => easierRoutesFor(c.routes, held).length > 0).length;
 
   return (
     <InnerLayout>

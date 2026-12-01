@@ -131,9 +131,265 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://bio.visaforchina.cn/ISB4_EN/qianzhengyewu/jichuzhishi/banliliucheng/551667251007328277.html",
       "https://bio.visaforchina.cn/ISB4_EN/vipservice",
       "https://pdf.visaforchina.cn/ISB4_EN/tongzhigonggao/551667250998939674.html",
-      "https://www.dawn.com/news/1924360/fact-check-china-has-not-removed-pakistan-from-list-of-countries-with-visa-free-entry-pakistan-was-never-part-of-the-list"
+      "https://www.dawn.com/news/1924360/fact-check-china-has-not-removed-pakistan-from-list-of-countries-with-visa-free-entry-pakistan-was-never-part-of-the-list",
+      "https://visaforchina.cn/ISB3_EN/tanchuanggonggao/296172328121929785.html",
+      "https://en.nia.gov.cn/n147418/n147463/c156086/content.html",
+      "https://www.travelchinaguide.com/embassy/visa/free-transit-24hour.htm"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "embassy-visa-cvasc",
+        "name": "Chinese visa through CVASC (Islamabad, Lahore, Karachi)",
+        "kind": "Embassy visa",
+        "summary": "Ordinary Pakistani passport holders need a visa for every visit to mainland China. You apply in person at the Chinese Visa Application Service Center (CVASC), and the Embassy or Consulate decides. Individual tourism is not available: tourist (L) visas are issued only for groups arranged through an authorised Chinese travel agency.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport valid for more than 6 months with at least one blank visa page",
+          "Police Character Certificate for every applicant aged 10 or over",
+          "Tourism only as part of a tour group invited through a Chinese travel agency (L visa)",
+          "Ordinary passport holders apply at the CVASC in their country of lawful residence. Pakistanis living in the GCC, UK, US or EU apply at the CVASC or Chinese mission where they live"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "The visa fee is PKR 0 for Pakistani citizens. The CVASC service fee is charged per application; see each visa type.",
+        "stay": "As endorsed on the visa",
+        "validity": "As issued by the Embassy or Consulate",
+        "processing": "About 4 working days (regular) or 3 working days (express) once the file is complete",
+        "howToApply": "Fill in the online China Visa Application Form (COVA), print it with the confirmation page, then submit it in person with your documents at CVASC Islamabad, Lahore or Karachi (Monday to Friday, 09:00 to 15:00). Apply about one month before travel and no earlier than 3 months before."
+      },
+      {
+        "id": "24-hour-direct-transit",
+        "name": "24-hour visa-free direct transit",
+        "kind": "Visa-free",
+        "summary": "China's National Immigration Administration says all foreign nationals can pass through any open port of entry without a visa if they stay no more than 24 hours and stay inside the port, continuing to a third country or region. Pakistan is not in the 240-hour visa-free transit scheme, so a longer layover or leaving the airport needs a visa.",
+        "requiresAny": [],
+        "conditions": [
+          "Total time in China must not exceed 24 hours",
+          "Must hold a connecting international ticket with a confirmed seat to a third country or region (not back to the country you came from)",
+          "Must stay within the port (airport). To leave it you need a temporary entry permit from the border inspection authority, which is not guaranteed",
+          "Unconfirmed: travel-guide sites say some airports (e.g. Urumqi, Xiamen) do not apply this to Pakistani nationals. Check with your airline before booking"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "CNY"
+        },
+        "feeNote": "No visa or fee.",
+        "stay": "Up to 24 hours, inside the port",
+        "validity": "For the transit only",
+        "processing": "None; checked by the airline and at the border",
+        "howToApply": "No application. Show your passport and confirmed onward ticket to the airline and to border officers.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid international travel document"
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Connecting ticket with a confirmed seat leaving China within 24 hours to a third country or region"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid for more than 6 months, with at least one blank visa page"
+          },
+          {
+            "name": "Passport copy",
+            "detail": "Copy of the passport's personal information (bio-data) page"
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of the front and back of your Pakistani CNIC"
+          },
+          {
+            "name": "Name-change certificate (if applicable)",
+            "detail": "If your name differs from your earlier passport, an official name-change certificate apostilled (or attested) by the Ministry of Foreign Affairs of Pakistan"
+          },
+          {
+            "name": "Police Character Certificate",
+            "detail": "Required for every applicant aged 10 or over, covering the period from birth to date. If it has no QR code it must be apostilled by the Ministry of Foreign Affairs of Pakistan. Not needed for children under 10"
+          },
+          {
+            "name": "Former Chinese nationals (if applicable)",
+            "detail": "If you were a Chinese national and are applying for a Chinese visa for the first time, bring your original Chinese passport and a copy of its personal information page"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application form (COVA)",
+            "detail": "Fill in online, then print the form together with its confirmation page"
+          },
+          {
+            "name": "Digital ID photo",
+            "detail": "Uploaded in the online form: recent, white or near-white background. If the upload fails three times, bring a suitable printed photo to the centre"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements (business visa without TE/verification letter)",
+            "detail": "Latest 6 months. Closing balance must cover your whole stay in China, at least USD 100 per day (or the PKR equivalent)"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight booking",
+            "detail": "Round-trip itinerary or e-ticket booking. Required for Q2 and S2 family visits; recommended for business visas without a TE/verification letter"
+          },
+          {
+            "name": "Hotel reservation",
+            "detail": "Recommended for business visas without a TE/verification letter"
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter",
+            "detail": "From the inviting person or organisation in China, following the CVASC content template (Appendix 1 for business, Appendix 3 for family). Tourist groups use the group invitation from the Chinese tourism authority instead"
+          },
+          {
+            "name": "Inviter's ID",
+            "detail": "Chinese citizen: copy of Chinese ID card. Foreigner: copy of passport data page plus permanent residence card (Q2) or residence permit / valid visa (S2)"
+          },
+          {
+            "name": "Family relationship proof",
+            "detail": "Original and copy of a marriage, birth or kinship certificate (e.g. NADRA FRC). If issued by a Pakistani government office it must be apostilled by the Ministry of Foreign Affairs of Pakistan"
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Police certificate exemption",
+            "detail": "Children under 10 do not need a Police Character Certificate"
+          },
+          {
+            "name": "Family Registration Certificate (tour groups)",
+            "detail": "Minors in a tourist group travelling with their parents need a Family Relationship Certificate apostilled by the Ministry of Foreign Affairs (per a CVASC Islamabad notice)"
+          },
+          {
+            "name": "Travel consent form (tour groups)",
+            "detail": "If the parents are not travelling with the minor, the parents must give a Travel Consent Form plus the apostilled Family Relationship Certificate (per a CVASC Islamabad notice)"
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Additional documents on request",
+            "detail": "The Embassy may ask for more documents or an interview depending on your case"
+          },
+          {
+            "name": "Third-country residents of Pakistan",
+            "detail": "Non-Pakistanis applying in Pakistan must show proof of legal stay, such as a Pakistani visa or Pakistan Origin Card"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "L Visa (Tourism, group)": [
+        {
+          "name": "Tourist group invitation letter",
+          "detail": "Issued by the authorised tourism office in China (usually the local Culture and Tourism Bureau) at the request of the Chinese travel agency organising the group"
+        },
+        {
+          "name": "Submission timing",
+          "detail": "Per a CVASC Islamabad notice, submit at least 6 working days before the entry date shown on the group invitation letter"
+        }
+      ],
+      "M Visa (Commercial trade / business)": [
+        {
+          "name": "Invitation (option 1)",
+          "detail": "Invitation Letter of Duly Authorized Unit (TE), or a Verification Letter of Invitation together with an ordinary invitation letter from the real inviting entity"
+        },
+        {
+          "name": "Invitation (option 2)",
+          "detail": "Canton Fair or China International Import Expo (CIIE) invitation letter"
+        },
+        {
+          "name": "Invitation (option 3)",
+          "detail": "Ordinary invitation letter from a real organisation in China, plus 6 months' personal bank statements with a closing balance of at least USD 100 per day of stay, plus a recommended return flight booking and hotel reservation"
+        }
+      ],
+      "Q2 Visa (Short-term family visit)": [
+        {
+          "name": "Invitation letter",
+          "detail": "From the relative who is a Chinese citizen or a foreigner with Chinese permanent residence"
+        },
+        {
+          "name": "Inviter's ID",
+          "detail": "Copy of the Chinese ID card, or the foreigner's passport data page and permanent residence card"
+        },
+        {
+          "name": "Relationship certificate",
+          "detail": "Original and copy; apostilled by MOFA Pakistan if issued in Pakistan"
+        },
+        {
+          "name": "Return flight booking",
+          "detail": "Round-trip itinerary or e-ticket booking"
+        }
+      ],
+      "S2 Visa (Short-term visit to foreign family member / private matters)": [
+        {
+          "name": "Invitation letter",
+          "detail": "From the foreign family member working or studying in China"
+        },
+        {
+          "name": "Inviter's documents",
+          "detail": "Copy of their passport data page and residence permit or valid visa"
+        },
+        {
+          "name": "Relationship certificate",
+          "detail": "Original and copy of marriage, birth or kinship certificate; apostilled by MOFA Pakistan if issued in Pakistan"
+        },
+        {
+          "name": "Return flight booking",
+          "detail": "Round-trip itinerary or e-ticket booking"
+        },
+        {
+          "name": "Medical documents (if applicable)",
+          "detail": "For medical treatment or accompanying a patient, the relevant medical documents"
+        }
+      ],
+      "F Visa (Exchanges, visits, study tours)": [
+        {
+          "name": "Invitation letter",
+          "detail": "From the Chinese host institution or organisation for the academic, cultural, religious or NGO exchange"
+        }
+      ],
+      "G Visa (Transit)": [
+        {
+          "name": "Seaman's book",
+          "detail": "Original and a photocopy (the CVASC Islamabad checklist is written for seafarers joining a ship in China)"
+        },
+        {
+          "name": "Ship-owning company letter",
+          "detail": "Stating that you will board the ship in China"
+        },
+        {
+          "name": "Ministry of Maritime Affairs letter",
+          "detail": "Confirmation letter from Pakistan's Ministry of Maritime Affairs"
+        }
+      ]
+    }
   },
   {
     "slug": "japan",
@@ -221,9 +477,261 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.vfsglobal.com/one-pager/japan/pakistan/english/pdf/Checklist-for-Tourism.pdf",
       "https://www.vfsglobal.com/one-pager/japan/pakistan/english/pdf/checklist-for-visiting-relatives_new.pdf",
       "https://www.vfsglobal.com/one-pager/japan/pakistan/english/pdf/checklist-for-short-term-business-affairs_new.pdf",
-      "https://www.mofa.go.jp/j_info/visit/visa/procedure/pagewe_000001_00391.html"
+      "https://www.mofa.go.jp/j_info/visit/visa/procedure/pagewe_000001_00391.html",
+      "https://www.mofa.go.jp/j_info/visit/visa/visaonline.html",
+      "https://www.atlanta.us.emb-japan.go.jp/itpr_en/visa-short-term.html",
+      "https://www.hk.emb-japan.go.jp/itpr_en/evisa.html",
+      "https://www.uae.emb-japan.go.jp/Notice/e-visa%20notice.pdf",
+      "https://www.au.emb-japan.go.jp/itpr_en/visa_transit_en.html",
+      "https://www.toronto.ca.emb-japan.go.jp/itpr_en/11_000001_00781.html"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "embassy-visa-vfs",
+        "name": "Temporary Visitor visa through the Japan Visa Application Centre (VFS)",
+        "kind": "Embassy visa",
+        "summary": "Pakistan is not on Japan's visa-exemption list, so Pakistanis need a visa for every short stay. You apply at the Japan Visa Application Centre (VFS Global), and the Embassy of Japan decides.",
+        "requiresAny": [],
+        "conditions": [
+          "Travel date must be within 90 days of the date you submit the application",
+          "Only residents of Sindh and Balochistan may apply at the Karachi centre; everyone else applies in Islamabad",
+          "Short-term stay visas do not allow paid work"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Pakistani passport holders are exempt from the visa fee. The VFS service charge (PKR 3,500) applies; see each visa type.",
+        "stay": "Up to 90 days (15, 30 or 90 days as granted)",
+        "validity": "Usually 3 months from issue for a single-entry visa",
+        "processing": "At least 6 business days; some cases take several weeks. No same-day visas",
+        "howToApply": "Book an appointment online with the Japan Visa Application Centre (VFS Global) and pay the service charge, then submit your passport and documents in person in Islamabad (or Karachi for Sindh and Balochistan residents). Arrange documents in checklist order with a copy of the checklist on top."
+      },
+      {
+        "id": "japan-evisa-residents",
+        "name": "JAPAN eVISA for residents of the US, UK, Canada, Australia or Saudi Arabia",
+        "kind": "eVisa",
+        "summary": "Japan's eVISA is open to foreign nationals who live in certain countries, whatever their nationality, if they need a visa. A Pakistani legally living in the US, UK, Canada, Australia or Saudi Arabia (among other listed places) can apply online for a single-entry tourist visa through the Japanese mission covering their place of residence.",
+        "requiresAny": [
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "Must live in a country/region on MOFA's eVISA list (as of 2026 for direct online application: Australia, Brazil, Cambodia, Canada, Saudi Arabia, South Africa, Taiwan, UK, USA). Of the GCC states only Saudi Arabia is on the direct list. EU residence alone does not qualify",
+          "UAE residents: MOFA lists the UAE for eVISA only through an accredited travel agency, and the Embassy in Abu Dhabi says applicants with extra document needs (families, business owners etc.) should apply in person through VFS UAE. Other GCC states are not listed",
+          "Tourism only, single entry, stay up to 90 days. Visiting relatives/friends or business needs a regular visa application",
+          "Ordinary passports only. Not for travel by ship (except some scheduled ferries)",
+          "You must not leave your country of residence for a third country while the application is being processed"
+        ],
+        "fee": null,
+        "feeNote": "Pakistani nationals are generally visa-fee exempt; any fee is shown in the eVISA system by the mission handling your residence country.",
+        "stay": "Up to 90 days (15, 30 or 90 days as decided)",
+        "validity": "3 months from issue, single entry",
+        "processing": "At least 5 to 7 business days depending on the consulate",
+        "howToApply": "Apply only on the official JAPAN eVISA website (evisa.mofa.go.jp) for the Japanese mission whose jurisdiction covers your address, and show the eVISA issuance notice on your phone at check-in and arrival.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid ordinary Pakistani passport"
+          },
+          {
+            "name": "Proof of residence",
+            "detail": "Proof of legal residence in the eligible country (e.g. US green card or valid status, UK BRP/eVisa status, Saudi iqama), as asked in the eVISA system"
+          },
+          {
+            "name": "Supporting documents",
+            "detail": "Uploaded as requested by the handling mission (itinerary, funds and similar)"
+          }
+        ]
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit without a visa",
+        "kind": "Visa-free",
+        "summary": "If you connect between international flights at the same Japanese airport and never pass through immigration, Japanese embassies say no visa is needed.",
+        "requiresAny": [],
+        "conditions": [
+          "You must stay airside and not pass immigration or passport control",
+          "Overnight stays (some airports close airside areas at night), changing airports (e.g. Narita to Haneda) or collecting checked bags need a visa",
+          "Some secondary sources say certain nationalities need a transit visa even airside; confirm with your airline"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "JPY"
+        },
+        "feeNote": "No visa or fee.",
+        "stay": "Airside only",
+        "validity": "For the connection only",
+        "howToApply": "No application. Book a through-ticket with checked bags transferred, and confirm the connection with your airline.",
+        "documents": [
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Your current passport"
+          },
+          {
+            "name": "Passport copy",
+            "detail": "Copy of the personal data page, on A4 paper"
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your CNIC on A4 paper"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "One completed form, signed by the applicant (download from VFS)"
+          },
+          {
+            "name": "Photograph",
+            "detail": "One recent photo, 45mm x 45mm, light background (preferably white), attached to the form"
+          },
+          {
+            "name": "Checklist copy",
+            "detail": "Arrange all documents in the order of the VFS checklist and attach a copy of the checklist. All photocopies must be A4"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Copy of statement for the most recent 3 months, with bank stamp and signature (mandatory)"
+          },
+          {
+            "name": "Payer relationship proof",
+            "detail": "If someone else is paying for your trip, documents proving your relationship with that person"
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees",
+            "detail": "Certificate of employment or letter from your organisation confirming the purpose of the visit, plus the last 3 months' salary slips"
+          },
+          {
+            "name": "Business owners",
+            "detail": "Business profile: Chamber of Commerce membership, NTN (personal info page) or SECP documents"
+          },
+          {
+            "name": "Students",
+            "detail": "Copy of student card on A4 paper (only if currently enrolled at college)"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Flight itinerary",
+            "detail": "Issued by a travel agency or airline office; travel must be within 90 days of submission"
+          },
+          {
+            "name": "Itinerary in Japan",
+            "detail": "Day-by-day plan of places to visit and stay (form available from VFS); the stay must not exceed 90 days"
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Same dates as the itinerary and air ticket (tourism and business)"
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter and Letter of Guarantee",
+            "detail": "From the host in Japan, using the forms available from VFS"
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Family Registration Certificate",
+            "detail": "NADRA FRC issued within the last 3 months, for family applications"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Temporary Visitor Visa – Visiting Relatives / Friends / Acquaintances": [
+        {
+          "name": "Invitation letter / Letter of Guarantee",
+          "detail": "From your relative or friend in Japan"
+        },
+        {
+          "name": "Host's income/tax certificate",
+          "detail": "Latest kazei (shotoku) shomeisho showing annual income"
+        },
+        {
+          "name": "Host's certificate of residence",
+          "detail": "Juminhyo showing all family members and their relationships"
+        },
+        {
+          "name": "Host's bankbook",
+          "detail": "Copy for the most recent 3 months"
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "For relatives: koseki tohon / shohon from Japan and NADRA FRC (issued within 3 months). For friends: photos or chat records"
+        },
+        {
+          "name": "Host's residence card and passport",
+          "detail": "Copy of zairyu card and passport (for foreign hosts)"
+        },
+        {
+          "name": "Certificate of employment",
+          "detail": "Applicant's employment certificate"
+        }
+      ],
+      "Temporary Visitor Visa – Short-term Business": [
+        {
+          "name": "Invitation letter / Letter of Guarantee",
+          "detail": "From the Japanese company or organisation"
+        },
+        {
+          "name": "Company registration",
+          "detail": "Copy of the company's register (Hojin toki bo tohon) or an overview of the company/organisation in Japan; employment certificate of the inviter if the invitation is personal. Mandatory if a guarantee is given"
+        },
+        {
+          "name": "Guarantor's passbook",
+          "detail": "Bankbook (tsucho) with account and transaction records, mandatory if a guarantee is given"
+        },
+        {
+          "name": "Proof of funds",
+          "detail": "Recent 3 months' bank statements with bank stamp and signature"
+        },
+        {
+          "name": "Employment and business profile",
+          "detail": "Certificate of employment plus Chamber / SECP / NTN documents"
+        }
+      ],
+      "Transit Visa": [
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed ticket to the third country; the VFS transit checklist was not available, so confirm the list with VFS"
+        }
+      ]
+    }
   },
   {
     "slug": "south-korea",
@@ -295,9 +803,213 @@ export const VISA_RESEARCH: VisaResearch[] = [
     ],
     "sources": [
       "https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=755072&page=1",
-      "https://www.visa-requirements.io/visa-requirements/south-korea/tourist-visa/"
+      "https://www.visa-requirements.io/visa-requirements/south-korea/tourist-visa/",
+      "https://overseas.mofa.go.kr/us-en/brd/m_4502/view.do?seq=715888",
+      "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761494&page=1"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "embassy-visa",
+        "name": "Short-term visit (C-3) visa from the Korean Embassy",
+        "kind": "Embassy visa",
+        "summary": "Pakistani ordinary passport holders need a visa and cannot use K-ETA. You apply in person at the Embassy of the Republic of Korea in Islamabad, or at the Consulate in Karachi if you live in Sindh.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport valid for at least 6 months",
+          "Apply in person; documents are not returned",
+          "If refused, you can reapply only after 3 months"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See each visa type (PKR 12,000 for stays under 90 days, non-refundable).",
+        "stay": "Up to 90 days",
+        "validity": "As issued by the Embassy",
+        "processing": "Minimum 8 weeks",
+        "howToApply": "Submit in person at the Embassy in Islamabad (Sindh residents: Consulate in Karachi), Monday to Friday 09:30 to 11:30. Track the application on visa.go.kr."
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit without a visa",
+        "kind": "Visa-free",
+        "summary": "A Korean embassy notice says all nationalities except Egypt, Sudan, Syria and Yemen may transit without a visa if they do not clear immigration at Incheon. Pakistanis are therefore allowed to connect airside, but cannot leave the airport.",
+        "requiresAny": [],
+        "conditions": [
+          "Must not pass through immigration at Incheon (stay in the transit area)",
+          "Confirmed onward flight to your final destination",
+          "Pakistanis are excluded from the 30-day visa-free transit (B-2) for holders of US/Canada/Australia/NZ/European visas, and from Jeju visa-free entry, so a visa is needed to enter Korea at all"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "KRW"
+        },
+        "feeNote": "No visa or fee.",
+        "stay": "Airside only",
+        "validity": "For the connection only",
+        "howToApply": "No application. Book a through-ticket and confirm with your airline.",
+        "documents": [
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight out of Incheon"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid for at least 6 months"
+          },
+          {
+            "name": "Passport copy",
+            "detail": "Photocopy of the data page"
+          },
+          {
+            "name": "Identity documents",
+            "detail": "e.g. NADRA Family Registration Certificate, marriage certificate or police clearance report"
+          },
+          {
+            "name": "Previous travel proof",
+            "detail": "Original or copies of visas and entry/exit stamps for earlier trips to other countries"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "Use the current form from the Embassy website or visa.go.kr. It must be filled in by the applicant personally and signed by hand"
+          },
+          {
+            "name": "Photograph",
+            "detail": "One recent coloured passport-size photo (the Embassy gives no further size specification)"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statements",
+            "detail": "Personal bank statements covering at least the 6 months before applying; business owners add 6 months of company statements"
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Proof of occupation",
+            "detail": "Employment certificate and payslips, student enrolment certificate, or business registration certificate / NTN"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Statement of purpose",
+            "detail": "Letter explaining the purpose of the visit"
+          },
+          {
+            "name": "Flight reservation",
+            "detail": "Return flight reservation"
+          },
+          {
+            "name": "Hotel reservation",
+            "detail": "For the whole stay"
+          },
+          {
+            "name": "Travel itinerary",
+            "detail": "Day-by-day plan in Korea"
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Notarised invitation and guarantee letters",
+            "detail": "Originals, notarised in Korea and posted to you to submit (see C-3-1 / C-3-4)"
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "False documents",
+            "detail": "Forged documents or false statements can lead to a ban of up to 3 years"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "C-3-1 Short-term General Visit (family / friends / events)": [
+        {
+          "name": "Invitation letter (inviter)",
+          "detail": "Original, notarised in Korea, free form, describing the inviter and the purpose"
+        },
+        {
+          "name": "Guarantee letter (inviter)",
+          "detail": "Original, notarised in Korea, fixed form, with the invitee's details and purpose"
+        },
+        {
+          "name": "Proof of the visit's purpose",
+          "detail": "e.g. conference plan, activity schedule or training plan"
+        },
+        {
+          "name": "Inviter's ID",
+          "detail": "Copy of the inviter's alien registration card or visa, if the inviter is a Pakistani national"
+        },
+        {
+          "name": "Inviter's funds",
+          "detail": "If the inviter pays, proof of funds and 6 months of bank transaction statements"
+        },
+        {
+          "name": "Applicant's job and income certificate",
+          "detail": "Certificate of employment and income"
+        },
+        {
+          "name": "Recommendation letter",
+          "detail": "From the applicant's employer or organisation"
+        },
+        {
+          "name": "Relationship documents",
+          "detail": "Marriage certificate or Family Registration Certificate"
+        }
+      ],
+      "C-3-4 Short-term Business Visit": [
+        {
+          "name": "Invitation letter (Korean company)",
+          "detail": "Original, notarised, free form, covering the company background and business purpose"
+        },
+        {
+          "name": "Guarantee letter (Korean company)",
+          "detail": "Original, notarised, fixed form"
+        },
+        {
+          "name": "Korean company registration",
+          "detail": "Copy of its business registration certificate"
+        },
+        {
+          "name": "Proof of business relationship",
+          "detail": "B/L, L/C, export/import report, contract or invoice"
+        },
+        {
+          "name": "Applicant's business registration",
+          "detail": "Company and personal registration certificates plus taxpayer verification or NTN certificate"
+        },
+        {
+          "name": "Bank statements",
+          "detail": "6 months of company and personal statements"
+        }
+      ]
+    }
   },
   {
     "slug": "hong-kong",
@@ -355,9 +1067,150 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.immd.gov.hk/eng/services/visas/visit_transit.html",
       "https://www.immd.gov.hk/eng/services/fee-tables/index.html",
       "https://bio.visaforchina.cn/ISB4_EN/qianzhengyewu/jichuzhishi/feiyongbiaozhunjishixian",
-      "https://www.legco.gov.hk/yr2025/english/subleg/negative/2025ln141-e.pdf"
+      "https://www.legco.gov.hk/yr2025/english/subleg/negative/2025ln141-e.pdf",
+      "https://www.immd.gov.hk/pdforms/ID(E)1004.pdf",
+      "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+      "https://www.gov.hk/en/nonresidents/visarequire/visasentrypermits/applyvisit_transit.htm"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "immd-visit-visa",
+        "name": "Hong Kong visit visa (ImmD e-Visa or CVASC label)",
+        "kind": "eVisa",
+        "summary": "Pakistanis need a visa for Hong Kong for any purpose, even to transit airside. You can apply online to the Hong Kong Immigration Department (ImmD), by post, or in person at the Chinese Visa Application Service Center in Pakistan. ImmD approvals are issued as an e-Visa.",
+        "requiresAny": [],
+        "conditions": [
+          "A visa is needed even to stay airside in transit",
+          "You must have enough money for your stay without working, and an onward or return ticket (unless going on to mainland China or Macao)",
+          "Visitors may not work (paid or unpaid), do business or study",
+          "Pakistanis living abroad (e.g. GCC, UK) can submit at the Chinese mission or CVASC where they live, or online to ImmD"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See each visa type. The ImmD fee is paid only after approval; CVASC also charges its service fee.",
+        "stay": "As granted by ImmD",
+        "validity": "As stated on the visa",
+        "processing": "Normally 4 weeks after ImmD has all documents",
+        "howToApply": "Apply online on GovHK (form ID 1003A plus uploads), post the forms to ImmD directly or through a Hong Kong sponsor, or submit in person with your passport at CVASC Islamabad, Lahore or Karachi."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport copy",
+            "detail": "Copy of the pages showing personal details, date of issue, date of expiry and any re-entry visa"
+          },
+          {
+            "name": "Original passport (CVASC only)",
+            "detail": "If you apply through CVASC or a Chinese mission, the visa label is placed in your passport, so submit the passport"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Form ID 1003A",
+            "detail": "Application for Entry for Visit/Transit, completed and signed. For under-16s, signed by a parent or guardian"
+          },
+          {
+            "name": "Photograph",
+            "detail": "Recent photo stuck on page 1 of ID 1003A (uploaded for online applications)"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Proof of financial standing",
+            "detail": "Copies of bank statements, savings passbooks or tax receipts"
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Proof of employment (if employed)",
+            "detail": "e.g. company leave letter or salary slips"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Transport arrangements",
+            "detail": "Copy of flight itinerary or onward/return ticket"
+          },
+          {
+            "name": "Leisure plans",
+            "detail": "Package tour receipt or itinerary (leisure visits)"
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Form ID 1003B (optional but helpful)",
+            "detail": "Completed by a local sponsor: a company, or an individual aged 18 or over who is a bona fide Hong Kong resident and knows you"
+          },
+          {
+            "name": "Company sponsor documents",
+            "detail": "Copy of the Business Registration Certificate"
+          },
+          {
+            "name": "Individual sponsor documents",
+            "detail": "Copy of Hong Kong identity card. Non-permanent residents also add their passport pages with personal details, latest arrival stamp or extension label, and latest e-Visa"
+          },
+          {
+            "name": "Relationship proof",
+            "detail": "Copy of proof of your relationship with the sponsor (family visits)"
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parent signature",
+            "detail": "Forms for applicants under 16 must be signed by a parent or legal guardian"
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Translations",
+            "detail": "Documents not in English or Chinese need an English or Chinese translation certified by a sworn, court, authorised public, certified, expert or official translator"
+          },
+          {
+            "name": "Further documents",
+            "detail": "ImmD may ask for more documents even after a complete submission"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visit Visa (ordinary visa / e-Visa)": [
+        {
+          "name": "Business visit proof",
+          "detail": "Letter from your employer confirming the business activities, invitation from a Hong Kong company, or trade body letter confirming attendance at fairs/exhibitions"
+        }
+      ],
+      "Transit Visa": [
+        {
+          "name": "Onward travel proof",
+          "detail": "Copy of itinerary and proof of the visit to the next destination (onward ticket, and its visa if needed), unless the destination is mainland China or Macao"
+        }
+      ]
+    }
   },
   {
     "slug": "turkey",
@@ -463,9 +1316,297 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.anatoliatravelservices.com/ntrfiles/checklist-form-business.pdf",
       "https://islamabad-emb.mfa.gov.tr/Mission/ShowAnnouncement/416697",
       "https://www.visa-requirements.io/visa-requirements/turkiye/fees/",
-      "https://arynews.tv/turkey-single-entry-multiple-entry-visa-fee-in-pakistan-2026"
+      "https://arynews.tv/turkey-single-entry-multiple-entry-visa-fee-in-pakistan-2026",
+      "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "https://www.mfa.gov.tr/frequently-asked-questions.en.mfa",
+      "https://www.evisa.gov.tr/",
+      "https://blog.wego.com/turkey-visa-for-pakistanis/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "sticker-visa-anatolia",
+        "name": "Sticker visa through Anatolia (DTV) visa centres",
+        "kind": "Embassy visa",
+        "summary": "Ordinary Pakistani passport holders need a visa for Türkiye. Most apply for a sticker visa through the embassy-authorised Anatolia Travel Services centres, giving biometrics in person.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply at the centre for the province of your work or CNIC address",
+          "Submit 15 days to 3 months before travel (business: 30 days to 3 months recommended); no fast track",
+          "Anyone refused a Türkiye visa in the last 6 months cannot apply again until 6 months have passed",
+          "Biometrics are mandatory from age 12; every applicant aged 18+ fills in an interview form at the centre"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See each sticker visa type. Paid in PKR cash at the centre; non-refundable. Mandatory travel health insurance is bought at the centre.",
+        "stay": "Maximum 90 days in any 180 days, as endorsed",
+        "validity": "3, 6 or 12 months depending on the visa bought",
+        "processing": "No fixed time; all applications need Ministry approval in Türkiye",
+        "howToApply": "Visit an Anatolia centre (Islamabad, Lahore, Karachi, Peshawar, Sialkot, Gujranwala, Faisalabad or Hyderabad), where the form is filled in and printed for you, and submit documents and biometrics, Monday to Friday 09:00 to 15:00."
+      },
+      {
+        "id": "conditional-evisa",
+        "name": "Conditional e-Visa (with a Schengen, US, UK or Irish visa or residence permit)",
+        "kind": "eVisa",
+        "summary": "Türkiye's Foreign Ministry says ordinary Pakistani passport holders with a valid Schengen, US, UK or Irish visa or residence permit may get a one-month single-entry e-Visa online.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "US_VISA",
+          "UK_VISA",
+          "IRELAND_VISA",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "The supporting visa or residence permit must be valid on the day you enter Türkiye",
+          "EU residence permits qualify only if issued by a Schengen member state (or Ireland)",
+          "Canadian, GCC and other visas or residence permits do not qualify",
+          "Unconfirmed from the official portal: secondary sources say electronic visas/e-residence permits are not accepted as the supporting document, and that a return ticket, hotel booking and about USD 50 per day may be checked. The exact conditions show on evisa.gov.tr after you choose Pakistan"
+        ],
+        "fee": null,
+        "feeNote": "Shown on evisa.gov.tr after selecting your nationality; not confirmed from the official portal (secondary sources cite about USD 50-60). Use only evisa.gov.tr.",
+        "stay": "Up to 30 days",
+        "validity": "As stated on the e-Visa, single entry",
+        "processing": "Online; usually issued quickly after payment",
+        "howToApply": "Apply and pay by card on the official site evisa.gov.tr, then print the e-Visa and carry it with your supporting visa or permit.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Ordinary Pakistani passport"
+          },
+          {
+            "name": "Supporting visa or residence permit",
+            "detail": "Valid Schengen, US, UK or Irish visa or residence permit, valid on the date of entry"
+          },
+          {
+            "name": "Payment card",
+            "detail": "Credit or debit card for online payment"
+          }
+        ]
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit without a visa",
+        "kind": "Visa-free",
+        "summary": "Türkiye's Foreign Ministry says you do not need a transit visa if you do not leave the airport transit lounge.",
+        "requiresAny": [],
+        "conditions": [
+          "You must stay in the international transit area of the airport",
+          "Leaving the airport (city tour or overnight stay outside) needs a visa obtained in advance"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "TRY"
+        },
+        "feeNote": "No visa or fee.",
+        "stay": "Transit area only",
+        "validity": "For the connection only",
+        "howToApply": "No application. Book a through-ticket and confirm with your airline.",
+        "documents": [
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Unimpaired passport valid 180 days beyond travel (single entry) or 365 days (multiple entry), with at least 2 blank visa pages back to back or 4 face to face"
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copies of the bio-data page and all used pages of current and old passports (last 5 years of travel), on A4 paper"
+          },
+          {
+            "name": "Lost old passport",
+            "detail": "Police report with a notarised English translation"
+          },
+          {
+            "name": "Family Registration Certificate",
+            "detail": "NADRA FRC (with spouse and children if married; with siblings if single), or a marriage registration certificate if married within the last 90 days"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "Filled in and printed at the Anatolia centre from the details you give; check and sign it"
+          },
+          {
+            "name": "Photos",
+            "detail": "Two recent coloured biometric photos, 50mm x 60mm, white background"
+          },
+          {
+            "name": "Interview form",
+            "detail": "Filled in personally at the centre by every applicant aged 18 or over; leave no question unanswered"
+          },
+          {
+            "name": "Cover letter",
+            "detail": "Typed one-page A4 letter (mandatory for 18+): purpose, travel dates, places, who pays, companions and previous visits to Türkiye. Businesspeople use business letterhead; families need one from the head of family listing members' names, passport numbers and relationships"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Original statement for at least the last 3 months (employees: salary account; businesspeople: company and personal), A4, signed and stamped by the bank, dated within 30 days of submission"
+          },
+          {
+            "name": "Account maintenance certificate",
+            "detail": "Signed and stamped by your bank"
+          },
+          {
+            "name": "Proof of income",
+            "detail": "Salary slips, FBR tax return (last year), NTN (personal/business) or Active Taxpayer certificate"
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees",
+            "detail": "Original job letter on company letterhead, signed by the employer with name and contact number, stating title, duration and city of employment and how salary is paid; dated within 30 days; plus last 3 months' salary slips"
+          },
+          {
+            "name": "Government employees / retired",
+            "detail": "Ex-Pakistan leave or NOC; retirement or pension proof if applicable"
+          },
+          {
+            "name": "Business owners",
+            "detail": "Business letterhead, NTN, partnership deed, SECP certificate / Form 29 / Memorandum of Association, valid chamber certificate, and any licences (e.g. DTS, DRA, Food Authority)"
+          },
+          {
+            "name": "Professionals",
+            "detail": "Professional qualification certificate (e.g. PMDC, Engineering Council, Bar) or valid skill certificate"
+          },
+          {
+            "name": "Students",
+            "detail": "Original bonafide letter, fee challan or student card copy confirming enrolment"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Accommodation proof",
+            "detail": "Hotel reservation, or a notarised invitation from the host with ID copy and residence/lease documents. Do not pay for hotels before the visa is issued"
+          },
+          {
+            "name": "Return ticket reservation",
+            "detail": "Return or onward (transit) air ticket reservation. Do not buy tickets before the visa"
+          },
+          {
+            "name": "Travel health insurance",
+            "detail": "Mandatory: at least USD 60,000 cover including repatriation, fixed 3, 6 or 12 months, bought only from the embassy-approved insurer at Anatolia centres"
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Sponsor affidavit",
+            "detail": "Affidavit on stamp paper covering your expenses, with sponsor's CNIC copy and proof of income (letterhead/NTN, tax return, property deed, employment letter, salary slip, pension or foreign remittance)"
+          },
+          {
+            "name": "Sponsor bank statement",
+            "detail": "At least 3 months, A4, signed and stamped, dated within 30 days"
+          },
+          {
+            "name": "Sponsor living abroad",
+            "detail": "Sponsorship letter attested by a Pakistani mission or the sponsor's employer organisation, or notarised by a legal firm; typed, no handwritten edits"
+          },
+          {
+            "name": "Company sponsor (Pakistan)",
+            "detail": "Cover letter from the company with registration documents, 3 months' company bank statement, last tax return and NTN"
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parents travelling with child",
+            "detail": "Signed declaration on plain paper for NOC and sponsorship"
+          },
+          {
+            "name": "One parent not travelling",
+            "detail": "NOC from that parent on notarised stamp paper; if a parent has died, an FRC showing this"
+          },
+          {
+            "name": "Separated/divorced/widowed parents",
+            "detail": "Guardianship papers permitting the child to travel abroad; a guardian adds a written consent and sponsorship declaration with CNIC copy"
+          },
+          {
+            "name": "Parents living abroad",
+            "detail": "Consent letter with passport/ID copies, attested by a Pakistani mission or the parent's employer, or notarised; typed"
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Companion's documents",
+            "detail": "If you travel with someone who already holds a Türkiye visa, residence permit or official passport, a copy of that document and their passport"
+          },
+          {
+            "name": "Third-country appointment",
+            "detail": "If you will visit another country's mission in Türkiye, a printout of the appointment letter"
+          },
+          {
+            "name": "Documents not returned",
+            "detail": "Submitted documents are kept; forged documents are reported to Pakistan's Ministry of Foreign Affairs"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Sticker Visa – Business, Single Entry": [
+        {
+          "name": "Notarised invitation letter",
+          "detail": "From the inviting Turkish company/organisation/person, with your details, signed by an authorised person with contact details"
+        },
+        {
+          "name": "Turkish company proof",
+          "detail": "Tax registration, trade registry or Chamber of Commerce membership of the inviting company"
+        },
+        {
+          "name": "Pakistani chamber documents",
+          "detail": "Certificate of the Chamber of Commerce and recommendation letter (for companies in Pakistan)"
+        }
+      ],
+      "Sticker Visa – Multiple Entry (12 months)": [
+        {
+          "name": "Passport validity",
+          "detail": "Valid at least 365 days beyond the travel date"
+        }
+      ],
+      "Sticker Visa – Transit (single / double)": [
+        {
+          "name": "Onward travel",
+          "detail": "Transit air ticket reservation to your next destination. Umrah transit applications are currently suspended"
+        }
+      ],
+      "Conditional e-Visa (evisa.gov.tr)": [
+        {
+          "name": "Supporting visa or permit",
+          "detail": "Valid Schengen, US, UK or Irish visa or residence permit; Canadian and GCC documents do not qualify"
+        }
+      ]
+    }
   },
   {
     "slug": "georgia",
@@ -550,9 +1691,255 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ",
       "https://www.evisa.gov.ge/GeoVisa/en/Home/AboutVisa",
       "https://matsne.gov.ge/en/document/view/2867377",
-      "https://oc-media.org/georgia-tightens-entry-rules-for-citizens-of-17-countries"
+      "https://oc-media.org/georgia-tightens-entry-rules-for-citizens-of-17-countries",
+      "https://georgiatoday.ge/citizens-of-17-more-countries-granted-visa-free-entry-to-georgia/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "e-visa",
+        "name": "Georgian e-Visa (evisa.gov.ge)",
+        "kind": "eVisa",
+        "summary": "Pakistanis without a qualifying foreign visa or residence permit apply online for a Georgian e-Visa. It gives the same right of entry as a sticker visa and is checked at the border.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply from outside Georgia; each traveller, including children, needs a separate e-Visa on their own passport",
+          "Verify your email within 1 hour and pay within 5 hours of the notification, or the application is cancelled",
+          "Mistakes cannot be corrected; submit a new application",
+          "Carry proof of purpose, accommodation, insurance and funds at the border"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See each e-Visa type (USD 20 + 2% service fee; non-refundable).",
+        "stay": "Short stay, as stated on the e-Visa",
+        "validity": "As stated on the e-Visa",
+        "processing": "At least 5 working days",
+        "howToApply": "Apply in English on evisa.gov.ge, upload your passport scan and photo, pay by Visa or Mastercard (card need not be yours), then print the e-Visa."
+      },
+      {
+        "id": "visa-free-with-visa-or-permit",
+        "name": "Visa-free entry with a visa or residence permit of a listed country",
+        "kind": "Visa-free",
+        "summary": "Under Georgian Government Ordinance No. 256, holders of a valid visa or residence permit from any of 50 listed countries can enter Georgia without a visa for up to 90 days in any 180 days. The list includes the US, UK, Schengen/EU states, Ireland, Canada, Australia, New Zealand, Japan and South Korea.",
+        "requiresAny": [
+          "US_VISA",
+          "UK_VISA",
+          "SCHENGEN_VISA",
+          "CANADA_VISA",
+          "AUSTRALIA_VISA",
+          "NZ_VISA",
+          "JAPAN_VISA",
+          "IRELAND_VISA",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "The visa or residence permit must be valid on the day of entry",
+          "Also accepted: South Korea, Israel, Iceland, Norway, Switzerland, Liechtenstein and listed overseas territories",
+          "Carry proof of accommodation, funds and travel/health insurance; border officers decide on entry"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No Georgian visa or fee.",
+        "stay": "Up to 90 days in any 180 days",
+        "validity": "While the qualifying visa or permit is valid",
+        "howToApply": "No application. Show your passport with the qualifying visa or residence permit at the border.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid Pakistani passport"
+          },
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Valid on the day of entry, from one of the 50 listed countries"
+          }
+        ]
+      },
+      {
+        "id": "visa-free-gcc",
+        "name": "Visa-free entry with a GCC visa or residence permit (1-year rule)",
+        "kind": "Visa-free",
+        "summary": "Visas and residence permits of the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain are on Georgia's list, but since 16 May 2025 Pakistanis (one of 17 listed nationalities) can use one only if it is valid for at least one year on the day of entry.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "The GCC multiple-entry visa or residence permit must be valid for at least 1 year on the day you cross the Georgian border",
+          "Does not apply if you also hold a valid visa or permit from a non-GCC listed country"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No Georgian visa or fee.",
+        "stay": "Up to 90 days in any 180 days",
+        "validity": "While the GCC permit is valid",
+        "howToApply": "No application. Show your passport and GCC residence permit (e.g. UAE Emirates ID/residence, Saudi iqama) at the border.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid Pakistani passport"
+          },
+          {
+            "name": "GCC residence permit or visa",
+            "detail": "Valid for at least 1 more year on the day of entry"
+          }
+        ]
+      },
+      {
+        "id": "airside-transit",
+        "name": "Airside transit without a visa",
+        "kind": "Visa-free",
+        "summary": "The e-Visa portal says no visa is needed if you do not leave the international transit area.",
+        "requiresAny": [],
+        "conditions": [
+          "You must stay in the international transit area"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No visa or fee.",
+        "stay": "Transit area only",
+        "validity": "For the connection only",
+        "howToApply": "No application.",
+        "documents": [
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Issued within the last 10 years, valid at least 3 months beyond the e-Visa's validity, with at least 2 blank pages, undamaged and with no unofficial marks"
+          },
+          {
+            "name": "Passport scan",
+            "detail": "Scan of the data page, uploaded in the application"
+          },
+          {
+            "name": "Supporting visa or permit (if any)",
+            "detail": "Details/copy of any other visa or residence permit you hold; leave the section blank if none"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application",
+            "detail": "Filled in English only. Middle name goes in the given-name field; a single name goes in the surname field"
+          },
+          {
+            "name": "Photo",
+            "detail": "Taken within 6 months, facing the camera, head 50-70% of image height, plain background; head covering only for daily religious use with full face visible; no copied ID photos; a child must be alone in the photo"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Proof of funds",
+            "detail": "Any of: bank statement for the past 3 months, employer reference stating position and income, property document, or a sponsor letter"
+          },
+          {
+            "name": "Payment card",
+            "detail": "Visa or Mastercard for the fee (need not be in your name)"
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer reference",
+            "detail": "Letter stating your position and income (can serve as proof of funds)"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Proof of accommodation",
+            "detail": "Hotel booking or rental agreement for the entire stay, or a property document"
+          },
+          {
+            "name": "Travel/health insurance",
+            "detail": "Must cover health costs and death for the whole stay and be valid throughout Georgia; border officers may refuse entry without it"
+          },
+          {
+            "name": "Return ticket",
+            "detail": "Return flight reservation"
+          },
+          {
+            "name": "Proof of purpose",
+            "detail": "Invitation, letter from a nominating institution/organisation, or other document showing the purpose of the trip"
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Sponsor letter",
+            "detail": "Dated and signed, with sponsor's full name, address, contact details, relationship to you, destination and duration, and the costs they will cover"
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Separate passport and e-Visa",
+            "detail": "A child included in a parent's passport needs their own passport and own e-Visa application"
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Language",
+            "detail": "All documents in English or Georgian"
+          },
+          {
+            "name": "At the border",
+            "detail": "Carry the printed e-Visa, passport, proof of purpose, accommodation, insurance and funds"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "e-Visa – Visiting friends and relatives": [
+        {
+          "name": "Invitation / host details",
+          "detail": "Invitation from your host and, if they pay, a sponsor letter with the details listed above"
+        }
+      ],
+      "e-Visa – Business/Professional": [
+        {
+          "name": "Invitation or nomination letter",
+          "detail": "From the Georgian company or the organisation sending you"
+        }
+      ],
+      "Visa-free entry with a qualifying visa or residence permit": [
+        {
+          "name": "Qualifying visa or permit",
+          "detail": "Valid on the day of entry; a GCC visa/permit must be valid for at least 1 year for Pakistanis"
+        }
+      ]
+    }
   },
   {
     "slug": "azerbaijan",
@@ -603,9 +1990,154 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://washington.mfa.gov.az/en/content/203/e-visa",
       "https://arynews.tv/azerbaijan-visit-visa-fee-in-pakistan-january-2026-update",
       "https://blog.wego.com/azerbaijan-e-visa/",
-      "https://report.az/en/amp/foreign-politics/azerbaijan-launches-e-visa-service-for-pakistani-citizens"
+      "https://report.az/en/amp/foreign-politics/azerbaijan-launches-e-visa-service-for-pakistani-citizens",
+      "https://evisa.gov.az/en/apply-faq",
+      "https://evisa.gov.az/en/information",
+      "https://ottawa.mfa.gov.az/en/content/136/tourist-visa",
+      "https://islamabad.mfa.gov.az/en/content/115/private-visit-visa",
+      "https://islamabad.mfa.gov.az/en/content/112/isguzar-viza",
+      "https://islamabad.mfa.gov.az/en/content/70/visa",
+      "https://www.islamabad.mfa.gov.az/en/category/state-fee",
+      "https://islamabad.mfa.gov.az/en/category/documents-required-for-visa-issuance/sexsi-sefer-vizasi",
+      "https://migration.gov.az/content/pdf/60ed89e2411a5_M%C9%99c%C9%99ll%C9%99%20%C4%B0ngilis.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "asan-e-visa",
+        "name": "ASAN e-Visa (evisa.gov.az)",
+        "kind": "eVisa",
+        "summary": "Pakistani citizens can get a single-entry ASAN e-Visa online for tourism, family/friend visits or short business trips, with a standard (3 working days) or urgent (about 3 hours) option.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport must be valid at least 3 months beyond the e-Visa's expiry date",
+          "Single entry, stay up to 30 days",
+          "Register your address with the State Migration Service if you stay longer than the threshold (the e-Visa FAQ says more than 10 days; embassy pages say more than 15 days). Hotels usually do this"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See each e-Visa type. Non-refundable.",
+        "stay": "Up to 30 days",
+        "validity": "90 days from issue",
+        "processing": "Standard: within 3 working days. Urgent: within about 3 hours",
+        "howToApply": "Apply only on the official portal evisa.gov.az with a verified email, pay by card (Visa, Mastercard or UnionPay), then print the e-Visa to show on arrival."
+      },
+      {
+        "id": "embassy-sticker-visa",
+        "name": "Visa from the Azerbaijan Embassy in Islamabad",
+        "kind": "Embassy visa",
+        "summary": "For longer stays, multiple entries or purposes the e-Visa does not cover (for example a private visit on invitation), apply at the Embassy of Azerbaijan in Islamabad through its electronic appointment portal.",
+        "requiresAny": [],
+        "conditions": [
+          "Since 1 May 2024 applications are accepted only through the appointment portal appointment.mfa.gov.az (no service charge), except extraordinary cases",
+          "Applicants attend the Embassy in person",
+          "Private visit visa: on invitation of an Azerbaijani citizen or a foreigner permanently living in Azerbaijan",
+          "Business visa: the Embassy describes it as issued on the basis of an application by Azerbaijani government authorities",
+          "The Embassy may ask for documents not on its list"
+        ],
+        "fee": null,
+        "feeNote": "The Embassy lists USD 20 for Pakistani citizens for single-entry visas and USD 200 (instead of USD 350) for multiple-entry visas.",
+        "stay": "As endorsed on the visa",
+        "validity": "As issued",
+        "processing": "Not stated by the Embassy",
+        "howToApply": "Book and submit through appointment.mfa.gov.az, then attend the Embassy in Islamabad with your documents.",
+        "documents": [
+          {
+            "name": "Passport and copy",
+            "detail": "Valid at least 3 months beyond your planned departure from Azerbaijan"
+          },
+          {
+            "name": "Photos",
+            "detail": "Two passport-size photos"
+          },
+          {
+            "name": "Invitation (private visit)",
+            "detail": "From the Azerbaijani citizen or permanent resident inviting you"
+          },
+          {
+            "name": "Other documents",
+            "detail": "Unconfirmed from the Embassy's own pages (site unreachable): secondary sources list hotel booking, return air tickets, health insurance and proof of funds for tourist visas"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid at least 3 months beyond the expiry date of the e-Visa; scanned/entered in the online form"
+          },
+          {
+            "name": "Separate e-Visa per person",
+            "detail": "Each traveller, including children, needs their own e-Visa"
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application",
+            "detail": "Completed on evisa.gov.az with a verified email address; check all passport details carefully before paying"
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Payment card",
+            "detail": "Visa, Mastercard or UnionPay; the card need not be in your name"
+          },
+          {
+            "name": "Proof of funds",
+            "detail": "Not required for the online application, but carry it in case border officers ask"
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Accommodation address",
+            "detail": "Name and address of your hotel or place of stay in Azerbaijan, entered in the application"
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Carry it for the border"
+          },
+          {
+            "name": "Printed e-Visa",
+            "detail": "Print the issued e-Visa and show it on arrival"
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Travel consent (unconfirmed)",
+            "detail": "Azerbaijani embassy pages elsewhere ask minors travelling without a parent for a notarised birth certificate copy, parents' permission and their ID copies. Not confirmed for e-Visa applicants from Pakistan"
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Address registration",
+            "detail": "Register with the State Migration Service if you stay past the registration threshold (10 or 15 days; sources differ). Hotels usually do it"
+          },
+          {
+            "name": "Official portal only",
+            "detail": "Use evisa.gov.az, not reseller websites; fees are non-refundable"
+          }
+        ]
+      }
+    ],
+    "typeExtras": {}
   },
   {
     "slug": "schengen",
@@ -711,9 +2243,465 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
       "https://www.auswaertiges-amt.de/en/-/2658682",
       "https://pakistan.diplo.de/pk-en/service/2208622-2208622",
-      "https://www.netherlandsworldwide.nl/consular-fees/pakistan"
+      "https://www.netherlandsworldwide.nl/consular-fees/pakistan",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://eur-lex.europa.eu/eli/reg/2012/154/oj",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf",
+      "https://pakistan.diplo.de/pk-en/service/4-transit-visa-seite-1673124",
+      "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-pakistan",
+      "https://www.exteriores.gob.es/Embajadas/islamabad/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to the Schengen area. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "the Schengen area must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "15 calendar days as standard; up to 45 days in individual cases",
+        "howToApply": "Apply at the embassy, consulate or official visa centre (VFS, TLS, BLS, GVCW) of the country that is your main destination, using its online form and appointment system."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit the Schengen area without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit the Schengen area without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to the Schengen area's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official the Schengen area visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in the Schengen area still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Issued within the last 10 years, valid at least 3 months after you leave the Schengen area, with at least 2 blank visa pages; must be signed."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copy of the bio-data page plus all previous Schengen/UK/US/Canada visas and entry-exit stamps; bring old passports if you have them."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "Issued in English by NADRA; shows your family and is the main proof of ties to Pakistan (EU list for Pakistan, point 1.4.1)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Fully completed and signed by the applicant (a parent or legal guardian signs for a minor)."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent colour passport photo to ICAO standard, 35 x 45 mm, plain white/light background, full face, taken within the last 6 months."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Showing transactions for the last 6 months, signed and stamped by the bank (EU list for Pakistan, point 1.4.2). Fixed-term deposits alone are not accepted by some missions."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "Each Schengen state sets its own reference amount per day, for example Germany EUR 45, Netherlands EUR 55, Greece EUR 50 (minimum EUR 300), Switzerland about CHF 100, France EUR 65 to 120 depending on accommodation (EU Visa Code Handbook, Annex 18)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Pay slips for the last 3 months before applying and a copy of the employment contract."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Certificate of company registration (plus company bank statements where the mission asks)."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Return or round-trip booking from/to Pakistan; do not buy the ticket before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Minimum EUR 30,000 cover for emergency medical treatment, hospitalisation and medical repatriation, valid in all Schengen states for the whole stay."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed booking confirmation from the official appointment system."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Host's invitation / sponsorship",
+          "detail": "Signed by the host, with address, relationship, dates and who pays; national official form where required."
+        },
+        {
+          "name": "Host's ID and residence status",
+          "detail": "Passport/ID copy, and residence permit if the host is not a citizen."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "FRC or civil-status records; spouses add Nikah Nama/Marriage Registration Certificate in English."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from the host company",
+          "detail": "On letterhead: name and position of the invitee, purpose (meetings, conference, factory visit), dates and itinerary."
+        },
+        {
+          "name": "Evidence of business relationship",
+          "detail": "Copies of invoices, shipments or correspondence; for trade fairs, entry tickets and/or stall booking with payment receipt."
+        },
+        {
+          "name": "Pakistani employer/company letter",
+          "detail": "Confirming the trip purpose and who pays."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa or permit for final destination",
+          "detail": "Valid visa or entry permit for the country you fly to."
+        },
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed booking of the onward flight from the same airport."
+        }
+      ]
+    }
   },
   {
     "slug": "germany",
@@ -826,9 +2814,494 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://pakistan.diplo.de/pk-en/service/2-visitors-visa-seite-1673128",
       "https://pakistan.diplo.de/pk-en/service/1673894-1673894",
       "https://pakistan.diplo.de/pk-en/service/4-transit-visa-seite-1673124",
-      "https://www.auswaertiges-amt.de/en/-/2658682"
+      "https://www.auswaertiges-amt.de/en/-/2658682",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to Germany. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "Germany must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "About 14 calendar days from submission; longer in peak season (appointment waiting lists apply)",
+        "howToApply": "Register free of charge on the German Embassy Islamabad waiting list (ICT, KP, AJK, Punjab) or the Consulate General Karachi waiting list (Sindh, Balochistan); when given an appointment, submit in person with the VIDEX form."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit Germany without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit Germany without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE",
+          "UK_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding. Germany says it also exempts holders of UK residence permits and family members of EU or UK citizens.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to Germany's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official Germany visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in Germany still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Original current passport, valid at least 3 months after the end of the visa, signed by the holder (unsigned passports cannot receive a visa). Bring ALL previous passports in original. A long multiple-entry visa needs long remaining passport validity."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copies of pages 1 and 2 of the current passport on A4; copies of any visas issued on separate paper. If an old passport was lost, a police report with English or German translation."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "Copy of the NADRA FRC in English, plus marriage certificate (if married) and birth certificate (for minors)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Complete the VIDEX online form, print it including the barcode page, and sign the original."
+          },
+          {
+            "name": "Photo",
+            "detail": "Two biometric passport photos, not older than 6 months, per the embassy's photo samples; one stapled to the form, one attached with a paper clip."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Bank statements for the past 6 months (minimum required). You may add pension books, investment certificates or property documents, with English translations."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "Germany sets no fixed daily amount; border guards assess each case and use EUR 45 per day as a guide if no other evidence is given."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Original letter from employer or university stating your designation, how long you have worked/studied there and permission (NOC) for the trip."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Salary slips for the last 3 months (minimum required by the embassy)."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Certificate of company registration (plus company bank statements where the mission asks)."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Confirmed round-trip flight reservation covering the stay (copy/printout)."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Hotel reservations for the whole stay with full hotel addresses, plus a detailed itinerary."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Signed original policy plus one copy; minimum EUR 30,000, valid in all Schengen countries (not only Germany). The embassy publishes a list of Pakistani insurers that meet Schengen standards."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printout of the appointment e-mail, showing the e-mail address registered with the embassy/consulate waiting list."
+          },
+          {
+            "name": "List of children",
+            "detail": "Embassy template, completed (signed original for transit applications)."
+          },
+          {
+            "name": "List of relatives living abroad",
+            "detail": "Embassy template, completed."
+          },
+          {
+            "name": "Format",
+            "detail": "All copies on A4 paper; documents in the order listed by the embassy, or the application may be rejected immediately."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Formal letter of obligation (Verpflichtungserklaerung)",
+          "detail": "Original, issued by the host's local Foreigners Office (Auslaenderbehoerde) under ss. 66-68 Residence Act, not older than 6 months; OR an informal invitation signed by the host."
+        },
+        {
+          "name": "Host's documents (informal invitation)",
+          "detail": "Copies of host's passport, residence permit and certificate of residence (Meldebescheinigung)."
+        },
+        {
+          "name": "Hotel booking if not staying with host",
+          "detail": "Confirmed hotel booking or other accommodation proof."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from German company",
+          "detail": "On letterhead, not older than 3 months: name and position of invitee, purpose (meetings, conference, factory visits) and detailed itinerary."
+        },
+        {
+          "name": "Commercial register extract (Handelsregisterauszug)",
+          "detail": "Of the inviting company, with the signatory's authorisation and passport copy."
+        },
+        {
+          "name": "Business reference letter",
+          "detail": "Original from your Pakistani company: designation, purpose, duration, permission and whether the company covers travel and hotel."
+        },
+        {
+          "name": "Company financial evidence",
+          "detail": "Company bank statements for the past 6 months and FBR acknowledgements of tax returns for the last 2 fiscal years."
+        },
+        {
+          "name": "Business proof",
+          "detail": "Recent bills of lading / shipment documents, if applicable."
+        },
+        {
+          "name": "Trade fairs",
+          "detail": "Exhibitors: stall rental confirmation, invoice, full proof of payment and exhibitor pass (also for TDAP applications). Visitors: entrance tickets or organiser's confirmation."
+        },
+        {
+          "name": "Hotel bookings",
+          "detail": "For the whole stay with full hotel addresses."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Confirmed onward tickets",
+          "detail": "Round-trip/onward flight reservation."
+        },
+        {
+          "name": "Only for airside transit",
+          "detail": "Valid only in the international transit area; generally only Frankfurt and Munich have 24-hour transit areas. Changing airports needs a C visa."
+        },
+        {
+          "name": "Signed lists of children and relatives abroad",
+          "detail": "Embassy templates, signed originals; FRC in original."
+        }
+      ]
+    }
   },
   {
     "slug": "france",
@@ -933,9 +3406,471 @@ export const VISA_RESEARCH: VisaResearch[] = [
     "sources": [
       "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
       "https://france-visas.gouv.fr/en/pakistan",
-      "https://thepakistanconnect.com/france-new-visa-system-pakistanis/"
+      "https://thepakistanconnect.com/france-new-visa-system-pakistanis/",
+      "https://pk.diplomatie.gouv.fr/fr/aller-en-france/prendre-rendez-vous-pour-deposer-une-demande-de-visa-avec-tlscontact",
+      "https://pk.diplomatie.gouv.fr/fr/demander-un-visa",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to France. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "France must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "Around 15 days on average after submission; up to 45 days in some cases",
+        "howToApply": "Fill in the online form on France-Visas, then book an appointment only through TLScontact (online booking open since 16 Nov 2026) and pay the TLS service charge online within the deadline; submit in person at the French Embassy in Islamabad. Passports are returned at the TLScontact centre in Islamabad."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit France without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit France without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to France's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official France visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in France still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Issued within the last 10 years, valid at least 3 months after you leave the Schengen area, with at least 2 blank visa pages; must be signed."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copy of the bio-data page plus all previous Schengen/UK/US/Canada visas and entry-exit stamps; bring old passports if you have them."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "Issued in English by NADRA; shows your family and is the main proof of ties to Pakistan (EU list for Pakistan, point 1.4.1)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Complete the online application on france-visas.gouv.fr, then print and sign the form, the receipt (recepisse) and the personalised list of supporting documents it generates."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent colour passport photo to ICAO standard, 35 x 45 mm, plain white/light background, full face, taken within the last 6 months."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Showing transactions for the last 6 months, signed and stamped by the bank (EU list for Pakistan, point 1.4.2). Fixed-term deposits alone are not accepted by some missions."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "France's reference amount: EUR 120 per day without a hotel booking, EUR 65 per day for nights covered by a hotel booking, EUR 32.50 per day if you hold an attestation d'accueil from a host (EU Visa Code Handbook, Annex 18)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Pay slips for the last 3 months before applying and a copy of the employment contract."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Certificate of company registration (plus company bank statements where the mission asks)."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Return or round-trip booking from/to Pakistan; do not buy the ticket before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Minimum EUR 30,000 covering medical, hospital, death and medical repatriation costs for the whole stay, valid in all Schengen states; the certificate must be at least in English."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed TLScontact appointment confirmation and the 'Receipt for Appointment and Passport Collection' e-mail; the receipt is required to pass security into Islamabad's Diplomatic Enclave."
+          },
+          {
+            "name": "Originals and copies",
+            "detail": "Bring every supporting document in original AND copy (French Embassy instructions)."
+          },
+          {
+            "name": "Unconfirmed checklist details",
+            "detail": "France-Visas and TLScontact pages blocked automated access; the exact France-specific checklist (photo count, statement period) could not be read. Follow the list France-Visas prints for your case."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Attestation d'accueil (if staying with a host)",
+          "detail": "Official proof-of-accommodation form validated by the host's town hall (mairie) in France; with it the daily funds requirement falls to EUR 32.50."
+        },
+        {
+          "name": "Host's ID",
+          "detail": "Copy of host's French ID/passport or residence permit."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "FRC; spouses add Nikah Nama/Marriage Registration Certificate in English."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from the host company",
+          "detail": "On letterhead: name and position of the invitee, purpose (meetings, conference, factory visit), dates and itinerary."
+        },
+        {
+          "name": "Evidence of business relationship",
+          "detail": "Copies of invoices, shipments or correspondence; for trade fairs, entry tickets and/or stall booking with payment receipt."
+        },
+        {
+          "name": "Pakistani employer/company letter",
+          "detail": "Confirming the trip purpose and who pays."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa or permit for final destination",
+          "detail": "Valid visa or entry permit for the country you fly to."
+        },
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed booking of the onward flight from the same airport."
+        }
+      ]
+    }
   },
   {
     "slug": "italy",
@@ -1041,9 +3976,472 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/MI15_VISTO-PER-TURISMO-e-visita-familiari-e-amici_ITA_Islamabad.pdf",
       "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/MI02_VISTO-PER-AFFARI_Schegen_ITA_Islamabad.rev_.pdf",
       "https://ambislamabad.esteri.it/wp-content/uploads/2026/01/Public-Announcement-new-outsourcing-company.pdf",
-      "https://conskarachi.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+      "https://conskarachi.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME15_Visto-C-Turismo-familiari-amici_ENG.pdf",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME02_Business-Visa.pdf",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME14_Airport-Transit-Visa.pdf",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to Italy. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "Italy must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "Usually up to 15 days; up to 45 days if further checks are needed",
+        "howToApply": "Book only through BLS International (Italy's official partner in Pakistan) and submit at a BLS centre in your consular district (Islamabad, Lahore, Multan, Faisalabad for the Embassy; Karachi, Quetta for the Consulate General Karachi)."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit Italy without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit Italy without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to Italy's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official Italy visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in Italy still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Original plus 1 photocopy, expiring at least 3 months after the visa you request expires; copies of previous visas and entry/exit stamp pages."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copy of the bio-data page plus all previous Schengen/UK/US/Canada visas and entry-exit stamps; bring old passports if you have them."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Proof of residence in the consular district: residence certificate and CNIC copy (Embassy Islamabad: ICT, Punjab, KP etc.; Consulate General Karachi: Sindh and Balochistan). Only district residents are accepted."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "FRC issued in English by NADRA and bearing an apostille (Italy requires the apostille)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Schengen visa application form (VSU), signed; minors' forms must be signed by parents/guardians, not by the minor alone."
+          },
+          {
+            "name": "Photo",
+            "detail": "One recent ICAO-compliant photo."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Bank statements for the last 6 months, signed and stamped by the bank. Fixed-term deposit accounts are not accepted; if credit cards are linked, add a copy of the card and its credit limit."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay (tourism)",
+            "detail": "Italian reference table (one traveller): EUR 269.60 fixed for 1-5 days; EUR 44.93/day for 6-10 days; EUR 51.64 + EUR 36.67/day for 11-20 days; EUR 206.58 + EUR 27.89/day over 20 days (lower per person for groups)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Income tax returns for the last 3 years, pay slips for the last 3 months and copy of employment contract."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Company registration certificate, ownership deed or partnership deed/memorandum, and registration with the Chamber of Commerce and Industry or another government association."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Return or round-trip booking from/to Pakistan; do not buy the ticket before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Minimum EUR 30,000 cover for emergency medical treatment, hospitalisation and medical repatriation, valid in all Schengen states for the whole stay."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed booking confirmation from the official appointment system."
+          },
+          {
+            "name": "Apostille",
+            "detail": "All documents issued by Pakistani authorities must bear an apostille; third-country documents apostilled or legalised where possible."
+          },
+          {
+            "name": "Language and translation",
+            "detail": "Documents in English, or with an Italian translation certified by a notary whose signature is apostilled."
+          },
+          {
+            "name": "Document age",
+            "detail": "Documents are valid for 6 months from issue."
+          },
+          {
+            "name": "Minors",
+            "detail": "Must be accompanied by a parent or legal guardian when the application is lodged."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Declaration of guarantee and/or accommodation",
+          "detail": "From the host in Italy, on the embassy's form (download from the forms section)."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "FRC; spouses add Nikah Nama and/or marriage registration certificate, apostilled and translated into Italian."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation letter",
+          "detail": "On the inviting company's letterhead, signed by its legal representative, with invitee's name and position, purpose, dates and itinerary; attach a legible copy of the signatory's ID."
+        },
+        {
+          "name": "Visura camerale",
+          "detail": "Chamber of Commerce registration extract of the inviting company, issued within the previous 6 months."
+        },
+        {
+          "name": "Evidence of business relationship",
+          "detail": "Invoices, shipping documents, correspondence; or trade-fair tickets/stand booking with proof of payment."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa for final destination and onward ticket",
+          "detail": "Plus FRC apostilled and translated, insurance (original and copy) and financial documents as for other visas."
+        }
+      ]
+    }
   },
   {
     "slug": "spain",
@@ -1151,9 +4549,471 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://pak.blsspainvisa.com/short-term-visa-business.php",
       "https://pak.blsspainvisa.com/short-term-visa-airporttransit.php",
       "https://www.exteriores.gob.es/Embajadas/islamabad/en/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
-      "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+      "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+      "https://pak.blsspainvisa.com/short-term-visa-family.php",
+      "https://www.exteriores.gob.es/Consulados/edimburgo/en/ServiciosConsulares/Paginas/Consular/Condiciones-de-entrada-en-Espana.aspx",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to Spain. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "Spain must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "Minimum 15 calendar days from the day after submission; up to 45 days if an interview or more documents are requested (satellite centres add 48-72 hours of transit)",
+        "howToApply": "Book and submit in person at the BLS/Intiana Spain visa centre (Islamabad, Lahore, Karachi and satellite centres); the Embassy of Spain in Islamabad decides. Fee and service charge are paid in cash in PKR."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit Spain without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit Spain without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to Spain's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official Spain visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in Spain still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Original passport plus a photocopy of the biometric data page; valid at least 3 months after leaving Schengen, with at least 2 blank pages; passports issued more than 10 years ago are not accepted."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copy of the bio-data page plus all previous Schengen/UK/US/Canada visas and entry-exit stamps; bring old passports if you have them."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "Issued in English by NADRA; shows your family and is the main proof of ties to Pakistan (EU list for Pakistan, point 1.4.1)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Official Schengen form in English or Spanish, completed and signed (a parent signs for a minor), plus the sworn declaration required by the Embassy since April 2013; a declaration form is also needed if you apply with a short processing time."
+          },
+          {
+            "name": "Photo",
+            "detail": "One recent colour photo (not older than 6 months, not used in your passport), white background, full face, not smiling, no glasses/hat unless for religious reasons; stuck on the application form. A photo booth is available at the centre."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Showing transactions for the last 6 months, signed and stamped by the bank (EU list for Pakistan, point 1.4.2). Fixed-term deposits alone are not accepted by some missions."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "Spain's 2026 reference amount is about EUR 122 per person per day, with a minimum of EUR 1,098.90 per person whatever the length of stay (Spanish consulate 'Conditions for entry' pages); proof can be cash, traveller's cheques or credit card with a recent bank statement."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Pay slips for the last 3 months before applying and a copy of the employment contract."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Certificate of company registration (plus company bank statements where the mission asks)."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Return or round-trip booking from/to Pakistan; do not buy the ticket before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Mandatory at submission: at least EUR 30,000 covering medical repatriation or death, urgent healthcare and emergency hospital treatment for the whole stay and all Schengen states. For a multiple-entry visa it must cover the first trip."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed booking confirmation from the official appointment system."
+          },
+          {
+            "name": "Personal appearance",
+            "detail": "Apply in person (minors through legal representatives) by appointment; applications are only accepted if form, photo, passport and fee are complete."
+          },
+          {
+            "name": "Tracking",
+            "detail": "Use the receipt code on sutramiteconsular.maec.es to track the application."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Host's invitation / sponsorship",
+          "detail": "Signed by the host, with address, relationship, dates and who pays; national official form where required."
+        },
+        {
+          "name": "Host's ID and residence status",
+          "detail": "Passport/ID copy, and residence permit if the host is not a citizen."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "FRC or civil-status records; spouses add Nikah Nama/Marriage Registration Certificate in English."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from the host company",
+          "detail": "On letterhead: name and position of the invitee, purpose (meetings, conference, factory visit), dates and itinerary."
+        },
+        {
+          "name": "Evidence of business relationship",
+          "detail": "Copies of invoices, shipments or correspondence; for trade fairs, entry tickets and/or stall booking with payment receipt."
+        },
+        {
+          "name": "Pakistani employer/company letter",
+          "detail": "Confirming the trip purpose and who pays."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa or permit for final destination",
+          "detail": "Valid visa or entry permit for the country you fly to."
+        },
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed booking of the onward flight from the same airport."
+        }
+      ]
+    }
   },
   {
     "slug": "switzerland",
@@ -1254,9 +5114,466 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.schweiz-pakistan.eda.admin.ch/en/schengen-visa-fees",
       "https://www.schweiz-pakistan.eda.admin.ch/dam/en/eda-cms/fd9g1XvOn6bT/ISL_TOURIST_VISA2.pdf",
       "https://www.schweiz-pakistan.eda.admin.ch/dam/en/eda-cms/rmhKsYgOz4sD/ISL_VISITOR_VISA.pdf",
-      "https://visa.vfsglobal.com/one-pager/switzerland/pakistan/english/"
+      "https://visa.vfsglobal.com/one-pager/switzerland/pakistan/english/",
+      "https://www.eda.admin.ch/content/dam/countries/countries-content/pakistan/visa-information/business-visa.pdf",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to Switzerland. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "Switzerland must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "Normally within 15 calendar days; longer if other Schengen states must be consulted",
+        "howToApply": "Book through VFS Global (Islamabad, Karachi, Lahore) and submit in person; the Embassy of Switzerland in Islamabad decides."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit Switzerland without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit Switzerland without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to Switzerland's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official Switzerland visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in Switzerland still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Issued within the last 10 years, valid at least 3 months after you leave the Schengen area, with at least 2 blank visa pages; must be signed."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copies of data pages and of Schengen/UK/USA/Canada visas from the last 5 years; copies of any previous refusals."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "NADRA FRC in English, with the applicant marked as 'SELF'."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Swiss Schengen visa application form (SEM), signed; for a minor both parents sign and add copies of their signed passports."
+          },
+          {
+            "name": "Photo",
+            "detail": "One ICAO-compliant photo, 35 x 45 mm, taken within the last 6 months."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Personal bank statements for the last 3 months plus a bank balance confirmation letter; salary credits must be visible."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "Swiss practice: about CHF 100 per day if you pay your own costs (CHF 30 for students); if staying with a host, a Swiss declaration of guarantee may be required instead."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Employment contract, pay slips for the last 3 months, EPF (Employees' Provident Fund) contribution proof and leave approval."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Business registration and company bank statements for the last 3 months."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Flight itinerary including any travel to other Schengen states; do not buy tickets before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "At least EUR 30,000 including repatriation for the whole stay; credit-card insurance is not accepted. Insurance valid 'on first entry' is recommended so dates can change; the embassy lists accepted insurers."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed booking confirmation from the official appointment system."
+          },
+          {
+            "name": "Visa fee in cash",
+            "detail": "Paid in PKR cash at submission."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Host's invitation letter",
+          "detail": "Signed by the host in Switzerland, sent directly to the applicant: host's full name, address, phone and e-mail, relationship, duration and who pays."
+        },
+        {
+          "name": "Host's documents",
+          "detail": "Copy of Swiss passport/ID, or residence permit for foreign hosts; host's bank statements and salary slips for 6 months and rental contract."
+        },
+        {
+          "name": "Declaration of guarantee",
+          "detail": "Swiss official guarantee (liability up to CHF 30,000) may be requested."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from Swiss firm or authority",
+          "detail": "Original, explaining purpose and dates of the meetings/conference/event and who covers the costs."
+        },
+        {
+          "name": "Proof of Pakistani employer's business",
+          "detail": "Documents proving the business activities of your company/employer in Pakistan and employer letter."
+        },
+        {
+          "name": "Accommodation for the entire stay",
+          "detail": "Hotel booking or host confirmation."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa or permit for final destination",
+          "detail": "Valid visa or entry permit for the country you fly to."
+        },
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed booking of the onward flight from the same airport."
+        }
+      ]
+    }
   },
   {
     "slug": "netherlands",
@@ -1363,9 +5680,471 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-pakistan",
       "https://www.netherlandsworldwide.nl/consular-fees/pakistan",
       "https://visa.vfsglobal.com/one-pager/netherlands/pakistan/english/",
-      "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en"
+      "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+      "https://www.vfsglobal.com/one-pager/netherlands/pakistan/english/pdf/checklist-medical-treatment-visa.pdf",
+      "https://ind.nl/en/Forms/1310.pdf",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to the Netherlands. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "the Netherlands must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "Normally 15 days; up to 45 days in some cases",
+        "howToApply": "Fill in the Dutch online form, then book your own appointment (one per person) only through VFS Global Pakistan and submit at VFS Islamabad, Karachi or Lahore. The same centres also take Finland visas."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit the Netherlands without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit the Netherlands without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to the Netherlands's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official the Netherlands visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in the Netherlands still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Issued within the last 10 years, valid at least 3 months after you leave the Schengen area, with at least 2 blank visa pages; must be signed."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "A copy of ALL pages of the passport (VFS Netherlands checklist), including previous visas and stamps."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "Issued in English by NADRA; shows your family and is the main proof of ties to Pakistan (EU list for Pakistan, point 1.4.1)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Complete your own form online on the Dutch application website to get a form with a unique code; print and sign it. Do not use someone else's form."
+          },
+          {
+            "name": "Photo",
+            "detail": "One passport photo meeting Dutch passport-photo requirements (35 x 45 mm), not older than 6 months, clear resemblance."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "Fingerprints at VFS unless taken for a Schengen visa in the last 59 months; children under 12 are exempt but must attend. If you are 12+ and gave fingerprints within 59 months, someone else can submit for you with a signed letter of authorisation."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Showing transactions for the last 6 months, signed and stamped by the bank (EU list for Pakistan, point 1.4.2). Fixed-term deposits alone are not accepted by some missions."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Federal Board of Revenue acknowledgement of income tax returns for the last 2 fiscal years before applying."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "Dutch border reference amount: EUR 55 per person per day, applied flexibly."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Pay slips for the last 3 months before applying and a copy of the employment contract."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Certificate of company registration (plus company bank statements where the mission asks)."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 6 months."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Return or round-trip booking from/to Pakistan; do not buy the ticket before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Minimum EUR 30,000 cover for emergency medical treatment, hospitalisation and medical repatriation, valid in all Schengen states for the whole stay."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "If travelling with one or no parent: consent of the absent parent(s) in an affidavit with trip details and names of the guardians during the trip."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Of the non-travelling parent(s)."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed booking confirmation from the official appointment system."
+          },
+          {
+            "name": "Original + one copy",
+            "detail": "For every document submit the original and one copy; documents in (or translated into) Dutch, English, French or Spanish. Submitted documents are not returned, only the passport."
+          },
+          {
+            "name": "Printed VFS checklist",
+            "detail": "Bring the VFS checklist for your main travel purpose, ticked, with the documents."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Tour booking (organised trip)",
+          "detail": "Booking confirmation from the travel agency, if travelling on an organised tour."
+        },
+        {
+          "name": "Day-by-day itinerary",
+          "detail": "Places to visit with dates, matching hotel bookings."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Proof of sponsorship and/or private accommodation",
+          "detail": "Dutch IND form (form 1310) signed by the host; Dutch checklists require it to be legalised by the host's municipality."
+        },
+        {
+          "name": "Host's ID",
+          "detail": "Copy of host's passport/ID or Dutch residence permit."
+        },
+        {
+          "name": "Proof of relationship",
+          "detail": "FRC or civil-status records; spouses add Nikah Nama/Marriage Registration Certificate in English."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from the host company",
+          "detail": "On letterhead: name and position of the invitee, purpose (meetings, conference, factory visit), dates and itinerary."
+        },
+        {
+          "name": "Evidence of business relationship",
+          "detail": "Copies of invoices, shipments or correspondence; for trade fairs, entry tickets and/or stall booking with payment receipt."
+        },
+        {
+          "name": "Pakistani employer/company letter",
+          "detail": "Confirming the trip purpose and who pays."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa or permit for final destination",
+          "detail": "Valid visa or entry permit for the country you fly to."
+        },
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed booking of the onward flight from the same airport."
+        }
+      ]
+    }
   },
   {
     "slug": "greece",
@@ -1469,9 +6248,457 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://pk-gr.gvcworld.eu/en/visa-info-tourism",
       "https://pk-gr.gvcworld.eu/sites/default/files/paragraph/files/Schengen_checklist_PK.pdf",
       "https://pk-gr.gvcworld.eu/en/node/50",
-      "https://www.mfa.gr/missionsabroad/en/pakistan-en/visas/general-schengen-visa-requirements.html"
+      "https://www.mfa.gr/missionsabroad/en/pakistan-en/visas/general-schengen-visa-requirements.html",
+      "https://ambislamabad.esteri.it/wp-content/uploads/2026/06/Pakistan_ENG.pdf",
+      "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11",
+      "https://www.nyidanmark.dk/-/media/Files/US/Lovstof/Visumkodeks/Visumhaandbogen/annex_18.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "schengen-c-visa",
+        "name": "Schengen short-stay (C) visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistani passport holders need a Schengen visa for any visit to Greece. It allows up to 90 days in any 180-day period across the whole Schengen area for tourism, family visits or business (no work).",
+        "requiresAny": [],
+        "conditions": [
+          "Greece must be your main destination (longest stay), or your first point of entry if the time spent in each country is equal.",
+          "Apply no earlier than 6 months and no later than 15 calendar days before travel.",
+          "You must apply in the consular district where you legally live (in Pakistan, by province as set by the mission)."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types for the visa fee (EUR 90 adult, EUR 45 child 6 to under 12, free under 6). Service-centre charge is extra where an outsourcing partner is used.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate to match the trip; multiple-entry visas of 1 to 5 years can be issued to applicants with a good visa history",
+        "processing": "Up to 15 days; up to 45 calendar days if other Schengen states are consulted. GVCW says apply between 6 months and 30 days before travel (elsewhere at least 15 days)",
+        "howToApply": "Submit in person at a GVCW Visa Application Center for Greece (Islamabad, Lahore) or at the Greek Embassy consular office; all decisions are made by the Greek Embassy in Islamabad. Fees are paid in PKR."
+      },
+      {
+        "id": "use-existing-schengen-visa",
+        "name": "Travel on a valid Schengen visa you already hold",
+        "kind": "Visa-free",
+        "summary": "A uniform Schengen visa issued by any Schengen state is valid for the whole Schengen area, so a valid visa you already hold can be used to visit Greece without a new application.",
+        "requiresAny": [
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The visa must be a uniform Schengen (C) visa valid for all Schengen states; a visa with limited territorial validity (LTV) cannot be used for states it excludes.",
+          "The trip dates must fall inside the visa's validity, and the visa must still have entries left (a used single-entry visa cannot be reused).",
+          "You must still have days left under the 90-days-in-any-180-days rule.",
+          "Border guards can ask for proof of purpose, accommodation, funds and return; travelling for a purpose very different from the one the visa was issued for can lead to questions or refusal of entry."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No new visa fee.",
+        "stay": "Whatever remains of the 90 days in any 180-day period, within the visa's validity",
+        "validity": "As printed on your existing visa",
+        "howToApply": "No application. Carry your passport with the visa, return ticket, accommodation proof, travel insurance and proof of funds for the border check.",
+        "documents": [
+          {
+            "name": "Passport with valid Schengen visa",
+            "detail": "Visa must cover the full travel dates and have entries remaining."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Shown on request at the border."
+          },
+          {
+            "name": "Proof of accommodation and funds",
+            "detail": "Hotel booking or host's invitation, and bank statement or cash/cards for the stay."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Cover of at least EUR 30,000 for the trip."
+          }
+        ]
+      },
+      {
+        "id": "schengen-residence-permit",
+        "name": "Visa-free visit with a Schengen-state residence permit or long-stay (D) visa",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a valid residence permit or national long-stay (D) visa issued by a Schengen state can visit Greece without a visa for up to 90 days in any 180-day period.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only a residence permit or D visa issued by a Schengen state qualifies. A UK or US residence permit, or one issued by Ireland or Cyprus (not full Schengen members), does NOT give visa-free entry.",
+          "The permit and your passport must be valid for the whole trip.",
+          "Short stay only (no work); maximum 90 days in any 180-day period outside the issuing state."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "While the residence permit or D visa is valid",
+        "howToApply": "No application. Travel with your passport and your Schengen residence card or D visa.",
+        "documents": [
+          {
+            "name": "Valid passport",
+            "detail": "Valid for the whole stay."
+          },
+          {
+            "name": "Schengen-state residence permit or D visa",
+            "detail": "Original card or visa, valid for the whole stay."
+          }
+        ]
+      },
+      {
+        "id": "airport-transit-without-visa",
+        "name": "Airport transit without an airport transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is on the EU list of nationalities needing an airport transit (A) visa just to change planes, but you are exempt if you hold certain visas or residence permits. You must stay in the international transit area.",
+        "requiresAny": [
+          "SCHENGEN_VISA",
+          "IRELAND_VISA",
+          "US_VISA",
+          "CANADA_VISA",
+          "JAPAN_VISA",
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Exempt: holders of a valid Schengen visa or a residence permit issued by an EU/Schengen state (Visa Code Art. 3(5)).",
+          "Exempt: holders of a valid visa for an EU state not fully in Schengen (e.g. Ireland), an EEA state, Canada, Japan or the USA, when travelling to the issuing country or another third country, or when returning from the issuing country after having used the visa (Visa Code Art. 3(5), as amended by Reg. 154/2012).",
+          "Exempt: holders of a residence permit issued by Andorra, Canada, Japan, San Marino or the USA (as listed by the EU).",
+          "UK residence permits are not on the EU-wide list; Germany says it also exempts UK residence-permit holders and family members of EU or UK citizens. Check the transit country's own rule.",
+          "GCC residence permits do NOT exempt you.",
+          "You must not leave the international transit area. Not every airport has one (Germany: generally only Frankfurt and Munich are open 24 hours); changing airports or collecting bags needs a full Schengen C visa."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "International transit area only",
+        "validity": "Single transit",
+        "howToApply": "No application. Carry the qualifying visa or permit, the onward boarding pass/ticket and the visa for your final destination. The airline will check this before boarding.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Original, valid on the transit date (US/Canada/Japan/Irish visa: only when travelling to or, after use, returning from that country)."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed connecting flight from the same airport."
+          },
+          {
+            "name": "Visa or permit for final destination",
+            "detail": "If the final destination requires one."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply for the Schengen visa to Greece's embassy, consulate or visa centre in their country of residence rather than in Pakistan.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be a legal resident of the country where you apply (Visa Code Art. 6); visitors without residence may be refused unless the consulate accepts a justified reason.",
+          "Most missions require your residence permit to remain valid for at least 3 months after your planned return; check the local checklist.",
+          "Same visa type, fee, insurance and core documents as in Pakistan, plus your residence permit (original and copy); proof of finances usually comes from your country of residence."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR visa fee; the local service-centre charge differs by country.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Usually 15 calendar days; up to 45 days",
+        "howToApply": "Book through the official Greece visa partner in your country of residence (for example in the UAE, Saudi Arabia, UK or USA) and follow that mission's local checklist.",
+        "documents": [
+          {
+            "name": "Residence permit / Emirates ID / iqama / BRP / green card",
+            "detail": "Original and copy, valid normally 3+ months beyond return."
+          },
+          {
+            "name": "Local employment letter and bank statements",
+            "detail": "From your country of residence, per the local checklist."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-visa",
+        "name": "Free fast-track visa for family members of EU/EEA/Swiss citizens",
+        "kind": "Embassy visa",
+        "summary": "The spouse, children or dependent parents of an EU, EEA or Swiss citizen who travel with or join that citizen in Greece still need a Schengen visa, but it is free and processed on an accelerated basis.",
+        "requiresAny": [],
+        "conditions": [
+          "The EU/EEA/Swiss family member must be travelling with you or already be in a Schengen state other than their own country of nationality (free-movement rules); visiting your relative in their own home country follows normal rules.",
+          "Proof of the family relationship (Nikah Nama/marriage registration certificate, birth certificate or FRC) and the EU citizen's passport copy are required.",
+          "Fewer documents are needed (no proof of funds or of return is normally required for free-movement cases)."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "Visa fee waived; the service-centre charge may still apply.",
+        "stay": "Up to 90 days in any 180-day period",
+        "validity": "Set by the consulate",
+        "processing": "Accelerated (as soon as possible, normally within 15 days)",
+        "howToApply": "Apply through the same embassy or visa centre as the standard visa, choosing the EU/EEA family-member category.",
+        "documents": [
+          {
+            "name": "EU/EEA/Swiss citizen's passport or ID copy",
+            "detail": "Of the family member you travel with or join."
+          },
+          {
+            "name": "Proof of family relationship",
+            "detail": "Apostilled/attested Nikah Nama or marriage registration certificate, child's birth certificate or FRC, in English."
+          },
+          {
+            "name": "Proof the EU citizen is travelling or residing in the Schengen state",
+            "detail": "e.g. their travel booking or registration/residence proof."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid at least 3 months beyond the visa end date (GVCW: after return to Pakistan), at least 2 blank visa pages, issued within the previous 10 years; previous passport if any."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Clear copy of the first and last pages and of all visas and stamps."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your Pakistani identity card, required from every Pakistani applicant as proof of residence in the consular district (EU list for Pakistan, point 1.1)."
+          },
+          {
+            "name": "NADRA Family Registration Certificate (FRC)",
+            "detail": "Issued in English by NADRA; shows your family and is the main proof of ties to Pakistan (EU list for Pakistan, point 1.4.1)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Schengen visa application form",
+            "detail": "Fully completed and signed by the applicant (a parent or legal guardian signs for a minor)."
+          },
+          {
+            "name": "Photo",
+            "detail": "Two recent colour photos, 3.5 x 4 cm, facing forward, white background (ICAO)."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "10 fingerprints and a facial image are taken in person at submission; not needed if given for a Schengen visa in the last 59 months; children under 12 are exempt."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Personal bank statements",
+            "detail": "Original personal bank statement for the last 3 months, stamped and signed by the bank (Greek Embassy checklist)."
+          },
+          {
+            "name": "NTN certificate",
+            "detail": "National Tax Number certificate, or proof of exemption."
+          },
+          {
+            "name": "FBR tax return acknowledgements",
+            "detail": "Pakistani income tax declarations for the last 2 assessment years."
+          },
+          {
+            "name": "Other income or assets (if needed)",
+            "detail": "If any of the above cannot be produced: property, rental income, investments or other documented means of subsistence."
+          },
+          {
+            "name": "Sponsorship proof (if someone else pays)",
+            "detail": "Sponsor's letter and finances; some states require their own official sponsorship form."
+          },
+          {
+            "name": "Funds for the stay",
+            "detail": "Greek reference amount: EUR 50 per person per day, minimum EUR 300 for stays up to 5 days; halved for minors."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employees: employer letter",
+            "detail": "Approving leave, with dates of absence, your position, salary, length of employment, purpose of absence and employer contact number."
+          },
+          {
+            "name": "Employees: salary slips and contract",
+            "detail": "Pay slips for the last 3 months before applying and a copy of the employment contract."
+          },
+          {
+            "name": "Government employees: NOC",
+            "detail": "No Objection Certificate from your department stating the dates of the visit."
+          },
+          {
+            "name": "Business owners / self-employed",
+            "detail": "Certificate of company registration (plus company bank statements where the mission asks)."
+          },
+          {
+            "name": "Retired",
+            "detail": "Pension statements for the last 3 months and proof of regular income from property or business."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment at university/school and student card; leave letter where asked."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return flight reservation",
+            "detail": "Return or round-trip booking from/to Pakistan; do not buy the ticket before the visa is issued."
+          },
+          {
+            "name": "Intra-Schengen travel",
+            "detail": "If visiting several Schengen states, reservations of trains, flights or car rental between them."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Bookings covering the whole stay in the Schengen area (hotel, apartment, hostel), or the host's sponsorship/accommodation proof."
+          },
+          {
+            "name": "Travel medical insurance",
+            "detail": "Minimum EUR 30,000 cover for emergency medical treatment, hospitalisation and medical repatriation, valid in all Schengen states for the whole stay."
+          },
+          {
+            "name": "Cover letter / itinerary",
+            "detail": "Explaining the purpose, dates, places and who pays."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation / proof of sponsorship",
+            "detail": "Letter from the host with their address and contact details, the relationship and who pays; some states require a national official form."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of host's passport or national ID, and residence permit if the host is not a citizen."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "FRC or national civil-status records; for spouses, Nikah Nama and/or Marriage Registration Certificate issued in English by the Union Council."
+          },
+          {
+            "name": "Spouse travelling together",
+            "detail": "Spouse's name endorsed in both passports, otherwise original marriage certificate attested by MOFA Pakistan."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental consent affidavit",
+            "detail": "Written consent certified by a public notary from the non-travelling parent (or both parents if travelling alone); required even if that parent holds a valid visa, except where one parent has sole custody."
+          },
+          {
+            "name": "Parents' CNIC and passport copies",
+            "detail": "Copies of parents' passports, or birth certificate and parents' ID cards."
+          },
+          {
+            "name": "Proof of school enrolment",
+            "detail": "Letter from school."
+          },
+          {
+            "name": "Court order (if applicable)",
+            "detail": "Establishing guardianship or sole custody for the trip."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous visa refusals",
+            "detail": "Copies of any earlier refusals; failing to declare a refusal can itself lead to refusal."
+          },
+          {
+            "name": "Appointment confirmation",
+            "detail": "Printed booking confirmation from the official appointment system."
+          },
+          {
+            "name": "Originals with copies",
+            "detail": "Each original with a copy; A4 only; separate document pack per applicant."
+          },
+          {
+            "name": "Cover letter",
+            "detail": "Explaining the details of the visit (mandatory for all applicants)."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Schengen C visa: Tourism": [
+        {
+          "name": "Travel agency certificate",
+          "detail": "Confirmation of the booking of an organised trip, or another document showing travel plans."
+        }
+      ],
+      "Schengen C visa: Visiting family or friends": [
+        {
+          "name": "Certificate of family relationship",
+          "detail": "If visiting relatives; plus host's sponsorship/private accommodation proof."
+        }
+      ],
+      "Schengen C visa: Business": [
+        {
+          "name": "Invitation from the inviting company",
+          "detail": "Confirming your identity, purpose (meetings, conferences, training, business events) and period and place of stay."
+        },
+        {
+          "name": "Cover letter from your employer",
+          "detail": "Confirming the same points."
+        }
+      ],
+      "Schengen C visa: Multiple entry (frequent travellers)": [
+        {
+          "name": "Visa history",
+          "detail": "Copies of previous Schengen visas lawfully used (entry/exit stamps); multiple-entry visas of 1, 2 then 5 years are granted on a cascade basis for travellers with good history."
+        },
+        {
+          "name": "Reason for frequent travel",
+          "detail": "e.g. regular business with Schengen companies or close family living there."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "Long remaining passport validity; the visa cannot run beyond passport validity minus 3 months."
+        },
+        {
+          "name": "Insurance for first trip",
+          "detail": "Insurance covering the first planned trip; you undertake to buy cover for later trips."
+        }
+      ],
+      "Airport transit visa (A visa)": [
+        {
+          "name": "Visa or permit for final destination",
+          "detail": "Valid visa or entry permit for the country you fly to."
+        },
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed booking of the onward flight from the same airport."
+        }
+      ]
+    }
   },
   {
     "slug": "ireland",
@@ -1573,9 +6800,345 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.ireland.ie/en/pakistan/islamabad/services/visas/visas-for-ireland/",
       "https://www.irishimmigration.ie/at-the-border/transit-including-transfer-visa-advice/",
       "https://assets.ireland.ie/documents/NDVO_VAC_Checklist_-_April_2026.pdf",
-      "https://en.wikipedia.org/wiki/Visa_policy_of_Ireland"
+      "https://en.wikipedia.org/wiki/Visa_policy_of_Ireland",
+      "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf",
+      "https://www.irishstatutebook.ie/eli/2014/si/473/made/en/print",
+      "https://www.irishimmigration.ie/coming-to-visit-ireland/short-stay-visa-waiver-programme/",
+      "https://www.irishimmigration.ie/coming-to-visit-ireland/british-irish-visa-scheme/",
+      "https://www.irishimmigration.ie/applications-directed-to-the-dublin-visa-office/",
+      "https://assets.ireland.ie/documents/Visit_Checklist_2025.pdf"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "irish-c-visit-visa",
+        "name": "Irish short-stay 'C' visit visa",
+        "kind": "Embassy visa",
+        "summary": "Pakistan is on Ireland's visa-required list, so Pakistanis need an Irish visa for any visit. Ireland is not in Schengen: a Schengen or UK visa does not let you enter Ireland.",
+        "requiresAny": [],
+        "conditions": [
+          "Pakistan is not eligible for the Short Stay Visa Waiver Programme (for UK-visa holders of listed nationalities) or the British Irish Visa Scheme (China and India only).",
+          "Apply up to 3 months before travel.",
+          "A visa does not guarantee entry; the immigration officer decides permission to land and length of stay."
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types: EUR 60 single entry, EUR 100 multiple entry, EUR 25 transit. Visa and service fees are not refunded if refused.",
+        "stay": "Up to 90 days (set by the border officer)",
+        "validity": "Set by the visa office around the trip dates",
+        "processing": "Several weeks (commonly 4 to 8+); no Pakistan-specific official timeline found",
+        "howToApply": "Apply online on AVATS (irishimmigration.ie), print, sign and date the summary/declaration, then send or submit your passport and documents where the summary form directs (a VFS Global centre or the Dublin Visa Office). Which office handles Pakistan could not be confirmed officially."
+      },
+      {
+        "id": "airside-transit-no-visa",
+        "name": "Airside transit at an Irish airport without a transit visa",
+        "kind": "Visa-free",
+        "summary": "Pakistan is not on Ireland's transit-visa list, so Pakistanis connecting between international flights at an Irish airport without passing immigration control do not need an Irish transit visa.",
+        "requiresAny": [],
+        "conditions": [
+          "You must stay airside and not pass through Irish border control.",
+          "You need a confirmed onward ticket and any visa needed for your final destination.",
+          "If you must leave the airport or pass immigration (e.g. to change airport or collect bags), you need a full Irish visit visa.",
+          "Pakistan was absent from the transit-visa schedule in the Immigration Act 2004 (Visas) Order 2014 as made and in current secondary listings; irishimmigration.ie could not be read directly, so confirm with the airline."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No fee.",
+        "stay": "Airside transit only",
+        "validity": "Single transit",
+        "howToApply": "No application; the airline checks your onward ticket and destination visa at check-in.",
+        "documents": [
+          {
+            "name": "Onward boarding pass/ticket",
+            "detail": "Connecting international flight."
+          },
+          {
+            "name": "Visa for final destination",
+            "detail": "If required."
+          }
+        ]
+      },
+      {
+        "id": "eu-family-member-residence-card",
+        "name": "Visa-free entry with an EU 'Residence card of a family member of a Union citizen'",
+        "kind": "Visa-free",
+        "summary": "Pakistanis who hold a 'Residence card of a family member of a Union citizen' issued under Article 10 of the EU Free Movement Directive do not need an Irish visa.",
+        "requiresAny": [
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Only the Article 10 family-member residence card qualifies; an ordinary Schengen residence permit (e.g. a Belgian titre de sejour) does NOT.",
+          "UK or US residence does not exempt you.",
+          "Holders of a valid Irish Residence Permit are also exempt."
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "EUR"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "As granted by the border officer",
+        "validity": "While the card is valid",
+        "howToApply": "No application; present your passport and the residence card at the Irish border, ideally travelling with or to join the EU citizen.",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Valid for the stay."
+          },
+          {
+            "name": "Article 10 residence card",
+            "detail": "'Residence card of a family member of a Union citizen', original."
+          }
+        ]
+      },
+      {
+        "id": "apply-from-country-of-residence",
+        "name": "Apply from your country of residence (GCC, UK, USA or elsewhere)",
+        "kind": "Embassy visa",
+        "summary": "Pakistanis living legally abroad apply on AVATS from their country of residence and submit where the summary form directs, e.g. VFS Global in the UAE, Saudi Arabia, Qatar, Kuwait or the UK.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must give evidence of your permission to live in that country (residence card front and back), valid at least 3 months after your planned return from Ireland.",
+          "A UK visa or residence permit does not replace the Irish visa (Pakistan is not in the visa waiver or BIVS schemes)."
+        ],
+        "fee": null,
+        "feeNote": "Same EUR 60/100 visa fee; local VFS service charge differs.",
+        "stay": "Up to 90 days",
+        "validity": "Set by the visa office",
+        "processing": "Varies by processing office",
+        "howToApply": "Apply on AVATS choosing your country of residence; submit at the local VFS Global Ireland centre or embassy named on your summary form.",
+        "documents": [
+          {
+            "name": "Residence permit",
+            "detail": "Copy of front and back, valid 3+ months beyond return from Ireland."
+          },
+          {
+            "name": "Local bank statements and employment letter",
+            "detail": "From your country of residence."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid at least 6 months after you plan to leave Ireland, with at least 2 empty visa pages."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Copy of the bio-data page and all visa and immigration stamp pages."
+          },
+          {
+            "name": "Previous passports",
+            "detail": "Full copies of all previous passports."
+          },
+          {
+            "name": "CNIC and FRC",
+            "detail": "Commonly supplied as proof of identity and family ties; not on an official Pakistan-specific Irish checklist (none could be retrieved)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "AVATS application summary",
+            "detail": "Online application on AVATS; print the summary/declaration, sign and date it (a parent or guardian signs for under-18s)."
+          },
+          {
+            "name": "Photos",
+            "detail": "Two recent colour passport photos on a clear white background, not older than 3 months (Irish New Delhi checklist) or 6 months (other Irish checklists); write your name on the back."
+          },
+          {
+            "name": "Biometrics",
+            "detail": "Fingerprints are taken from applicants aged 6+ residing in Pakistan."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statements",
+            "detail": "Detailed statements for the last 6 months immediately before applying (applicant, and sponsor if used), showing enough money for the trip and stay; fixed-term savings not accepted unless the bank confirms access."
+          },
+          {
+            "name": "Large deposits explained",
+            "detail": "Large credits/debits shortly before the statement must be explained, or they are disregarded."
+          },
+          {
+            "name": "Cost estimate (if sponsored)",
+            "detail": "Estimate of trip costs and who pays."
+          },
+          {
+            "name": "Sponsor's statements",
+            "detail": "If a host in Ireland supports you: their 6-month bank statements."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employment letter and salary certificate",
+            "detail": "On letterhead, dated within 4 weeks before applying, with position, salary and approved leave."
+          },
+          {
+            "name": "Self-employed / company owner",
+            "detail": "Company registration, tax registration and evidence of business activity."
+          },
+          {
+            "name": "Students",
+            "detail": "Proof of enrolment and letter from the school/university allowing travel on the dates."
+          },
+          {
+            "name": "Retired",
+            "detail": "Proof of pension."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Application letter",
+            "detail": "Signed, in English, with full contact details: reason for travel, dates and length of stay, who pays, family in Ireland/UK/EU, your Irish contact's details, your obligations to return, and a promise to obey visa conditions and not become a burden on the State."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Confirmation including address and exact dates, and whether paid."
+          },
+          {
+            "name": "Travel itinerary",
+            "detail": "Day-by-day plan; give full UK travel details if also visiting the UK."
+          },
+          {
+            "name": "Evidence of obligations to return",
+            "detail": "Job, family, property, studies or other ties to Pakistan."
+          },
+          {
+            "name": "Travel/medical insurance",
+            "detail": "Irish checklists for some missions say it is only needed if the visa is approved; others ask for it with the application. Have cover ready."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter",
+            "detail": "Original, signed, up to date, from the host in Ireland with their address, how you know each other, whether you will stay with them and confirmation you will obey the visa conditions and leave on time."
+          },
+          {
+            "name": "Host's passport and permission",
+            "detail": "Copy of host's passport bio page and signature; if non-EEA, copy of their Irish Residence Permit (IRP) card front and back."
+          },
+          {
+            "name": "Host's proof of address",
+            "detail": "Current utility bill in the host's name if you stay with them."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "Documents showing the family link."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child's documents",
+            "detail": "Copy of the child's passport and birth certificate."
+          },
+          {
+            "name": "Parents' IDs",
+            "detail": "Copies of both parents'/guardians' passports or other ID showing their signatures."
+          },
+          {
+            "name": "Consent letters",
+            "detail": "Signed consent from both parents if the child travels alone, or from the non-travelling parent if travelling with one parent."
+          },
+          {
+            "name": "Court order (sole custody)",
+            "detail": "If one parent has sole custody."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Previous refusals and migration history",
+            "detail": "Declare every refusal for any country with the refusal letters; concealment leads to refusal and can mean a ban of up to 5 years."
+          },
+          {
+            "name": "Translations",
+            "detail": "Every non-English document with a full translation by an official translator (self-translation not accepted), stating accuracy, date, translator's name, signature and contact details."
+          },
+          {
+            "name": "Originals",
+            "detail": "Documents should be originals; keep copies. Fees are not refunded if refused."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Short Stay 'C' Visit Visa: Tourist (single entry)": [
+        {
+          "name": "Hotel booking and itinerary",
+          "detail": "Mandatory for tourism: reservation for the whole stay and travel itinerary."
+        }
+      ],
+      "Short Stay 'C' Visit Visa: Visit family/friends (single entry)": [
+        {
+          "name": "Invitation letter from host",
+          "detail": "Mandatory even if you will not stay with them."
+        },
+        {
+          "name": "Host's passport and IRP card",
+          "detail": "Copy of passport and IRP card (front and back) if the host is non-EEA."
+        }
+      ],
+      "Short Stay 'C' Business Visa (single entry)": [
+        {
+          "name": "Invitation from Irish company",
+          "detail": "On letterhead with dates, purpose and who pays."
+        },
+        {
+          "name": "Employer letter",
+          "detail": "Confirming you travel for work purposes and stating who finances the trip."
+        }
+      ],
+      "Short Stay 'C' Visa: Multiple entry": [
+        {
+          "name": "Previous Irish visa history",
+          "detail": "Evidence of earlier Irish visas used in line with their conditions (multiple entry is usually only for good travel history); fee difference not refunded if a single-entry visa is issued."
+        },
+        {
+          "name": "Reason for repeated travel",
+          "detail": "e.g. regular business or close family in Ireland."
+        }
+      ],
+      "Transit visa": [
+        {
+          "name": "Usually not needed",
+          "detail": "Pakistanis staying airside do not need a transit visa; if you pass immigration you need a visit visa."
+        },
+        {
+          "name": "Onward ticket and destination visa",
+          "detail": "If an Irish transit visa is ever applied for."
+        }
+      ]
+    }
   },
   {
     "slug": "uae",
@@ -1660,9 +7223,298 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.thenationalnews.com/news/uae/2026/11/02/visit-dubai-uae-tourist-visa-30-day-60-day-multiple-entry/",
       "https://www.arabnews.pk/pakistan/uae-resumes-visit-visas-for-pakistanis-applying-through-registered-travel-agents-2653059",
       "https://www.dawn.com/news/1958126",
-      "https://gulfnews.com/living-in-uae/visa-immigration/how-much-do-different-types-of-uae-visit-visas-cost-1.1663688013206"
+      "https://gulfnews.com/living-in-uae/visa-immigration/how-much-do-different-types-of-uae-visit-visas-cost-1.1663688013206",
+      "https://www.thenationalnews.com/news/uae/2024/07/04/pakistan-envoy-urges-citizens-to-abide-by-uae-visit-visa-rules-or-risk-being-sent-home",
+      "https://propakistani.pk/2025/02/22/uae-embassy-shares-new-visa-guidelines-for-pakistanis/",
+      "https://gulfnews.com/living-in-uae/visa-immigration/dubai-family-visit-visa-minimum-salary-requirements-explained-1.500618324",
+      "https://gulfnews.com/business/tourism/gdrfa-clarifies-visit-visa-rules-for-relatives-and-friends-1.500610820",
+      "https://u.ae/en/information-and-services/visa-and-emirates-id/transit-visa",
+      "https://www.flydubai.com/en/plan/visas-and-passports/uae-visas",
+      "https://u.ae/en/information-and-services/visa-and-emirates-id/visit-visas/evisa-for-gcc-residents",
+      "https://gulfnews.com/living-in-uae/visa-immigration/uae-evisa-for-gcc-residents-eligibility-requirements-fees-and-how-to-apply-1.500625775",
+      "https://www.khaleejtimes.com/uae/uae-expands-entry-visit-visa-eligibility"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "uae-tourist-visa-via-sponsor",
+        "name": "UAE tourist visa through a licensed UAE sponsor",
+        "kind": "eVisa",
+        "summary": "Pakistani passport holders must get a UAE visa before travel. It is applied for online by a UAE-licensed sponsor (travel agency, UAE airline or hotel). Pakistanis cannot apply on their own.",
+        "requiresAny": [],
+        "conditions": [
+          "Ordinary Pakistani passport",
+          "Application lodged by a UAE-registered travel agency, UAE airline (Emirates, flydubai, Etihad, Air Arabia) or hotel"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Government fee depends on the visa type (see the visa types). The sponsor's service charge and the mandatory health insurance come on top.",
+        "stay": "30 or 60 days from entry, depending on the visa bought",
+        "validity": "Usually must be used within about 60 days of issue (sponsor practice; varies)",
+        "processing": "Usually 2-5 working days; Pakistani applications can take longer because of security checks",
+        "howToApply": "Through a registered travel agent in Pakistan that works with a UAE sponsor, or through the visa service of the UAE airline you are flying with."
+      },
+      {
+        "id": "uae-visit-visa-sponsored-by-resident",
+        "name": "Visit visa sponsored by a relative or friend living in the UAE",
+        "kind": "eVisa",
+        "summary": "A UAE resident or citizen can apply for a visit visa for a relative or friend through GDRFA (Dubai) or ICP (other emirates). The sponsor applies from inside the UAE.",
+        "requiresAny": [],
+        "conditions": [
+          "Sponsor must hold a valid UAE residence visa and Emirates ID",
+          "Dubai (GDRFA) minimum monthly salary of the sponsor, as reported by Gulf News citing GDRFA: AED 4,000 for first-degree relatives (parents, spouse, children), AED 8,000 for second- or third-degree relatives, AED 15,000 for friends",
+          "Sponsor must prove the relationship (birth or marriage certificate)"
+        ],
+        "fee": null,
+        "feeNote": "Fee depends on emirate and duration; not confirmed on an official page.",
+        "stay": "30, 60 or 90 days, as issued",
+        "validity": "As issued",
+        "processing": "Several working days after the sponsor applies",
+        "howToApply": "The UAE-based sponsor applies on the GDRFA Dubai smart services/app, at an Amer centre (Dubai), or on the ICP smart services platform (other emirates), then sends the approved e-visa to the visitor.",
+        "documents": [
+          {
+            "name": "Sponsor's Emirates ID and residence visa",
+            "detail": "Copies of the sponsor's valid Emirates ID, passport and UAE residence visa."
+          },
+          {
+            "name": "Sponsor's income proof",
+            "detail": "Salary certificate, attested labour contract, or partnership/trade licence documents for business owners."
+          },
+          {
+            "name": "Proof of relationship",
+            "detail": "Birth certificate (parents/children) or marriage certificate (spouse). Pakistani documents such as a NADRA FRC/MRC are normally attested; ask the sponsor which attestation the UAE office wants."
+          },
+          {
+            "name": "Tenancy contract",
+            "detail": "Sponsor's tenancy contract (Ejari) is commonly asked for as proof of accommodation."
+          },
+          {
+            "name": "Visitor's passport copy and photo",
+            "detail": "Clear colour copy of the visitor's passport bio page (valid at least 6 months) and a recent colour photo on a white background."
+          }
+        ]
+      },
+      {
+        "id": "uae-transit-visa",
+        "name": "UAE transit visa (48 or 96 hours) through a UAE airline",
+        "kind": "eVisa",
+        "summary": "Passengers connecting through the UAE to a third country can get a short transit visa, which only the UAE airline they are flying with can apply for.",
+        "requiresAny": [],
+        "conditions": [
+          "Must be flying with a UAE-based airline (Emirates, flydubai, Etihad or Air Arabia), which sponsors the visa",
+          "Confirmed onward ticket to a third destination, not back to the country you came from",
+          "48-hour visa: passport valid at least 3 months. 96-hour visa: passport valid at least 6 months",
+          "Cannot be extended, and a 48-hour visa cannot be converted to 96 hours",
+          "Must be approved before arrival"
+        ],
+        "fee": null,
+        "feeNote": "The UAE government portal states the 48-hour visa is free and the 96-hour visa is AED 50. Airlines add their own charges (Emirates lists about USD 10 and USD 49).",
+        "stay": "48 hours or 96 hours",
+        "validity": "Single entry, tied to the flight booking",
+        "processing": "A few working days through the airline",
+        "howToApply": "Apply through the airline's visa service (online with your booking reference, or at the airline's ticket office).",
+        "documents": [
+          {
+            "name": "Passport",
+            "detail": "Machine-readable, in good condition; 3 months validity (48 h) or 6 months (96 h)."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent colour photo on a white background."
+          },
+          {
+            "name": "Onward ticket",
+            "detail": "Confirmed, paid booking on the sponsoring UAE airline to a third country."
+          }
+        ]
+      },
+      {
+        "id": "uae-gcc-resident-evisa",
+        "name": "UAE eVisa for GCC residents",
+        "kind": "eVisa",
+        "summary": "Pakistanis who live in another GCC country (Saudi Arabia, Qatar, Oman, Bahrain, Kuwait) in an approved profession can apply online for a 30-day UAE entry permit.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "Profession on the residence permit must be on the UAE's approved list (ICP: higher professions; labourers and general workers are excluded)",
+          "GCC residence permit must still be valid; sources differ on the minimum (3 months in recent reports, 1 year in older ones), so check ICP before applying",
+          "Passport valid at least 6 months from arrival",
+          "A change of profession after issue cancels the permit; cannot enter if the GCC residence has expired or been cancelled",
+          "Must be applied for before travel"
+        ],
+        "fee": null,
+        "feeNote": "Press reports give AED 250 plus 5% VAT plus service fees; not confirmed on an ICP page.",
+        "stay": "30 days from entry, extendable once for 30 days",
+        "validity": "30 days from issue",
+        "processing": "Usually a few working days",
+        "howToApply": "Online on the ICP smart services platform (smartservices.icp.gov.ae; UAE Pass login) or through a UAE airline/agent.",
+        "documents": [
+          {
+            "name": "GCC residence permit",
+            "detail": "Copy of the valid GCC residence permit showing the approved profession."
+          },
+          {
+            "name": "Passport and photo",
+            "detail": "Passport valid 6+ months and a recent colour photo on a white background."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Ordinary Pakistani passport valid for at least 6 months from the date of entry, with blank pages. Only ordinary passport holders are being processed through travel agents (UAE embassy statement, Aug 2026)."
+          },
+          {
+            "name": "Passport bio-page scan",
+            "detail": "Clear colour scan of the passport data page; the sponsor uploads it to the UAE system."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of the computerised national identity card (requested by Pakistani agents and sponsors)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application",
+            "detail": "Filled in and submitted by the UAE sponsor (agency, airline or hotel). There is no paper embassy form for visit visas."
+          },
+          {
+            "name": "Photograph",
+            "detail": "Recent colour passport-style photo on a white background, face fully visible. The exact pixel size is set by the sponsor's upload system."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Personal bank statement for the last 6 months, signed and stamped by the bank. Pakistani media reports of UAE embassy guidance mention a balance of about USD 5,000 (some agents ask PKR 1 million or more). The figure is not on an official UAE page, and thin or recently topped-up statements are a common reason for refusal."
+          },
+          {
+            "name": "Cash or card for the stay",
+            "detail": "Pakistan's ambassador and UAE officials have said visitors should carry at least AED 3,000 (or the equivalent on a card) and may be asked to show it on arrival."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Proof of occupation",
+            "detail": "Agents commonly ask for a job letter, business registration or student card to show ties to Pakistan. Pakistan's foreign ministry has reported forged degrees and employment contracts in UAE applications, so only submit genuine documents."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Confirmed return ticket",
+            "detail": "Confirmed return or onward air ticket. UAE embassy guidance describes it as mandatory, and airlines and immigration check it."
+          },
+          {
+            "name": "Accommodation proof",
+            "detail": "Confirmed hotel booking for the whole stay, or the host's address and tenancy details if staying with relatives or friends."
+          },
+          {
+            "name": "Health insurance",
+            "detail": "UAE-valid health insurance for the whole stay. Most sponsors sell it with the visa."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Host's documents",
+            "detail": "Copies of the host's passport, UAE residence visa and Emirates ID."
+          },
+          {
+            "name": "Invitation / host details",
+            "detail": "Host's address and contact details; a short invitation letter is commonly requested."
+          },
+          {
+            "name": "Relationship proof",
+            "detail": "NADRA Family Registration Certificate, birth certificate or marriage certificate showing the link to the host."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child's own passport",
+            "detail": "Each child needs their own passport and visa."
+          },
+          {
+            "name": "Birth certificate",
+            "detail": "NADRA Child Registration Certificate (B-form) or birth certificate showing both parents (commonly requested by sponsors)."
+          },
+          {
+            "name": "Parents' documents",
+            "detail": "Copies of the parents' passports and UAE visas; if a child travels with only one parent, carry the other parent's consent letter and CNIC copy (advisable; not on an official UAE list)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Pakistan applies the WHO polio travel rule to departing travellers, so carry the International Certificate of Vaccination (polio) issued through the government EPI/NIH system. It is checked at Pakistani airports."
+          },
+          {
+            "name": "Genuine documents only",
+            "detail": "UAE authorities list forged documents, previous overstays and weak finances as the main reasons for refusal. Overstaying leads to daily fines and can lead to a ban."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visit Visa for relatives/friends (sponsored by UAE resident or citizen)": [
+        {
+          "name": "Sponsor's salary proof",
+          "detail": "Salary certificate or attested labour contract meeting the GDRFA minimum (AED 4,000 first-degree, AED 8,000 second/third-degree, AED 15,000 friends, as reported)."
+        },
+        {
+          "name": "Sponsor's Emirates ID and residence visa",
+          "detail": "Valid copies; the sponsor applies from inside the UAE."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "Birth or marriage certificate / NADRA FRC; attestation may be required."
+        },
+        {
+          "name": "Tenancy contract",
+          "detail": "Sponsor's tenancy contract as proof of accommodation."
+        }
+      ],
+      "Transit Visa (48 or 96 hours)": [
+        {
+          "name": "Onward ticket on a UAE airline",
+          "detail": "Confirmed and paid booking with the sponsoring airline to a third country."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "At least 3 months (48-hour visa) or 6 months (96-hour visa)."
+        }
+      ],
+      "Tourist Visa, 60 days, single entry": [
+        {
+          "name": "Hotel or host proof for the full 60 days",
+          "detail": "Sponsors usually want accommodation and funds that cover the longer stay."
+        }
+      ]
+    }
   },
   {
     "slug": "saudi-arabia",
@@ -1769,9 +7621,323 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.argaam.com/en/article/articledetail/id/1314065",
       "https://saudilifeguide.com/tasheer-appointment/",
       "https://vc.tasheer.com/static/visafees",
-      "https://www.dawn.com/news/1536405"
+      "https://www.dawn.com/news/1536405",
+      "https://www.dawn.com/news/1843599",
+      "https://gulfnews.com/living-in-uae/visa-immigration/do-you-have-a-uk-us-or-schengen-visa-you-can-now-get-up-to-one-year-instant-evisa-for-saudi-arabia-1.1686666538079",
+      "https://www.bal.com/immigration-news/saudi-arabia-visas-on-arrival-now-available-to-holders-of-us-uk-schengen-visas/",
+      "https://www.khaleejtimes.com/world/gulf/heres-how-uae-gcc-residents-can-apply-for-a-saudi-evisa",
+      "https://www.arabnews.pk/node/2242176",
+      "https://24newshd.tv/07-Apr-2025/overseas-pakistanis-left-in-a-bind-as-saudi-arabia-tightens-e-transit-visa-rules"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "saudi-package-visa",
+        "name": "Tourist Package Visa (eVisa bundled with a travel package)",
+        "kind": "eVisa",
+        "summary": "Since July 2026 Pakistanis can get a Saudi tourist eVisa by buying a travel package (return flight plus licensed 4-star or better hotel) from a Ministry of Tourism-approved seller. The visa is issued with the package.",
+        "requiresAny": [],
+        "conditions": [
+          "Package bought from an approved provider (Almosafer, Reserval or Webook)",
+          "Package must include a confirmed return flight and a licensed hotel rated 4 stars or above, with dates matching the flights",
+          "Minimum package value SAR 4,000 per adult for the first 2 days plus SAR 1,000 per extra day; children under 18 exempt (up to 5 per package)",
+          "Cancelling the package cancels the visa. Not valid for Hajj; the package excludes Umrah services"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Visa fee and mandatory insurance are charged with the package (see visa types). Not refunded if refused.",
+        "stay": "2 to 88 days, matching the package",
+        "validity": "Single entry; valid 3 months, tied to the booked trip",
+        "processing": "Issued automatically after the package is bought, usually within about 48 hours",
+        "howToApply": "Buy a qualifying package online from an approved provider; the provider submits the visa with the booking."
+      },
+      {
+        "id": "saudi-umrah-visa",
+        "name": "Umrah visa through a licensed Umrah operator",
+        "kind": "eVisa",
+        "summary": "For pilgrims performing Umrah. Pakistanis cannot apply directly on Nusuk; the visa is issued through a Saudi-licensed operator working with a Pakistani agent approved by the Ministry of Religious Affairs.",
+        "requiresAny": [],
+        "conditions": [
+          "Booked through a licensed operator with a Nusuk-registered package (accommodation and transport)",
+          "Meningococcal (ACYW) vaccination at least 10 days before arrival, and polio vaccination proof for travellers from Pakistan (Saudi Ministry of Health health requirements)",
+          "Must be used within 30 days of issue; not valid for Hajj; issuance pauses around Hajj season"
+        ],
+        "fee": null,
+        "feeNote": "SAR 300 government fee plus mandatory insurance and the operator's package (see visa types).",
+        "stay": "Up to 90 days; not extendable",
+        "validity": "Must be used within 30 days of issue",
+        "processing": "About 3-5 working days through the operator",
+        "howToApply": "Through an Umrah travel agent in Pakistan registered with the Ministry of Religious Affairs, linked to a Saudi operator."
+      },
+      {
+        "id": "saudi-visit-visa-tasheer",
+        "name": "Family or business visit visa through Tasheer (needs a Saudi sponsor)",
+        "kind": "Embassy visa",
+        "summary": "A Saudi resident relative or a Saudi company first gets approval from the Saudi Ministry of Foreign Affairs; the applicant then submits the passport and biometrics at a Tasheer visa centre in Pakistan.",
+        "requiresAny": [],
+        "conditions": [
+          "Family visit: invitation/approval obtained by a Saudi citizen or iqama holder for an immediate family member",
+          "Business visit: invitation and MOFA e-number obtained by a Saudi company",
+          "Appointment at a Tasheer centre (Islamabad, Lahore, Karachi, Peshawar, Quetta or Multan)"
+        ],
+        "fee": null,
+        "feeNote": "SAR 300 visa fee; Tasheer Islamabad total about PKR 34,619 before insurance (Oct 2026 table).",
+        "stay": "As issued (up to 90 days per visit)",
+        "validity": "Single or multiple entry, as issued",
+        "processing": "About 1-2 weeks after the MOFA approval is ready",
+        "howToApply": "Sponsor gets MOFA approval in Saudi Arabia, then book an appointment at vc.tasheer.com and attend in person with the documents."
+      },
+      {
+        "id": "saudi-evisa-us-uk-schengen",
+        "name": "Tourist eVisa or visa on arrival for holders of US, UK or Schengen visas or residence",
+        "kind": "eVisa",
+        "summary": "Pakistanis holding a valid US, UK or Schengen visa that has already been used, or permanent residence in the US, UK or an EU country, can get the regular Saudi tourist eVisa online or a visa on arrival.",
+        "requiresAny": [
+          "US_VISA",
+          "UK_VISA",
+          "SCHENGEN_VISA",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "The US, UK or Schengen visa must be valid on arrival and must have been used at least once to enter the country that issued it",
+          "Visa must be a tourist or business visit visa (not a transit visa)",
+          "Permanent residents of the US, UK or an EU country qualify with their residence card",
+          "Arrive on a Saudi airline or an airline partnered with the Saudi tourism programme when using visa on arrival (check with the airline)"
+        ],
+        "fee": null,
+        "feeNote": "Secondary sources give about SAR 395-535 including insurance and VAT; not confirmed on an official page.",
+        "stay": "Up to 90 days per visit",
+        "validity": "1 year, multiple entry",
+        "processing": "eVisa usually issued online within minutes to a few days",
+        "howToApply": "Apply on the official Visit Saudi eVisa portal (visa.visitsaudi.com) or obtain on arrival at a Saudi airport.",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence card",
+            "detail": "Valid US, UK or Schengen visa with an entry stamp showing it was used, or a US green card / UK or EU residence permit."
+          },
+          {
+            "name": "Passport",
+            "detail": "Valid at least 6 months."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Confirmed booking."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Accommodation for the stay."
+          }
+        ]
+      },
+      {
+        "id": "saudi-gcc-resident-evisa",
+        "name": "Tourist eVisa for GCC residents",
+        "kind": "eVisa",
+        "summary": "Pakistanis living in another GCC country can apply online for a Saudi tourist eVisa if their profession is on the accepted list.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "GCC residence permit valid for at least 3 more months",
+          "Profession on the accepted list"
+        ],
+        "fee": null,
+        "feeNote": "Not confirmed officially.",
+        "stay": "Up to 90 days",
+        "validity": "As issued",
+        "processing": "Online; usually quick",
+        "howToApply": "Apply on the Saudi MOFA visa platform (ksavisa.sa) or the Visit Saudi eVisa portal.",
+        "documents": [
+          {
+            "name": "GCC residence permit",
+            "detail": "Copy, valid at least 3 more months, showing the profession."
+          }
+        ]
+      },
+      {
+        "id": "saudi-stopover-transit",
+        "name": "Stopover (transit) eVisa with Saudia or flynas - eligibility for Pakistanis unconfirmed",
+        "kind": "eVisa",
+        "summary": "Saudia and flynas passengers can request a free stopover visa for up to 96 hours. Pakistani outlets reported it open to Pakistanis in 2023-2024, but a 2025 report said passengers travelling to or from Pakistan were removed from eligibility. Not confirmed: check the airline's stopover portal before booking.",
+        "requiresAny": [],
+        "conditions": [
+          "Ticket on Saudia or flynas with a stop in Saudi Arabia",
+          "Eligibility of Pakistani passport holders and Pakistan routes is UNCONFIRMED"
+        ],
+        "fee": null,
+        "feeNote": "Reported as free (insurance may be charged).",
+        "stay": "Up to 96 hours",
+        "validity": "Reported as 90 days",
+        "processing": "Issued online with the ticket",
+        "howToApply": "Request through the stopover visa option when booking on saudia.com or flynas.com."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid at least 6 months from arrival, with at least 2 blank pages side by side (Tasheer requirement for visas stamped/processed in Pakistan)."
+          },
+          {
+            "name": "Passport scan",
+            "detail": "Clear colour scan of the bio page for the online package/eVisa application; name and number must exactly match the booking."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of the CNIC (asked for by Tasheer and Pakistani agents)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online visa data",
+            "detail": "Entered by the package provider with the booking; check spelling against the passport."
+          },
+          {
+            "name": "Photograph",
+            "detail": "Recent colour photo on a white background. Tasheer requires 2 photos, 2 x 2 inch (51 x 51 mm), not older than 3 months, for visas processed at its centres."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Package value",
+            "detail": "The package itself is the main financial proof: at least SAR 4,000 per adult for the first 2 days plus SAR 1,000 for each extra day."
+          },
+          {
+            "name": "Bank statement",
+            "detail": "For embassy/Tasheer tourist and visit applications, Saudi Arabia announced (July 2024) a bank statement showing a minimum monthly credit of USD 750 (or equivalent). Keep a recent statement available."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Confirmed return flight",
+            "detail": "Must be included in the package and match the hotel dates."
+          },
+          {
+            "name": "Licensed hotel booking",
+            "detail": "Ministry-licensed hotel rated 4 stars or more, for the whole stay, booked within the package."
+          },
+          {
+            "name": "Health insurance",
+            "detail": "Mandatory; included in the SAR 402.21 package visa fee."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Children on the package",
+            "detail": "Up to 5 children under 18 can be added to a package and are exempt from the SAR 4,000 minimum."
+          },
+          {
+            "name": "Child's passport and birth certificate",
+            "detail": "Each child needs their own passport; carry the NADRA CRC/B-form or birth certificate showing the parents."
+          },
+          {
+            "name": "Consent if travelling with one parent",
+            "detail": "Carry the other parent's consent letter and CNIC copy (advisable; not on an official Saudi list)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Pakistan applies the WHO polio travel rule to departing travellers, so carry the International Certificate of Vaccination (polio) issued through the government EPI/NIH system. It is checked at Pakistani airports."
+          },
+          {
+            "name": "Not for Hajj",
+            "detail": "Tourist package visa holders cannot perform Hajj. They may visit Makkah and Madinah and perform Umrah outside Hajj season, but the package does not include Umrah services."
+          },
+          {
+            "name": "Refund rules",
+            "detail": "If the visa is refused only refundable package services are returned; the visa fee and insurance are lost."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Umrah Visa": [
+        {
+          "name": "Meningitis vaccination",
+          "detail": "Quadrivalent meningococcal (ACYW) vaccine at least 10 days before arrival, with the certificate."
+        },
+        {
+          "name": "Polio vaccination",
+          "detail": "Proof of polio vaccination (bOPV or IPV) for travellers arriving from Pakistan."
+        },
+        {
+          "name": "Nusuk package",
+          "detail": "Accommodation and transport package registered on Nusuk by the licensed operator."
+        },
+        {
+          "name": "Family documents for women and children",
+          "detail": "No mahram is required, but operators may still ask for the marriage certificate (Nikah Nama) or birth certificates for family groups."
+        }
+      ],
+      "Family Visit Visa (single or multiple entry)": [
+        {
+          "name": "MOFA family visit approval",
+          "detail": "Copy of the approval obtained by the sponsor in Saudi Arabia; name and passport number must match the passport."
+        },
+        {
+          "name": "Sponsor's passport and iqama",
+          "detail": "Copies; if the iqama shows no expiry date, attach a Jawazat or Muqeem print."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "NADRA Family Registration Certificate or similar, attested by Pakistan's Ministry of Foreign Affairs. Saudi-issued birth/marriage certificates must be attested by the Saudi MOFA."
+        },
+        {
+          "name": "Unmarried certificate",
+          "detail": "For a female applicant over 15, an unmarried certificate on e-stamp paper."
+        },
+        {
+          "name": "Photos",
+          "detail": "2 photos, 2 x 2 inch, white background, not older than 3 months."
+        }
+      ],
+      "Business Visit Visa": [
+        {
+          "name": "Invitation / e-number",
+          "detail": "Invitation letter and MOFA e-number from the Saudi company."
+        },
+        {
+          "name": "Chamber of Commerce attestation",
+          "detail": "Invitation attested by the Saudi Chamber of Commerce (reported; confirm with the sponsor)."
+        },
+        {
+          "name": "Employer's letter",
+          "detail": "Letter from the Pakistani employer stating position and purpose of trip (reported)."
+        }
+      ],
+      "Tourist eVisa / Visa on Arrival (holders of used US, UK or Schengen visas, or US/UK/EU residents)": [
+        {
+          "name": "Used qualifying visa",
+          "detail": "Valid US, UK or Schengen visa with an entry stamp proving it was used, or a US/UK/EU permanent residence card."
+        }
+      ],
+      "Tourist eVisa for GCC residents": [
+        {
+          "name": "GCC residence permit",
+          "detail": "Valid at least 3 more months, with a profession on the accepted list."
+        }
+      ]
+    }
   },
   {
     "slug": "qatar",
@@ -1852,9 +8018,311 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://arynews.tv/qatar-offers-free-30-day-visa-for-pakistani-citizens",
       "https://taxnews.ey.com/news/2026-0776-qatar-announces-suspension-of-visa-on-arrival-facility-for-nationals-of-pakistan",
       "https://www.discoverqatar.qa/mandatory-hotels-for-visa-on-arrival/",
-      "https://hayya.qa/en/faqs"
+      "https://hayya.qa/en/faqs",
+      "https://visitqatar.com/plan/visas-requirements",
+      "https://www.qatartourism.com/en/news-and-media/press-releases/qatar-updates--hayya--features-for-gcc-residents-visa-to-support",
+      "https://gulfnews.com/living-in-uae/visa-immigration/qatars-hayya-portal-relaunched--gcc-residents-of-all-professions-can-now-apply-for-a-visa-online-1.1682432448445",
+      "https://blog.wego.com/hayya/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "qatar-visa-on-arrival",
+        "name": "Free 30-day visa on arrival (with Discover Qatar hotel booking)",
+        "kind": "On arrival",
+        "summary": "Pakistanis can get a free tourist visa on arrival at Hamad International Airport if they meet the Ministry of Interior conditions, including a hotel booked through Discover Qatar. Restored around 31 October 2026 after a suspension from 30 March 2026.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport valid at least 6 months",
+          "Confirmed return ticket",
+          "Hotel for the whole stay booked and prepaid through Discover Qatar (other booking sites not accepted; bookings cannot be amended)",
+          "QAR 5,000 (or equivalent) in cash or available on a valid credit card",
+          "Health insurance of at least 1 month from a Qatar-approved insurer",
+          "Polio vaccination certificate when arriving directly from Pakistan",
+          "Rules changed several times in 2026; re-check just before departure"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "No visa fee; insurance (about QAR 50) and the Discover Qatar hotel are compulsory costs.",
+        "stay": "Up to 30 days, or the length of the hotel booking if shorter; extendable by up to 30 more days with a confirmed return ticket",
+        "validity": "Issued at entry",
+        "processing": "On arrival: first the Discover Qatar desk (document check), then immigration (eye scan and biometrics)",
+        "howToApply": "Book the hotel on discoverqatar.qa and buy approved insurance before flying; the visa is stamped at Hamad International Airport."
+      },
+      {
+        "id": "qatar-hayya-a1",
+        "name": "Hayya A1 tourist e-visa",
+        "kind": "eVisa",
+        "summary": "An online tourist visa open to all non-GCC nationalities, applied for on the Hayya platform before travel. Useful if you cannot or do not want to use the visa-on-arrival hotel scheme.",
+        "requiresAny": [],
+        "conditions": [
+          "Passport valid at least 3 months from arrival (Hayya requirement)",
+          "Accommodation proof and return ticket",
+          "Apply at least 2 weeks before travel"
+        ],
+        "fee": null,
+        "feeNote": "QAR 100 (official Visit Qatar page), paid after approval, non-refundable.",
+        "stay": "30 days (as stated on approval)",
+        "validity": "As stated on approval",
+        "processing": "A few working days; can be longer for Pakistani applicants",
+        "howToApply": "Apply on hayya.qa or the Hayya app.",
+        "documents": [
+          {
+            "name": "Passport scan",
+            "detail": "Bio page, valid 3+ months."
+          },
+          {
+            "name": "Photo",
+            "detail": "Clear colour passport-style photo, plain background, taken within the last 12 months."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Confirmed accommodation."
+          },
+          {
+            "name": "Return ticket",
+            "detail": "Booking reference."
+          }
+        ]
+      },
+      {
+        "id": "qatar-hayya-a2-gcc-residents",
+        "name": "Hayya A2 visa for GCC residents",
+        "kind": "eVisa",
+        "summary": "Pakistanis with a valid residence permit in any GCC country can apply online. Since 30 November 2025 it allows up to 2 months with multiple entries.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "Valid GCC residence permit (any profession, per the relaunched Hayya rules)",
+          "Passport valid at least 3 months",
+          "Health insurance for the stay"
+        ],
+        "fee": null,
+        "feeNote": "QAR 100 (secondary sources; not stated on the Qatar Tourism release).",
+        "stay": "Up to 2 months",
+        "validity": "60 days, multiple entry (visas approved before 30 Nov 2025: 30 days, single entry)",
+        "processing": "A few working days",
+        "howToApply": "Apply on hayya.qa or the Hayya app.",
+        "documents": [
+          {
+            "name": "GCC residence permit",
+            "detail": "Copy of the valid permit and your declared profession."
+          }
+        ]
+      },
+      {
+        "id": "qatar-hayya-a3",
+        "name": "Hayya A3 visa for holders of US, UK, Schengen, Canada, Australia or New Zealand visas or residence",
+        "kind": "eVisa",
+        "summary": "Travellers of any nationality holding a valid visa or residence permit from the US, UK, Canada, Australia, New Zealand or a Schengen country can apply online for the A3 'visa with ETA'.",
+        "requiresAny": [
+          "US_VISA",
+          "UK_VISA",
+          "SCHENGEN_VISA",
+          "CANADA_VISA",
+          "AUSTRALIA_VISA",
+          "NZ_VISA",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "The qualifying visa or residence permit must be valid",
+          "Whether e-visas are accepted, and the minimum remaining validity, were not confirmed on an official page",
+          "Confirmed return ticket and hotel; health insurance"
+        ],
+        "fee": null,
+        "feeNote": "QAR 100 (secondary sources).",
+        "stay": "Reported as 30 days; check the approval notice",
+        "validity": "As stated on approval",
+        "processing": "A few working days",
+        "howToApply": "Apply on hayya.qa (select the ETA / A3 option).",
+        "documents": [
+          {
+            "name": "Qualifying visa or residence permit",
+            "detail": "Copy of the valid US, UK, Canadian, Australian, New Zealand or Schengen visa or residence permit."
+          }
+        ]
+      },
+      {
+        "id": "qatar-family-visit",
+        "name": "Family visit visa sponsored by a Qatar resident",
+        "kind": "eVisa",
+        "summary": "A relative living in Qatar applies for the visit visa through the Ministry of Interior (Metrash app or MOI portal).",
+        "requiresAny": [],
+        "conditions": [
+          "Sponsor must be a Qatar resident who meets MOI's salary and relationship rules",
+          "Applied for by the sponsor from inside Qatar"
+        ],
+        "fee": null,
+        "feeNote": "Set by MOI and paid by the sponsor; not confirmed.",
+        "stay": "Typically 1 month, extendable",
+        "validity": "As issued",
+        "processing": "Varies",
+        "howToApply": "The sponsor applies on Metrash or the MOI e-services portal and sends the visa copy."
+      },
+      {
+        "id": "qatar-business-visa",
+        "name": "Business visit visa through an accredited Qatari company",
+        "kind": "eVisa",
+        "summary": "Business visas are not given on arrival; the inviting Qatari company must apply through an accredited channel.",
+        "requiresAny": [],
+        "conditions": [
+          "Invitation by an accredited Qatari company"
+        ],
+        "fee": null,
+        "feeNote": "Not confirmed.",
+        "stay": "As issued",
+        "validity": "As issued",
+        "processing": "Varies",
+        "howToApply": "Through the Qatari company sponsoring the visit."
+      },
+      {
+        "id": "qatar-transit-visa",
+        "name": "Transit visa for Qatar Airways passengers",
+        "kind": "eVisa",
+        "summary": "Qatar Airways passengers with a layover of at least 6 hours in Doha who are not eligible for visa-free entry can get a transit visa. Availability for Pakistanis is not specifically confirmed.",
+        "requiresAny": [],
+        "conditions": [
+          "Through ticket on Qatar Airways with a layover of 6 hours or more",
+          "Onward ticket to a third country"
+        ],
+        "fee": null,
+        "feeNote": "Reported as free; not confirmed for Pakistanis.",
+        "stay": "Up to 96 hours",
+        "validity": "Single transit",
+        "processing": "Arranged via Qatar Airways / Discover Qatar transit desk",
+        "howToApply": "Request through Qatar Airways or the Discover Qatar transit desk at Hamad International Airport."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid for at least 6 months from arrival (MOI condition for visa on arrival), with a blank page for the entry stamp."
+          },
+          {
+            "name": "CNIC",
+            "detail": "Carry your CNIC; airlines in Pakistan may check it at check-in."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "No advance form",
+            "detail": "There is no application before travel for visa on arrival; immigration takes biometrics (eye scan) at the airport."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "QAR 5,000 in funds",
+            "detail": "At least QAR 5,000 (about USD 1,370) or the equivalent available on a valid credit card in your name. Have the card and a recent bank statement ready."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Confirmed return ticket",
+            "detail": "Confirmed return air ticket. Also needed before any extension is granted."
+          },
+          {
+            "name": "Discover Qatar hotel booking",
+            "detail": "Hotel booked and fully paid through discoverqatar.qa for the whole stay. Bookings from other sites are refused, and Discover Qatar bookings cannot be amended. The visa may be limited to the length of the booking."
+          },
+          {
+            "name": "Health insurance",
+            "detail": "At least 1 month of cover from an insurer approved by Qatar's Ministry of Public Health (for example QIC or QLM, about QAR 50). Carry the payment receipt and policy certificate that are emailed after purchase."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Use the family visit route",
+            "detail": "Staying with relatives does not replace the Discover Qatar hotel requirement for visa on arrival. A relative in Qatar can instead sponsor a family visit visa."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child's own passport",
+            "detail": "Each child needs their own passport valid 6+ months and is included in the hotel and insurance bookings."
+          },
+          {
+            "name": "Birth certificate and parental consent",
+            "detail": "Carry the NADRA CRC/B-form and, if travelling with one parent, the other parent's consent and CNIC copy (advisable)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Required by Qatar's Ministry of Interior for travellers arriving directly from Pakistan; Pakistan also checks it on departure."
+          },
+          {
+            "name": "Discover Qatar desk on arrival",
+            "detail": "Go to the Discover Qatar desk before immigration to have the hotel, insurance and ticket verified and stamped."
+          },
+          {
+            "name": "Boarding checks",
+            "detail": "Airlines may refuse boarding if you cannot show the Discover Qatar booking, insurance and return ticket."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Hayya A1 Tourist e-Visa": [
+        {
+          "name": "Photo",
+          "detail": "Clear colour passport-style photo on a plain background, taken within 12 months."
+        },
+        {
+          "name": "Passport validity",
+          "detail": "At least 3 months from arrival (Hayya)."
+        },
+        {
+          "name": "Accommodation and return ticket",
+          "detail": "Confirmed hotel booking and return/onward flight reference."
+        }
+      ],
+      "Family Visit Visa (sponsored by Qatar resident)": [
+        {
+          "name": "Sponsor's QID and residence",
+          "detail": "Sponsor's Qatar ID and valid residence; the sponsor applies on Metrash/MOI."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "Birth or marriage certificate / NADRA FRC, attestation as requested by MOI."
+        }
+      ],
+      "Business Visit Visa": [
+        {
+          "name": "Company sponsorship",
+          "detail": "Application lodged by an accredited Qatari company; invitation letter."
+        }
+      ],
+      "Transit Visa (Qatar Airways passengers)": [
+        {
+          "name": "Qatar Airways through ticket",
+          "detail": "Layover of at least 6 hours and onward ticket to a third country."
+        }
+      ]
+    }
   },
   {
     "slug": "oman",
@@ -1931,9 +8399,237 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://fm.gov.om/visitos/entry-visas/",
       "https://www.omanobserver.om/article/1156078/oman/tourism/steps-for-obtaining-an-e-tourist-visa-to-visit-oman",
       "https://www.ivisa.com/news/2026-08-03-om-oman-free-14-day-tourist-visa",
-      "https://www.omanairports.co.om/en/e-visa"
+      "https://www.omanairports.co.om/en/e-visa",
+      "https://thepeninsulaqatar.com/article/03/08/2026/oman-grants-14-day-visa-free-entry-to-citizens-of-over-100-countries"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "oman-sponsored-tourist-visa",
+        "name": "Sponsored tourist eVisa (through an Omani hotel or tour operator)",
+        "kind": "eVisa",
+        "summary": "Pakistan is not on either of Oman's visa-exemption lists, and the Royal Oman Police (ROP) system shows no unsponsored tourist eVisa for Pakistanis living in Pakistan. The visa must be sponsored and applied for by an Omani hotel or licensed tour operator.",
+        "requiresAny": [],
+        "conditions": [
+          "Sponsor must be an Omani hotel or licensed tour/travel company (or another Omani sponsor)",
+          "Visa must be approved before travel"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Not shown on the ROP portal for sponsored visas (see visa types); sponsor service charges extra.",
+        "stay": "Up to 1 month, as issued",
+        "validity": "As shown on the eVisa",
+        "processing": "Usually 3-7 working days after the sponsor submits",
+        "howToApply": "Book with a travel agent who works with an Omani hotel or tour operator; the sponsor lodges the application on evisa.rop.gov.om and sends you the approved eVisa to print."
+      },
+      {
+        "id": "oman-family-visit-visa",
+        "name": "Family visit visa sponsored by a relative in Oman",
+        "kind": "eVisa",
+        "summary": "An Omani citizen or Oman resident can sponsor a relative's visit visa on the ROP eVisa system.",
+        "requiresAny": [],
+        "conditions": [
+          "Sponsor is an Omani citizen or an Oman resident eligible to sponsor family",
+          "Proof of relationship"
+        ],
+        "fee": null,
+        "feeNote": "Reported as OMR 20; not confirmed officially.",
+        "stay": "As issued (reported up to 3 months)",
+        "validity": "As issued",
+        "processing": "Several working days",
+        "howToApply": "The sponsor applies on evisa.rop.gov.om or at an ROP office."
+      },
+      {
+        "id": "oman-business-express-visa",
+        "name": "Business / Express visa sponsored by an Omani company",
+        "kind": "eVisa",
+        "summary": "An Omani company can sponsor a business visit or the short Express visa for a visitor.",
+        "requiresAny": [],
+        "conditions": [
+          "Sponsorship by a registered Omani company"
+        ],
+        "fee": null,
+        "feeNote": "Not confirmed.",
+        "stay": "Express: up to 3 weeks (extendable 1 week); business: as issued",
+        "validity": "As issued",
+        "processing": "Several working days",
+        "howToApply": "The company applies on evisa.rop.gov.om."
+      },
+      {
+        "id": "oman-gcc-resident-visa",
+        "name": "Unsponsored visa for GCC residents",
+        "kind": "eVisa",
+        "summary": "Pakistanis living in another GCC country in an approved profession can apply for Oman's unsponsored GCC resident visa themselves (confirmed in the official ROP eligibility wizard for a Pakistani resident in the UAE).",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "Valid GCC residence permit (at least 3 months remaining)",
+          "Profession must be on Oman's approved list",
+          "Not available to applicants living in Pakistan"
+        ],
+        "fee": {
+          "amount": 5,
+          "currency": "OMR"
+        },
+        "feeNote": "OMR 5 per the ROP eligibility wizard (checked 1 Dec 2026).",
+        "stay": "28 days, extendable by 1 week",
+        "validity": "As shown on the eVisa",
+        "processing": "Usually 1-3 working days",
+        "howToApply": "Apply yourself on evisa.rop.gov.om.",
+        "documents": [
+          {
+            "name": "GCC residence permit",
+            "detail": "Copy showing the profession, valid at least 3 more months."
+          },
+          {
+            "name": "Passport and photo",
+            "detail": "Passport valid 6+ months; photo on white background."
+          }
+        ]
+      },
+      {
+        "id": "oman-airport-transit-visa",
+        "name": "Airport transit visa (requested by the airline)",
+        "kind": "eVisa",
+        "summary": "For a short stopover in Oman on the way to a third country; the carrier airline requests it.",
+        "requiresAny": [],
+        "conditions": [
+          "Confirmed onward ticket",
+          "Sufficient funds",
+          "Requested by the carrier airline"
+        ],
+        "fee": null,
+        "feeNote": "Not confirmed.",
+        "stay": "Up to 72 hours",
+        "validity": "Single transit",
+        "processing": "Via the airline",
+        "howToApply": "Ask the airline (e.g. Oman Air) to request it when booking."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid for at least 6 months from the date of arrival (Oman MOFA entry condition)."
+          },
+          {
+            "name": "Passport scan",
+            "detail": "Clear colour scan of the bio page for the eVisa upload; details must match exactly."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Usually requested by Pakistani agents."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "ROP eVisa application",
+            "detail": "Filed online on evisa.rop.gov.om by the Omani sponsor; print the approved eVisa and carry it."
+          },
+          {
+            "name": "Photograph",
+            "detail": "Recent colour passport-style photo on a white background, face clearly visible (the ROP system checks the image)."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Sufficient funds",
+            "detail": "Oman's MOFA lists 'sufficient financial means for the stay' as an entry condition. Carry a recent bank statement or card; no fixed amount is published."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return ticket",
+            "detail": "Confirmed return or onward ticket (Oman MOFA entry condition)."
+          },
+          {
+            "name": "Hotel reservation",
+            "detail": "Confirmed hotel booking for the stay; for the sponsored tourist visa this is normally made with the sponsoring hotel or tour operator."
+          },
+          {
+            "name": "Health insurance",
+            "detail": "Valid health insurance for the stay (listed by Oman MOFA as an entry condition)."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Sponsor's ID",
+            "detail": "Omani ID card or Oman residence card of the host (family visit)."
+          },
+          {
+            "name": "Relationship proof",
+            "detail": "Birth or marriage certificate / NADRA FRC showing the relationship."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child's passport and visa",
+            "detail": "Each child needs their own passport and eVisa; carry the B-form/birth certificate and, if travelling with one parent, the other parent's consent (advisable)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Pakistan applies the WHO polio travel rule to departing travellers, so carry the International Certificate of Vaccination (polio) issued through the government EPI/NIH system. It is checked at Pakistani airports."
+          },
+          {
+            "name": "Overstay",
+            "detail": "Overstay fines are charged per day."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Family Visit Visa (type 4)": [
+        {
+          "name": "Sponsor's Omani ID or residence card",
+          "detail": "Copy provided by the host."
+        },
+        {
+          "name": "Relationship proof",
+          "detail": "Birth/marriage certificate or NADRA FRC."
+        }
+      ],
+      "Business Visit Visa (type 5) / Express Visa (type 8)": [
+        {
+          "name": "Company sponsorship",
+          "detail": "Application by the Omani company, with its commercial registration details and an invitation letter."
+        }
+      ],
+      "GCC Resident Visa (types 29A/29B, unsponsored)": [
+        {
+          "name": "GCC residence permit",
+          "detail": "Valid at least 3 more months; profession on Oman's approved list."
+        }
+      ],
+      "Airport Transit Visa (type 23)": [
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed ticket to a third country; requested by the airline."
+        }
+      ]
+    }
   },
   {
     "slug": "bahrain",
@@ -2029,7 +8725,197 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.evisa.gov.bh/",
       "https://blog.wego.com/bahrain-visa-extension-2026-unused-visa-rules-for-affected-visitors/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "bahrain-visit-evisa",
+        "name": "Bahrain visit eVisa (online)",
+        "kind": "eVisa",
+        "summary": "Pakistanis apply online at evisa.gov.bh before travel. The two-week, 3-month and 1-year visit eVisas are open to nationals of 212 countries; each application goes through a security check.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply and pay online before travel",
+          "Meet the bank statement rule"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Official fees from the Bahrain National Portal (see visa types).",
+        "stay": "Two weeks (single entry) or as permitted per entry on the 3-month / 1-year multiple-entry visas",
+        "validity": "As issued",
+        "processing": "3-5 working days (official)",
+        "howToApply": "Apply and pay by card on evisa.gov.bh."
+      },
+      {
+        "id": "bahrain-family-visit-evisa",
+        "name": "Family visit eVisa (for visitors with relatives in Bahrain)",
+        "kind": "eVisa",
+        "summary": "For visitors who have relatives in Bahrain; issued for one month and renewable.",
+        "requiresAny": [],
+        "conditions": [
+          "Must have relatives living in Bahrain",
+          "Kinship documents required"
+        ],
+        "fee": {
+          "amount": 39,
+          "currency": "BHD"
+        },
+        "feeNote": "Official BHD 39; each one-month extension BHD 30.",
+        "stay": "1 month, renewable",
+        "validity": "As issued",
+        "processing": "3-5 working days",
+        "howToApply": "Apply online at evisa.gov.bh.",
+        "documents": [
+          {
+            "name": "Kinship proof",
+            "detail": "Copies of official documents proving the relationship, such as a birth or marriage certificate (NADRA FRC/MRC)."
+          }
+        ]
+      },
+      {
+        "id": "bahrain-gcc-resident-evisa",
+        "name": "3-month multiple-entry eVisa for GCC residents",
+        "kind": "eVisa",
+        "summary": "Pakistanis living in another GCC country can get a 3-month multiple-entry visit eVisa.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "GCC residence permit valid for at least another 3 months"
+        ],
+        "fee": {
+          "amount": 29,
+          "currency": "BHD"
+        },
+        "feeNote": "Official BHD 29.",
+        "stay": "As permitted per entry",
+        "validity": "3 months, multiple entry",
+        "processing": "3-5 working days",
+        "howToApply": "Apply online at evisa.gov.bh.",
+        "documents": [
+          {
+            "name": "GCC residence permit",
+            "detail": "Copy, valid for at least another 3 months."
+          },
+          {
+            "name": "Bank statement",
+            "detail": "Three-month bank statement in English showing a regular monthly income of BHD 300-500 (salary or pension), OR funds equal to BHD 150 for each day of the visit (official NPRA requirement)."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport copy",
+            "detail": "Copy of a passport valid for at least 6 months; upload the bio page."
+          },
+          {
+            "name": "Original passport for travel",
+            "detail": "Carry the same passport used in the application."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application",
+            "detail": "Completed on evisa.gov.bh and paid by debit/credit card. Print the approved eVisa."
+          },
+          {
+            "name": "Photo",
+            "detail": "The portal may ask for a recent passport-style photo; use a plain light background."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement (3 months, English)",
+            "detail": "Three-month bank statement in English showing a regular monthly income of BHD 300-500 (salary or pension), OR funds equal to BHD 150 for each day of the visit (official NPRA requirement). This rule is strictly applied; a weak statement is the main reason for refusal."
+          },
+          {
+            "name": "Statement format",
+            "detail": "Must be in English; use the bank's official statement (stamped/signed or bank-generated PDF)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Hotel reservation",
+            "detail": "Confirmed hotel reservation in Bahrain (official requirement)."
+          },
+          {
+            "name": "Return ticket",
+            "detail": "Confirmed return air ticket (official requirement)."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Kinship documents",
+            "detail": "For a family visit: birth certificate, marriage certificate or similar proving the relationship."
+          },
+          {
+            "name": "Sponsor's ID (for extension)",
+            "detail": "Extending a family visit visa needs a copy of the sponsor's Bahraini ID card, or the sponsoring company's commercial registration."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child's own eVisa",
+            "detail": "Each child needs a separate application with their own passport; include the birth certificate/B-form linking them to the parents (advisable)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Pakistan applies the WHO polio travel rule to departing travellers, so carry the International Certificate of Vaccination (polio) issued through the government EPI/NIH system. It is checked at Pakistani airports."
+          },
+          {
+            "name": "Extension in Bahrain",
+            "detail": "Two-week visa: extension BHD 25 (original passport, application form, ID copy of applicant or authorised person; 1 working day). Family visit: BHD 30 per month."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Family Visit eVisa": [
+        {
+          "name": "Kinship proof",
+          "detail": "Official documents proving kinship (birth/marriage certificate)."
+        },
+        {
+          "name": "Sponsor ID for renewals",
+          "detail": "Sponsor's ID card or company commercial registration."
+        }
+      ],
+      "3-month multiple entry eVisa for GCC residents": [
+        {
+          "name": "GCC residence permit",
+          "detail": "Copy, valid at least another 3 months."
+        }
+      ],
+      "Visit eVisa - two weeks, single entry": [
+        {
+          "name": "Extension paperwork",
+          "detail": "To extend inside Bahrain: original passport, application form and ID copy; BHD 25."
+        }
+      ]
+    }
   },
   {
     "slug": "jordan",
@@ -2089,9 +8975,207 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.jordanpass.jo/Contents/FAQs.aspx",
       "https://mfa.gov.jo/documents/180222Jordan%20Pass.pdf",
       "https://blog.wego.com/jordan-tourist-visa/",
-      "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan"
+      "https://en.wikipedia.org/wiki/Visa_policy_of_Jordan",
+      "https://mfa.gov.jo/embassy/ar/pdf/visa-for-restricted2-arabic.pdf",
+      "https://mfa.gov.jo/documents/180925Visa Applications for all Nationals.pdf",
+      "https://moi.gov.jo/En/Pages/E_Applications_for_Visa_and_Residence_Permits",
+      "https://www.arabnews.pk/node/2594826"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "jordan-moi-prior-approval",
+        "name": "Visa with Ministry of Interior prior approval (online)",
+        "kind": "eVisa",
+        "summary": "Pakistan is on Jordan's official list of restricted nationalities. Pakistanis cannot get a visa on arrival on their passport alone and must first get approval from Jordan's Ministry of Interior, applied for online.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply from outside Jordan on the MOI e-services portal",
+          "Passport valid at least 6 months",
+          "MOI may ask for extra information during processing",
+          "Print the approval memo and carry it"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Visa fee per visa type; MOI portal service charge reportedly JOD 2.",
+        "stay": "As approved",
+        "validity": "As approved",
+        "processing": "About 2 weeks (Jordanian embassy guidance); can be longer",
+        "howToApply": "Create an account and apply on eservices.moi.gov.jo (MOI_EVISA) or through the Embassy of Jordan in Islamabad, which refers restricted nationals to the same portal."
+      },
+      {
+        "id": "jordan-us-schengen-visa-holders",
+        "name": "Entry without prior approval for holders of US or Schengen visas",
+        "kind": "On arrival",
+        "summary": "Jordan's Ministry of Interior states that holders of a Schengen or US visa can enter Jordan without prior approval. The visa is then obtained at the border like a non-restricted national.",
+        "requiresAny": [
+          "US_VISA",
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "The US or Schengen visa must be valid",
+          "In March 2025 the MOI spokesperson said the visa does not need to have been used before",
+          "Normal visa fee applies at the border"
+        ],
+        "fee": null,
+        "feeNote": "JOD 40 single-entry visa fee (Jordan Pass site); can be waived with a Jordan Pass and a minimum stay.",
+        "stay": "Reported up to 90 days (single entry)",
+        "validity": "Single entry",
+        "processing": "At the airport or border on arrival",
+        "howToApply": "Show the passport with the valid US or Schengen visa at the arrival visa counter. Confirm with your airline before flying.",
+        "documents": [
+          {
+            "name": "Valid US or Schengen visa",
+            "detail": "In the same passport, valid on the date of arrival."
+          }
+        ]
+      },
+      {
+        "id": "jordan-foreign-residents",
+        "name": "Entry without prior approval for residents of GCC, US, Europe, Canada, Australia, Japan or South Korea",
+        "kind": "On arrival",
+        "summary": "Since March 2025, restricted nationals who legally live in a GCC country, the US, Canada, Australia, Japan, South Korea or any European country can enter Jordan without prior approval if their residence permit has at least 4 months left.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Residence permit valid for at least 4 more months",
+          "Also covers residents of Canada, Australia, Japan and South Korea (no separate code)",
+          "Announced by the MOI spokesperson (Arab News, 25 Mar 2025); not on a current MOI page"
+        ],
+        "fee": null,
+        "feeNote": "Normal visa fee (JOD 40 single entry).",
+        "stay": "As granted at entry",
+        "validity": "Single entry",
+        "processing": "At the border on arrival",
+        "howToApply": "Show the passport and residence permit at the arrival visa counter.",
+        "documents": [
+          {
+            "name": "Residence permit",
+            "detail": "Original residence card/permit valid at least 4 more months."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 6 months (stated on the Jordanian embassy instructions for restricted nationals)."
+          },
+          {
+            "name": "Passport scan",
+            "detail": "Colour scan of the bio page uploaded to the MOI portal; details must match exactly."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "MOI e-visa application",
+            "detail": "Completed online on eservices.moi.gov.jo; the system lists the attachments it needs for your case."
+          },
+          {
+            "name": "Personal photo",
+            "detail": "Recent colour photo, plain background, uploaded with the application."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Recent personal bank statement showing enough money for the trip (requested by agents; no official minimum published)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employment or business proof",
+            "detail": "Job letter or business registration (commonly requested; not on an official checklist)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Hotel booking",
+            "detail": "Confirmed hotel booking and itinerary."
+          },
+          {
+            "name": "Return ticket",
+            "detail": "Confirmed return air ticket."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Host's documents",
+            "detail": "Jordanian host's ID or passport copy (and residence permit if not Jordanian), or a letter from a Jordanian company or licensed tour operator (reported)."
+          },
+          {
+            "name": "Relationship proof",
+            "detail": "For a family visit, birth/marriage certificate or NADRA FRC."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child's application",
+            "detail": "Separate application per child with their own passport; include the birth certificate/B-form (advisable)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Pakistan applies the WHO polio travel rule to departing travellers, so carry the International Certificate of Vaccination (polio) issued through the government EPI/NIH system. It is checked at Pakistani airports."
+          },
+          {
+            "name": "Approval memo",
+            "detail": "Print the MOI approval memo and carry it; airlines and border officers check it."
+          },
+          {
+            "name": "Additional information",
+            "detail": "MOI may ask for more documents during processing; answer through the portal."
+          },
+          {
+            "name": "Jordan Pass",
+            "detail": "A Jordan Pass can waive the visa fee for a minimum stay, but it does NOT remove the prior-approval requirement for Pakistanis. Arrivals at Aqaba still need a visa issued in advance."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Visit Visa - double entry": [
+        {
+          "name": "Travel plan for both entries",
+          "detail": "Itinerary showing both entries (reported)."
+        }
+      ],
+      "Visit Visa - multiple entry": [
+        {
+          "name": "Reason for multiple entries",
+          "detail": "Evidence of repeated business or family travel (reported)."
+        }
+      ]
+    }
   },
   {
     "slug": "egypt",
@@ -2147,9 +9231,175 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.visa2egypt.gov.eg/eVisa/FAQ?VISTK=",
       "https://en.wikipedia.org/wiki/Visa_policy_of_Egypt",
       "https://www.apricottours.pk/egypt-visit-visa-from-pakistan/",
-      "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements"
+      "https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements",
+      "https://entrybrief.com/pk-passport/eg/",
+      "https://www.atlys.com/en-PK/post/egypt-visa-for-pakistani"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "egypt-embassy-visa",
+        "name": "Visa from the Egyptian Embassy (Islamabad) or Consulate (Karachi)",
+        "kind": "Embassy visa",
+        "summary": "Pakistan is not on Egypt's e-Visa eligibility list, so Pakistanis living in Pakistan need a visa from an Egyptian mission before travel.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply in person (usually by appointment)",
+          "Security clearance may be needed"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Embassy fee not confirmed officially (see visa types).",
+        "stay": "Usually up to 30 days",
+        "validity": "As issued",
+        "processing": "Typically 1-4 weeks",
+        "howToApply": "Submit the application with documents at the Embassy of Egypt in Islamabad or the Consulate General in Karachi; contact them first for an appointment."
+      },
+      {
+        "id": "egypt-voa-visa-holders",
+        "name": "Visa on arrival for holders of used US, UK or Schengen visas (unconfirmed for Pakistanis)",
+        "kind": "On arrival",
+        "summary": "Since December 2020 Egypt has offered visa on arrival to tourists holding valid, used US, UK or Schengen visas. Secondary sources disagree on whether Pakistanis qualify, and no official Egyptian page confirms it. Check with the airline and the embassy before relying on it.",
+        "requiresAny": [
+          "US_VISA",
+          "UK_VISA",
+          "SCHENGEN_VISA"
+        ],
+        "conditions": [
+          "UNCONFIRMED for Pakistani passport holders",
+          "Qualifying visa must be valid and already used to enter the issuing country",
+          "Some sources also list Japan, Canada, Australia and New Zealand visas"
+        ],
+        "fee": null,
+        "feeNote": "Not confirmed.",
+        "stay": "Up to 30 days (reported)",
+        "validity": "Single entry (reported)",
+        "processing": "At the airport on arrival",
+        "howToApply": "Only after the airline confirms you will be carried; buy the visa at the arrival bank counter.",
+        "documents": [
+          {
+            "name": "Used qualifying visa",
+            "detail": "Valid US, UK or Schengen visa with an entry stamp."
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Original passport",
+            "detail": "Valid at least 6 months from the date of arrival, with blank pages."
+          },
+          {
+            "name": "Passport copy",
+            "detail": "Photocopy of the bio page and any previous visas."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of the CNIC."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Visa application form",
+            "detail": "Completed and signed embassy form (from the embassy/consulate)."
+          },
+          {
+            "name": "Photographs",
+            "detail": "Two recent passport-size photos on a white background (agent checklists; exact size not published)."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Stamped bank statement for the last 3-6 months showing enough funds (agent checklists; no official minimum)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employment letter / NOC",
+            "detail": "Employer's letter or NOC; students give an institution letter; business owners give registration documents (commonly requested)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return ticket",
+            "detail": "Confirmed return reservation and itinerary."
+          },
+          {
+            "name": "Hotel booking",
+            "detail": "Hotel reservation for the stay (tourist visa)."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Invitation letter",
+            "detail": "Letter from the Egyptian host or company (business/family visits), as also required for Egypt's e-visa."
+          },
+          {
+            "name": "Host's ID",
+            "detail": "Copy of the host's Egyptian ID or residence permit (commonly requested)."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Child documents",
+            "detail": "Own passport, B-form/birth certificate and, if travelling with one parent, the other parent's consent (advisable)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Polio vaccination certificate",
+            "detail": "Pakistan applies the WHO polio travel rule to departing travellers, so carry the International Certificate of Vaccination (polio) issued through the government EPI/NIH system. It is checked at Pakistani airports."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Business / Family Visit Visa (embassy)": [
+        {
+          "name": "Invitation letter",
+          "detail": "From the Egyptian company or family host, stating purpose and dates."
+        },
+        {
+          "name": "Company documents (business)",
+          "detail": "Pakistani employer's letter and the Egyptian company's registration details (commonly requested)."
+        },
+        {
+          "name": "Relationship proof (family)",
+          "detail": "Birth/marriage certificate or NADRA FRC."
+        }
+      ],
+      "Tourist Visa - multiple entry (embassy)": [
+        {
+          "name": "Travel history",
+          "detail": "Previous travel evidence may be requested (not confirmed)."
+        }
+      ]
+    }
   },
   {
     "slug": "australia",
@@ -4664,7 +11914,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
         "summary": "Pakistanis living abroad (e.g. in the UAE) can apply at the Kazakh mission there instead of in Islamabad. The visa type and invitation rules are the same.",
         "requiresAny": [
           "GCC_RESIDENCE",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "Valid residence, work or study status in the country where you apply.",
@@ -5225,7 +12477,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
           "NZ_VISA",
           "JAPAN_VISA",
           "IRELAND_VISA",
-          "US_UK_EU_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE",
           "GCC_RESIDENCE"
         ],
         "conditions": [
@@ -5277,7 +12531,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
         "summary": "Pakistanis legally resident abroad can apply at the Moroccan mission where they live (secondary sources).",
         "requiresAny": [
           "GCC_RESIDENCE",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "Valid residence permit of the country of application.",
@@ -5515,9 +12771,184 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.imi.gov.my/index.php/en/main-services/visa/visa-fees/",
       "https://www.imi.gov.my/index.php/en/main-services/visa/types-of-visas/",
       "https://malaysiavisa.imi.gov.my/evisa/evisa.jsp",
-      "https://pakera.pk/malaysia-evisa-pakistan/"
+      "https://pakera.pk/malaysia-evisa-pakistan/",
+      "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+      "https://malaysiavisa.imi.gov.my/evisa/assets/images/samples/sample-passport-photo-req.png",
+      "https://www.kln.gov.my/web/pak_islamabad/requirement_foreigner",
+      "https://www.kln.gov.my/web/ind_new-delhi/post/transit-visa",
+      "https://thesun.my/news/malaysia-news/news-malaysia-news-126-foreign-nationals-denied-entry-at-klia-for-breaching-entry-rules-oa14724082/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "malaysia-evisa",
+        "name": "Malaysia eVISA (online)",
+        "kind": "eVisa",
+        "summary": "Pakistani citizens must get a visa before travelling. The only standard route is the online eVISA on the Immigration Department of Malaysia portal.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply from outside Malaysia",
+          "Passport must be valid for more than 6 months (the portal rejects passports expiring within 6 months)",
+          "Multiple-entry eVISA is for business and other limited purposes, not tour groups"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types: the RM20 Immigration fee, plus the portal's processing charge and a card fee.",
+        "stay": "Up to 30 days per visit",
+        "validity": "As printed on the eVISA (single entry is normally 3 months from issue)",
+        "processing": "2 to 10 working days according to the High Commission in Islamabad; longer if IMI asks for more documents or an interview",
+        "howToApply": "Create an account on malaysiavisa.imi.gov.my, upload your photo, passport pages, return ticket and accommodation proof, then pay online. The eVISA is emailed to you; print it."
+      },
+      {
+        "id": "malaysia-airside-transit",
+        "name": "Airside transit (no visa)",
+        "kind": "Visa-free",
+        "summary": "You do not need a Malaysian visa if you stay inside the airport transit area and continue your journey without clearing immigration.",
+        "requiresAny": [],
+        "conditions": [
+          "Stay inside the airport's international transit area; you may not pass immigration",
+          "IMI wording: passengers who stay within the airport premises and continue on the same flight do not need a transit visa",
+          "The Malaysian High Commission in New Delhi says all flights must be on one booking. Separate tickets that make you collect bags or move between KLIA and klia2 need a visa",
+          "To leave the airport, get a Transit Visa or eVISA in advance. Pakistan is not on the current 120-hour Transit Without Visa list, and that facility has been reported as suspended for Pakistani travellers"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "MYR"
+        },
+        "feeNote": "No visa fee when you stay airside.",
+        "stay": "Airside connection only",
+        "howToApply": "Nothing to apply for. Book a through ticket and check with your airline that bags are checked through to the final destination.",
+        "documents": [
+          {
+            "name": "Through ticket",
+            "detail": "A confirmed onward flight on the same booking"
+          },
+          {
+            "name": "Visa for final destination",
+            "detail": "If your final destination requires one"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for more than 6 months from the date of travel; the eVISA portal rejects passports expiring within 6 months. Machine-readable Pakistani passport."
+          },
+          {
+            "name": "Passport biodata page scan",
+            "detail": "Clear colour scan uploaded to the portal. The system reads the details from it, so it must be uncropped and readable."
+          },
+          {
+            "name": "Last page of passport",
+            "detail": "The portal also asks for a scan of the last (observation) page of the passport."
+          },
+          {
+            "name": "Previous passport details",
+            "detail": "Give your previous passport number if you have one. If you have no previous passport, enter the current number."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online eVISA application",
+            "detail": "Filled in on malaysiavisa.imi.gov.my. If it is not paid and submitted within 7 working days, it expires."
+          },
+          {
+            "name": "Passport photo",
+            "detail": "35 x 50 mm, plain white or blue background, full face looking straight ahead with eyes open, face 30-35 mm high, no border or frame. Head covering only for religious reasons. Digital upload of no more than 2 MB. The portal's photo checker rejects blurred, tilted or too-small photos."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "Last 3 months, showing enough funds for the trip. IMI does not publish a minimum balance. Upload it under 'Others' and carry it with you, because KLIA officers turn away travellers without enough funds."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return air ticket",
+            "detail": "Confirmed return or onward ticket, uploaded to the portal (return flight upload)."
+          },
+          {
+            "name": "Accommodation proof",
+            "detail": "Hotel booking (paid booking advised), or the address and details of your host in Malaysia, uploaded to the portal."
+          },
+          {
+            "name": "Malaysia Digital Arrival Card (MDAC)",
+            "detail": "Free online form, submitted within 3 days before arrival."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Host cover letter and ID",
+            "detail": "If you stay with a relative or friend: an invitation or cover letter giving the host's name, address and phone, with a copy of their MyKad or passport and pass. This comes from agency checklists and is not on an official IMI checklist."
+          },
+          {
+            "name": "Visa with Reference (sponsored application)",
+            "detail": "The portal offers 'Visa with Reference' for applicants with a sponsor in Malaysia, and asks for the sponsor's details."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Birth certificate / FRC",
+            "detail": "Agencies ask for a NADRA birth certificate or Family Registration Certificate for children, plus the parents' passport copies. This is not shown on an official IMI checklist."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Further documents or interview",
+            "detail": "IMI may ask for more documents or an online interview through your portal account. Respond within the deadline, or the application is rejected (a secondary source gives 5 days)."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "eVISA Multiple Entry": [
+        {
+          "name": "Business invitation / company letter",
+          "detail": "A letter from the Malaysian company or organisation explaining the purpose of the repeat visits."
+        },
+        {
+          "name": "Proof of sufficient funds",
+          "detail": "IMI asks multiple-entry applicants for proof of enough funds for their stay in Malaysia."
+        },
+        {
+          "name": "Confirmed return ticket",
+          "detail": "IMI requires a valid, confirmed return ticket. Tour groups are not eligible."
+        }
+      ],
+      "Transit Visa": [
+        {
+          "name": "Onward ticket",
+          "detail": "Confirmed ticket out of Malaysia to a third country."
+        },
+        {
+          "name": "Visa for next destination",
+          "detail": "If the onward country requires one."
+        }
+      ]
+    }
   },
   {
     "slug": "thailand",
@@ -5608,9 +13039,241 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://image.mfa.go.th/mfa/0/eb9u2bRVs7/ค่าธรรมเนียมฝ่ายกงสุล/2566/Visa_Categories_19-06-23/Transit_Visa.pdf",
       "https://image.mfa.go.th/mfa/0/eb9u2bRVs7/ค่าธรรมเนียมฝ่ายกงสุล/2566/Visa_Categories_19-06-23/Non-Immigrant_Visa_–_Business.pdf",
       "https://islamabad.thaiembassy.org/en/content/faqs-on-thailand-s-e-visa",
-      "https://www.thaievisa.go.th/"
+      "https://www.thaievisa.go.th/",
+      "https://image.mfa.go.th/mfa/0/eb9u2bRVs7/VISA/2025/FAQs_on_Thailand_s_e-visa/FAQs_on_Thailand.pdf",
+      "https://image.mfa.go.th/mfa/0/TkZZJfspCP/2021/Infographic-Guidelines-for-International-Flight-Transit-Transfer-1.pdf",
+      "https://seoul.thaiembassy.org/en/publicservice/travellers-who-wish-to-transit-transfer-at-suvarnnabhumi-international",
+      "https://nairobi.thaiembassy.org/th/publicservice/tourist-visa-visa-on-arrival"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "thailand-evisa-pakistan",
+        "name": "Thai e-Visa (filed in Pakistan)",
+        "kind": "eVisa",
+        "summary": "Pakistani citizens need a visa. You apply online on the official Thai e-Visa site, filed with the Royal Thai Embassy in Islamabad or the Consulate-General in Karachi, then pay the fee in cash.",
+        "requiresAny": [],
+        "conditions": [
+          "You must be physically in Pakistan for the whole e-Visa process, and upload proof of your current location",
+          "File with the Embassy in Islamabad or the Consulate-General in Karachi, whichever covers where you live",
+          "Fake tickets or hotel bookings lead to rejection and possible blacklisting"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types. Islamabad: cash at the Embassy Visa Gate after you submit online. Not refundable.",
+        "stay": "Depends on visa type (TR: up to 60 days)",
+        "validity": "Depends on visa type",
+        "processing": "About 14 working days after the fee is received and acknowledged",
+        "howToApply": "Create an account on thaievisa.go.th (one account can file up to 10 family applications), upload the documents, then pay in cash at the Embassy Visa Gate (09:30-13:00 and 14:00-15:30 on working days). The approved e-Visa is emailed to you and must be printed."
+      },
+      {
+        "id": "thailand-evisa-country-of-residence",
+        "name": "Thai e-Visa through the Thai mission where you live (Pakistanis resident abroad)",
+        "kind": "eVisa",
+        "summary": "Pakistanis living in the Gulf, UK, US or EU apply through the same Thai e-Visa site, but to the Royal Thai Embassy or Consulate covering their country of residence.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "You must be physically in that country while applying, and upload proof of residence (for example a residence permit or Emirates ID)",
+          "Fees, payment method and checklists are set by that mission and differ from Islamabad's"
+        ],
+        "fee": null,
+        "feeNote": "Set by the Thai mission in the country of residence and paid in local currency.",
+        "stay": "Same as the visa type issued",
+        "validity": "Same as the visa type issued",
+        "processing": "Set by the receiving mission",
+        "howToApply": "Apply on thaievisa.go.th and choose the Thai Embassy or Consulate for your country of residence. Follow that mission's own checklist.",
+        "documents": [
+          {
+            "name": "Residence permit",
+            "detail": "A valid residence visa or permit for the country you are applying from, as proof of location"
+          },
+          {
+            "name": "Local bank statement and employment letter",
+            "detail": "As listed on that mission's checklist"
+          }
+        ]
+      },
+      {
+        "id": "thailand-airside-transit",
+        "name": "Airside transit (no visa)",
+        "kind": "Visa-free",
+        "summary": "Passengers connecting at Suvarnabhumi or Don Mueang without leaving the international transit area do not need a Thai visa, if the layover is no more than 12 hours.",
+        "requiresAny": [],
+        "conditions": [
+          "Layover of no more than 12 hours, according to the Thai MFA and CAAT transit guidelines",
+          "You must stay in the international transit area and not clear immigration",
+          "Self-transfer between separate tickets, where you must collect bags, needs a visa",
+          "Embassy fee sheet: a layover of more than 12 hours needs a Transit Visa (TS)"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "THB"
+        },
+        "feeNote": "No visa fee for airside transit.",
+        "stay": "Airside, no more than 12 hours",
+        "howToApply": "No application. Book a through ticket with bags checked to the final destination.",
+        "documents": [
+          {
+            "name": "Through ticket",
+            "detail": "Onward flight within 12 hours on the same booking"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid passport. Upload the biodata page to the e-Visa system."
+          },
+          {
+            "name": "Passport copies",
+            "detail": "Two copies of the passport page showing the holder's details, plus copies of pages with previous visas."
+          },
+          {
+            "name": "CNIC copies",
+            "detail": "Two copies of the applicant's CNIC."
+          },
+          {
+            "name": "Proof of current location in Pakistan",
+            "detail": "Upload proof that you are in Pakistan, such as a rental agreement, utility bill or Pakistan immigration stamps. Applications without it are rejected."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online e-Visa application",
+            "detail": "Filled in on thaievisa.go.th and filed with the Royal Thai Embassy Islamabad or the Consulate-General Karachi."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent passport-size photo taken within the last 6 months, uploaded as JPG or JPEG of up to 3 MB. The Embassy gives no mm size; 35 x 45 mm is the usual Thai format."
+          },
+          {
+            "name": "Personal cover letter",
+            "detail": "Giving your name, passport number, purpose of visit, travel dates and other key information."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Original bank statement",
+            "detail": "Covering at least 1 year, with a certified covering letter from the bank. For a Tourist multiple-entry visa, the balance must be above PKR 650,000 for 6 consecutive months."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employer or own-business letter",
+            "detail": "On letterhead, stating your position, a no-objection to travel and your approved leave dates."
+          },
+          {
+            "name": "Organisation registration papers",
+            "detail": "Registration documents of the employer or your own business. Not needed for government or international organisations."
+          },
+          {
+            "name": "Documents showing you will return",
+            "detail": "The Embassy asks for 'documents showing the trustworthiness of the applicant', such as property papers, a tax return or family ties."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Air ticket",
+            "detail": "A confirmed, non-refundable air ticket, as stated on the Embassy checklist."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Hotel booking or other proof of where you will stay. It must be genuine."
+          },
+          {
+            "name": "Thailand Digital Arrival Card (TDAC)",
+            "detail": "Completed online before arrival."
+          },
+          {
+            "name": "Printed e-Visa",
+            "detail": "Print the approved e-Visa and show it at check-in and to Thai immigration. The Embassy says mobile or electronic copies are not accepted."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Birth certificate and parental consent",
+            "detail": "The Islamabad checklist does not cover children. Other Thai embassies ask for the child's birth certificate and a consent letter signed by both parents when a minor travels without them. Use a NADRA birth certificate or FRC and the parents' CNICs. This is not confirmed for Islamabad."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Other supporting documents",
+            "detail": "The Embassy may ask for any other relevant document. Fees are not refunded if you withdraw or are refused."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Tourist Visa (TR) - Multiple Entry": [
+        {
+          "name": "PKR 650,000 balance",
+          "detail": "The bank account must hold more than PKR 650,000 for 6 consecutive months."
+        }
+      ],
+      "Non-Immigrant Visa B (Business visit) - Single Entry": [
+        {
+          "name": "Invitation letter from the Thai company",
+          "detail": "Giving the company name, your name and passport number, the purpose and the meeting dates."
+        },
+        {
+          "name": "Certified ID or passport copy of the inviter",
+          "detail": "From the person signing the invitation."
+        },
+        {
+          "name": "DBD registration confirmation",
+          "detail": "Thai company's registration certificate from the Department of Business Development, issued within the last 1 year."
+        },
+        {
+          "name": "Thai company registration papers",
+          "detail": "Company registration documents."
+        },
+        {
+          "name": "Thai company financial statement",
+          "detail": "Copy of the company's financial balance for the most recent year."
+        }
+      ],
+      "Transit Visa (TS)": [
+        {
+          "name": "Visa for destination country",
+          "detail": "Copy of the visa for your onward destination."
+        },
+        {
+          "name": "Ticket showing all destinations",
+          "detail": "Confirmed, non-refundable ticket covering the full route."
+        },
+        {
+          "name": "Accommodation",
+          "detail": "Only if you are staying in Thailand."
+        }
+      ]
+    }
   },
   {
     "slug": "singapore",
@@ -5668,9 +13331,192 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
       "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements/apply-for-an-entry-visa",
       "https://karachi.mfa.gov.sg/",
-      "https://www.mfa.gov.sg/countries-regions/p/pakistan/travel-page"
+      "https://www.mfa.gov.sg/countries-regions/p/pakistan/travel-page",
+      "https://ica.gov.sg/docs/default-source/ica/forms/formv39a.pdf",
+      "https://www.ica.gov.sg/docs/default-source/ica/forms/form14a.pdf",
+      "https://ask.gov.sg/ica/questions/clos83fvx01lz5k0wkrclrdwg",
+      "https://ask.gov.sg/ica/questions/clos83fvy01mj5k0wbi82dvm7",
+      "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/transiting-through-singapore",
+      "https://ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility",
+      "https://abudhabi.mfa.gov.sg/consular-services/"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "singapore-entry-visa-local-contact",
+        "name": "Singapore Entry Visa via local contact or authorised agent",
+        "kind": "eVisa",
+        "summary": "Pakistani passport holders need an entry visa. It is filed online with ICA, either by a local contact in Singapore or by an authorised visa agent or strategic partner, and is issued as an e-Visa.",
+        "requiresAny": [],
+        "conditions": [
+          "Apply no more than 30 days before arrival",
+          "ICA does not accept visa applications at immigration counters",
+          "Local contact: a Singapore citizen or PR aged 21 or over with Singpass, or, for business visits, a Singapore-registered company",
+          "Without a local contact, an LOI from your embassy may be accepted"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "S$30 ICA fee (see the visa types). Agent or partner service fees are extra.",
+        "stay": "Decided at the checkpoint and shown on the e-Pass",
+        "validity": "As stated on the e-Visa",
+        "processing": "About 3 working days, excluding the day of submission",
+        "howToApply": "Your Singapore contact submits Form 14A and Form V39A through ICA's online system, or a travel agency in Pakistan lodges it through its Singapore-based ICA strategic partner. Print the e-Visa and carry it."
+      },
+      {
+        "id": "singapore-authorised-agent-gcc",
+        "name": "Through a Singapore mission's authorised visa agent (Gulf residents)",
+        "kind": "eVisa",
+        "summary": "Pakistanis living in the Gulf can lodge the same entry visa through the authorised visa agent appointed by the Singapore mission in their country of residence.",
+        "requiresAny": [
+          "GCC_RESIDENCE"
+        ],
+        "conditions": [
+          "Only where the local Singapore mission has appointed an agent. For example, the Embassy in Abu Dhabi names Omeir Travel Agency and endorses no other agency",
+          "The mission itself does not accept visa applications",
+          "The same ICA documents and S$30 fee apply"
+        ],
+        "fee": null,
+        "feeNote": "S$30 ICA fee plus the agent's service charge.",
+        "stay": "Decided at the checkpoint",
+        "validity": "As stated on the e-Visa",
+        "processing": "About 3 working days at ICA, plus agent handling time",
+        "howToApply": "Submit the documents to the authorised agent named on the Singapore mission's website for your country.",
+        "documents": [
+          {
+            "name": "Residence visa or permit",
+            "detail": "Valid residence permit for the Gulf country, such as a UAE residence visa or Emirates ID"
+          }
+        ]
+      },
+      {
+        "id": "singapore-airside-transit",
+        "name": "Airside transit at Changi (no visa)",
+        "kind": "Visa-free",
+        "summary": "If you connect at Changi without clearing Singapore immigration, you do not need a Singapore visa.",
+        "requiresAny": [],
+        "conditions": [
+          "You must stay in the transit area and not clear arrival immigration",
+          "ICA says most passengers arriving on, or connecting to, a low-cost carrier must clear immigration, so they need a visa",
+          "Pakistani nationals are not eligible for the 96-hour Visa-Free Transit Facility, so you cannot leave the airport without a visa"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "SGD"
+        },
+        "feeNote": "No fee.",
+        "stay": "Airside only",
+        "howToApply": "No application. Check with your airline that you can stay in the transit area for your connection.",
+        "documents": [
+          {
+            "name": "Through ticket",
+            "detail": "Confirmed onward flight"
+          },
+          {
+            "name": "Visa for destination",
+            "detail": "If your destination requires one"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 6 months from the date of entry."
+          },
+          {
+            "name": "Passport biodata page copy",
+            "detail": "Photocopy or scan of the biodata page."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Form 14A",
+            "detail": "Application for Entry Visa, filled in fully and signed by the applicant. ICA decides the application on the information in this form."
+          },
+          {
+            "name": "Photo",
+            "detail": "One recent colour passport-size photo taken within the last 3 months, on a white background with a matt or semi-matt finish. For online submission: JPEG, no more than 60 KB, 400 x 514 pixels."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Form V39A (Letter of Introduction)",
+            "detail": "Filled in by the local contact: a Singapore citizen or PR aged 21 or over with Singpass, or a Singapore-registered company. A company's own letter of support can replace V39A if it has the same details."
+          },
+          {
+            "name": "Embassy LOI (no local contact)",
+            "detail": "If you cannot get an LOI from a local contact, ICA may accept a Letter of Introduction from your embassy."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "ICA may ask for it case by case. ICA sets no fixed period or minimum. Agencies usually ask for 6 months with a bank letter (not an official requirement)."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Employment letter / business proof",
+            "detail": "May be requested case by case. Not on the core ICA list for Pakistan."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return ticket and hotel booking",
+            "detail": "Not on the core ICA list, but they may be requested and are usually checked at the checkpoint."
+          },
+          {
+            "name": "SG Arrival Card",
+            "detail": "Submit online within 3 days before arrival. Use a valid email address, because the e-Pass is sent there."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Translations",
+            "detail": "Official English translations of any document not in English. Originals and copies may be requested."
+          },
+          {
+            "name": "Additional documents",
+            "detail": "ICA may ask for more documents case by case. A visa does not guarantee entry."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "Singapore Entry Visa (Business Visit)": [
+        {
+          "name": "Local contact must be a company",
+          "detail": "For business visits, the local contact must act for a Singapore-registered business and fill in the company section of V39A: UEN, signatory's name and NRIC. A company letter of support with the same details is also accepted."
+        }
+      ],
+      "Singapore Entry Visa (Social / Tourist Visit)": [
+        {
+          "name": "Individual local contact",
+          "detail": "A Singapore citizen or PR relative or friend, aged 21 or over with Singpass, fills in the individual section of V39A."
+        }
+      ]
+    }
   },
   {
     "slug": "indonesia",
@@ -5752,9 +13598,153 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/C2?lang=en-US",
       "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/D2?lang=en-US",
       "https://evisa.imigrasi.go.id/web/visa-selection",
-      "https://e-visa-indonesia.com/blog/indonesia-visa-for-pakistani-citizens/"
+      "https://e-visa-indonesia.com/blog/indonesia-visa-for-pakistani-citizens/",
+      "https://evisa.imigrasi.go.id/",
+      "https://www.bal.com/bal-news/pakistan-removed-from-extra-scrutiny-list-for-visa-processing",
+      "https://dawn.com/news/1352609/pakistan-removed-from-indonesia-calling-visa-list"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "indonesia-evisa",
+        "name": "Indonesian e-Visa (evisa.imigrasi.go.id)",
+        "kind": "eVisa",
+        "summary": "Pakistani citizens need a visa before travel. The C1 tourist visa and C2 business visa can be applied for online without a sponsor. Multiple-entry D1 and D2 visas need an Indonesian sponsor.",
+        "requiresAny": [],
+        "conditions": [
+          "Pakistan is not eligible for visa-free entry or visa on arrival (secondary sources; the official country lists could not be loaded)",
+          "C1 and C2 need no sponsor; D1 and D2 need an Indonesian sponsor",
+          "Visa validity is not the same as length of stay. A C1 or C2 must be used within 90 days of issue"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Government PNBP fees are listed under each visa type, paid with the billing code from the system at designated Indonesian banks or channels.",
+        "stay": "Up to 60 days per arrival, extendable in Indonesia up to 180 days in total",
+        "validity": "C-type: 90 days from issue. D-type: 1, 2 or 5 years",
+        "processing": "5 working days after payment is received",
+        "howToApply": "Create an account on evisa.imigrasi.go.id, upload the documents, pay with the billing code, and download the e-Visa. Use only the official portal; look-alike sites charge extra."
+      },
+      {
+        "id": "indonesia-embassy-visa",
+        "name": "Visa at an Indonesian embassy or consulate",
+        "kind": "Embassy visa",
+        "summary": "C1 and C2 visas can also be lodged in person at an Indonesian mission (Islamabad, Karachi, or the mission in your Gulf, UK, US or EU country of residence). The officer scans your documents into the same system.",
+        "requiresAny": [],
+        "conditions": [
+          "Applies to the C1 and C2 single-entry visas; D1 and D2 are processed only through the Directorate General of Immigration with a sponsor",
+          "Same documents and fees as online"
+        ],
+        "fee": null,
+        "feeNote": "Same PNBP fees as the e-Visa.",
+        "stay": "Up to 60 days, extendable",
+        "validity": "90 days from issue",
+        "processing": "5 working days after payment",
+        "howToApply": "Contact the Indonesian Embassy in Islamabad, the Consulate-General in Karachi, or the Indonesian mission where you live, and submit the documents in person."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 6 months. Upload a scan of the biodata page. Non-national travel documents need 12 months' validity plus a re-entry permit."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online application",
+            "detail": "Filled in on evisa.imigrasi.go.id. Electronic files must follow the portal's file-format rules."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent colour photograph uploaded as a digital file. The portal gives the format; the official page does not state a size in mm."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Bank statement",
+            "detail": "For the last 3 months, in your own name or your sponsor's, showing at least USD 2,000 or the equivalent in another currency."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Return or onward ticket",
+            "detail": "Not on the official C1 list for passport holders, but it may be checked at the border. It is mandatory for holders of non-national travel documents."
+          },
+          {
+            "name": "Hotel booking / itinerary",
+            "detail": "Recommended for C1. A travel itinerary is required for D1 and D2."
+          },
+          {
+            "name": "All Indonesia arrival declaration",
+            "detail": "Filled in online before arrival."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Activities not allowed",
+            "detail": "You may not sell goods or services, or receive salary or payment from anyone in Indonesia. C1 holders may not appear as speakers at events."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "D1 Tourism Visitor Visa (Multiple Entry)": [
+        {
+          "name": "Sponsor",
+          "detail": "An Indonesian sponsor (company, institution or Indonesian family member) must file the application from their evisa.imigrasi.go.id account."
+        },
+        {
+          "name": "Sponsor letter",
+          "detail": "A letter from a government agency or private institution explaining its connection with you, or a letter from your Indonesian spouse or parent explaining the family tie and your planned activities, with their family card (Kartu Keluarga) or an equivalent document."
+        },
+        {
+          "name": "Curriculum vitae",
+          "detail": "Your CV."
+        },
+        {
+          "name": "Travel itinerary",
+          "detail": "Planned itinerary for your visits."
+        }
+      ],
+      "C2 Business Visitor Visa (Single Entry)": [
+        {
+          "name": "Business invitation / letter",
+          "detail": "A statement, invitation or letter from an Indonesian government agency or private company explaining its association with you."
+        }
+      ],
+      "D2 Business Visitor Visa (Multiple Entry)": [
+        {
+          "name": "Sponsor",
+          "detail": "An Indonesian sponsor must file the application."
+        },
+        {
+          "name": "Sponsor letter",
+          "detail": "A letter from the government agency or private company explaining its connection with you, or a family letter with the family card."
+        },
+        {
+          "name": "Curriculum vitae",
+          "detail": "Your CV."
+        },
+        {
+          "name": "Travel itinerary",
+          "detail": "Planned itinerary."
+        }
+      ]
+    }
   },
   {
     "slug": "vietnam",
@@ -5810,9 +13800,180 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm",
       "https://en.baochinhphu.vn/renewed-fees-on-entry-exit-transit-residence-in-viet-nam-111260401112530125.htm",
       "https://thuvienphapluat.vn/van-ban/EN/Thue-Phi-Le-Phi/Circular-28-2026-TT-BTC-fee-amounts-collection-in-the-field-of-exit-entry-transit-and-residence-in-Vietnam/701240/tieng-anh.aspx",
-      "https://www.vietnamtourism.com/en/visa/pakistan"
+      "https://www.vietnamtourism.com/en/visa/pakistan",
+      "https://en.vietnamplus.vn/visa-exemption-means-international-tourists-can-visit-phu-quoc-for-up-to-30-days-post250328.vnp",
+      "https://www.vietnamairlines.com/gb/en/plan-book/travel/travel-guide/phu-quoc-vietnam-visa",
+      "https://www.vietnamtourism.com/en/visa/photo"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "vietnam-evisa",
+        "name": "Vietnam e-Visa",
+        "kind": "eVisa",
+        "summary": "Since 15 August 2023, citizens of every country, including Pakistan, can apply online for a Vietnam e-Visa of up to 90 days, single or multiple entry.",
+        "requiresAny": [],
+        "conditions": [
+          "Enter and leave only through the border gates named on the e-Visa portal",
+          "Apply only on the official evisa.gov.vn site"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "USD 25 single entry or USD 50 multiple entry (see the visa types), paid online by card. Not refundable.",
+        "stay": "Up to 90 days, within the e-Visa validity",
+        "validity": "Up to 90 days",
+        "processing": "About 3 working days",
+        "howToApply": "Fill in the form on evisa.gov.vn, upload your portrait and passport scan, give your entry and exit gates and address in Vietnam, and pay by card. Download and print the e-Visa using your registration code."
+      },
+      {
+        "id": "vietnam-phu-quoc-visa-free",
+        "name": "Phu Quoc island visa exemption (30 days)",
+        "kind": "Visa-free",
+        "summary": "Foreigners who go to Phu Quoc island and stay only there can visit without a visa for up to 30 days. Official Vietnamese state media say this covers all foreigners, so it includes Pakistanis.",
+        "requiresAny": [],
+        "conditions": [
+          "Arrive through a Phu Quoc international gate (Phu Quoc International Airport, Duong Dong Port or Ha Tien), or transit through another Vietnamese international gate staying in its transit area",
+          "Stay only on Phu Quoc, for no more than 30 days. Going to mainland Vietnam needs an e-Visa",
+          "Return or onward ticket leaving within 30 days. Passport valid for at least 6 months (commonly cited)",
+          "Not extendable. Entry is at the border officer's discretion"
+        ],
+        "fee": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "feeNote": "No visa fee.",
+        "stay": "Up to 30 days, Phu Quoc only",
+        "howToApply": "No application. Book a direct international flight to Phu Quoc, or a connection that stays airside, with a return ticket.",
+        "documents": [
+          {
+            "name": "Return or onward ticket",
+            "detail": "Leaving Phu Quoc within 30 days"
+          },
+          {
+            "name": "Hotel booking on Phu Quoc",
+            "detail": "Recommended"
+          }
+        ]
+      },
+      {
+        "id": "vietnam-sponsored-visa",
+        "name": "Sponsor-approved visa (embassy or on arrival)",
+        "kind": "On arrival",
+        "summary": "A Vietnamese company or organisation can ask the Immigration Department to approve your visa. You then collect the visa at a Vietnamese embassy or, where approved, at an international airport on arrival.",
+        "requiresAny": [],
+        "conditions": [
+          "Needs a sponsoring agency, organisation or company in Vietnam, which files the request with the Immigration Department",
+          "Visa on arrival is only possible with this pre-approval. There is no general visa on arrival for Pakistanis",
+          "Mainly used for business visits and invited delegations"
+        ],
+        "fee": null,
+        "feeNote": "Visa stamping fees follow Circular 28/2026/TT-BTC. The sponsor or agent may charge for the approval letter. The exact fee for this route was not confirmed.",
+        "stay": "As approved",
+        "validity": "As approved",
+        "processing": "Depends on the sponsor's request to the Immigration Department",
+        "howToApply": "Your Vietnamese host company applies to the Immigration Department. You receive an approval letter and present it with your passport and photo at the embassy or the airport visa counter.",
+        "documents": [
+          {
+            "name": "Immigration Department approval letter",
+            "detail": "Obtained by your Vietnamese sponsor"
+          },
+          {
+            "name": "Entry and exit form and photo",
+            "detail": "Filled in at the embassy or the airport counter"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 30 days beyond the e-Visa's end date (6 months recommended), with blank pages."
+          },
+          {
+            "name": "Passport biodata page scan",
+            "detail": "Full, uncropped scan with the machine-readable lines readable. Upload it as an image file."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online e-Visa form",
+            "detail": "Filled in on evisa.gov.vn: intended entry and exit dates, the exact entry and exit border gates or airports, purpose, and your address in Vietnam."
+          },
+          {
+            "name": "Portrait photo",
+            "detail": "4 x 6 cm, straight-on face, plain white background, no glasses. Must be a different file from the passport scan. These specs come from the portal and secondary guides."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Means of payment",
+            "detail": "International Visa or Mastercard to pay the e-Visa fee online."
+          },
+          {
+            "name": "Proof of funds",
+            "detail": "Not uploaded with the e-Visa, but immigration may ask for it on arrival. Carry a recent bank statement (advisory)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Temporary address in Vietnam",
+            "detail": "Hotel name and address, entered in the form."
+          },
+          {
+            "name": "Return ticket and hotel booking",
+            "detail": "Not part of the e-Visa upload, but carry them for the border check (advisory)."
+          },
+          {
+            "name": "Printed e-Visa",
+            "detail": "Print the e-Visa and carry it with your passport."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Separate e-Visa per child",
+            "detail": "Each child needs their own e-Visa application. Children under 14 must travel with a parent or guardian."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Purpose limits",
+            "detail": "The e-Visa is for tourism and short business visits; it cannot be used for work or study."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "E-Visa Single Entry": [
+        {
+          "name": "Business invitation (if a business visit)",
+          "detail": "If your purpose is meetings or a trade fair, enter the Vietnamese host company's details. An invitation letter is advisable to carry."
+        }
+      ],
+      "E-Visa Multiple Entry": [
+        {
+          "name": "Dates and gates for the whole period",
+          "detail": "List the full validity period. You must use the gates entered for entry and exit."
+        }
+      ]
+    }
   },
   {
     "slug": "cambodia",
@@ -5866,9 +14027,104 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://kpmg.com/kh/en/home/insights/2025/01/technical-update.html",
       "https://mekongtourism.org/cambodia-reducing-e-visa-fees-to-boost-tourism-in-2025/",
       "https://www.intrepidtravel.com/au/cambodia/do-you-need-a-visa-for-cambodia",
-      "https://en.wikipedia.org/wiki/Visa_policy_of_Cambodia"
+      "https://en.wikipedia.org/wiki/Visa_policy_of_Cambodia",
+      "https://arrival.gov.kh/",
+      "https://www.visatraveler.com/visa/cambodia/evisa/",
+      "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements",
+      "https://www.lonelyplanet.com/articles/visa-requirements-for-cambodia",
+      "https://www.trips.pk/visa/cambodia"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "cambodia-evisa",
+        "name": "Cambodia e-Visa",
+        "kind": "eVisa",
+        "summary": "Pakistani travellers should get the Cambodia e-Visa online before travel. Cambodia has no embassy in Pakistan, and visa on arrival for Pakistanis is not reliably confirmed.",
+        "requiresAny": [],
+        "conditions": [
+          "Enter only through ports that accept the e-Visa (the main international airports and listed land borders)",
+          "Apply only on evisa.gov.kh; look-alike sites charge much more"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "See the visa types (USD 30 tourist, USD 35 business, from 1 January 2025).",
+        "stay": "Up to 30 days",
+        "validity": "3 months from issue",
+        "processing": "About 3 working days",
+        "howToApply": "Apply and pay by card on evisa.gov.kh, which can also be reached through the Cambodia e-Arrival system at arrival.gov.kh. The e-Visa is emailed as a PDF. Print it and carry it."
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Valid for at least 6 months from the date of entry, with a blank page."
+          },
+          {
+            "name": "Passport biodata page scan",
+            "detail": "Clear scan of the biodata page, JPG, JPEG or PNG, under 2 MB (secondary sources)."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online e-Visa form",
+            "detail": "Filled in on evisa.gov.kh, with your planned arrival date and port of entry."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent passport-style colour photo as a digital JPEG or PNG file, plain background, face straight on (secondary sources). The official spec could not be confirmed."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Card payment",
+            "detail": "Credit or debit card to pay the fee online."
+          },
+          {
+            "name": "Bank statement",
+            "detail": "Not uploaded, but agents advise carrying a recent statement for the border (advisory)."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Hotel address in Cambodia",
+            "detail": "Entered in the form."
+          },
+          {
+            "name": "Return or onward ticket",
+            "detail": "Carry it for the border (advisory)."
+          },
+          {
+            "name": "Cambodia e-Arrival",
+            "detail": "Fill in the e-Arrival form on arrival.gov.kh before arrival (required for air arrivals)."
+          },
+          {
+            "name": "Printed e-Visa",
+            "detail": "Print the e-Visa PDF and carry it with your passport."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "e-Visa E (Ordinary / Business)": [
+        {
+          "name": "Business purpose details",
+          "detail": "Name and address of the Cambodian company you are visiting. An invitation letter is advisable to carry. This is not confirmed as an upload requirement."
+        }
+      ]
+    }
   },
   {
     "slug": "philippines",
@@ -5933,9 +14189,191 @@ export const VISA_RESEARCH: VisaResearch[] = [
       "https://en.dailypakistan.com.pk/01-Dec-2026/another-country-launches-e-visa-system-in-pakistan",
       "https://www.fm.gov.om/en/60034/",
       "https://www.apricottours.pk/philippines-visit-visa-from-pakistan/",
-      "https://philembassy.org.nz/consular/schedule-of-fees"
+      "https://philembassy.org.nz/consular/schedule-of-fees",
+      "https://evisa.gov.ph/page/policy",
+      "https://evisa.gov.ph/frequently-ask-questions"
     ],
-    "checkedOn": "Dec 2026"
+    "checkedOn": "Dec 2026",
+    "routes": [
+      {
+        "id": "philippines-evisa-pakistan",
+        "name": "Philippine e-Visa 9(a) through the Embassy in Islamabad",
+        "kind": "eVisa",
+        "summary": "Pakistan is not on the Philippine visa-free list, so Pakistanis need a 9(a) temporary visitor visa. Since 1 December 2026, residents of Pakistan apply for it online on evisa.gov.ph, processed by the Philippine Embassy in Islamabad.",
+        "requiresAny": [],
+        "conditions": [
+          "Only for temporary visits (tourism, family visits, business). Study or work needs a regular visa sticker from the Embassy",
+          "Passport valid for 6 months beyond your departure from the Philippines. Only machine-readable or e-passports are accepted",
+          "Pay within 48 hours, or the application must be lodged again",
+          "The e-Visa cannot be converted to another visa or extended"
+        ],
+        "fee": null,
+        "main": true,
+        "feeNote": "Fees are not officially published for Islamabad (see the visa types). Pay by direct bank transfer, or at the Embassy where applicable. Not refundable.",
+        "stay": "Up to 59 days as authorised (not extendable)",
+        "validity": "Depends on visa type",
+        "processing": "7-12 working days for single entry and 15-21 working days for multiple entry (official e-Visa FAQ)",
+        "howToApply": "Register on evisa.gov.ph, fill in the form, upload the documents and pay. Submit originals or attend an interview only if the Embassy asks. The e-Visa is emailed and can be shown on a phone or printed."
+      },
+      {
+        "id": "philippines-evisa-country-of-residence",
+        "name": "Philippine visa from the Philippine post where you legally reside",
+        "kind": "eVisa",
+        "summary": "Pakistanis living in the Gulf, UK, US or EU can apply for the 9(a) visa to the Philippine Embassy or Consulate covering their country of legal residence, online where that post uses the e-Visa system.",
+        "requiresAny": [
+          "GCC_RESIDENCE",
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
+        ],
+        "conditions": [
+          "Valid residence permit for the country of the Philippine post",
+          "The post's own fees and checklist apply. Some posts still issue sticker visas"
+        ],
+        "fee": null,
+        "feeNote": "Set by the receiving Philippine post.",
+        "stay": "Up to 59 days as authorised",
+        "validity": "As issued",
+        "processing": "Set by the receiving post",
+        "howToApply": "Apply on evisa.gov.ph and choose the Philippine post for your country of residence, or follow that post's visa instructions.",
+        "documents": [
+          {
+            "name": "Residence permit",
+            "detail": "Valid residence visa or permit for the country you apply from"
+          }
+        ]
+      }
+    ],
+    "docGroups": [
+      {
+        "group": "Passport & identity",
+        "items": [
+          {
+            "name": "Passport",
+            "detail": "Machine-readable or e-passport, valid for at least 6 months beyond your departure from the Philippines. Upload the biodata page."
+          },
+          {
+            "name": "CNIC copy",
+            "detail": "Copy of your CNIC. Agencies ask for it; it is not on the DFA minimum list."
+          }
+        ]
+      },
+      {
+        "group": "Application form & photo",
+        "items": [
+          {
+            "name": "Online visa application",
+            "detail": "Filled in on evisa.gov.ph. Family members (spouse, minor children, parents, siblings) may file for you only if you cannot file yourself, with proof of the relationship."
+          },
+          {
+            "name": "Photo",
+            "detail": "Recent passport-size photo uploaded to the portal. DFA does not publish a Pakistan-specific size; agencies say white background."
+          }
+        ]
+      },
+      {
+        "group": "Financial proof",
+        "items": [
+          {
+            "name": "Proof of financial capacity (any one)",
+            "detail": "Bank statement for the latest 6 months, or tax payments; or an employment certificate with salary; or proof of business income; or a sponsor's guarantee letter with the sponsor's proof of funds. Agencies advise a statement signed and stamped by the bank."
+          }
+        ]
+      },
+      {
+        "group": "Employment / business",
+        "items": [
+          {
+            "name": "Ties to Pakistan (any one)",
+            "detail": "Employment certificate, or property documents, showing you will return."
+          },
+          {
+            "name": "Proof of bona fide status",
+            "detail": "Documents proving you are a genuine tourist or businessperson."
+          }
+        ]
+      },
+      {
+        "group": "Travel plans",
+        "items": [
+          {
+            "name": "Flight reservation",
+            "detail": "Tickets or a flight reservation for entry and exit (return or onward journey)."
+          },
+          {
+            "name": "Itinerary",
+            "detail": "Day-by-day travel plan."
+          },
+          {
+            "name": "Accommodation",
+            "detail": "Hotel booking or proof of lodging, such as a host's invitation and address."
+          },
+          {
+            "name": "eTravel registration",
+            "detail": "Register on etravel.gov.ph after the e-Visa is issued and within 72 hours before arrival."
+          }
+        ]
+      },
+      {
+        "group": "Sponsor / host (if visiting someone)",
+        "items": [
+          {
+            "name": "Sponsor guarantee letter",
+            "detail": "If a relative or friend in the Philippines is paying for or hosting you: a letter of guarantee with the sponsor's proof of financial capacity and proof of lodging."
+          }
+        ]
+      },
+      {
+        "group": "Minors (under 18)",
+        "items": [
+          {
+            "name": "Parental permission letter",
+            "detail": "Required for a minor not travelling with a parent or guardian: a letter of permission from the parent or guardian."
+          },
+          {
+            "name": "Separate visa per child",
+            "detail": "Each child needs their own visa. Agencies also ask for the NADRA FRC or birth certificate (not on the DFA list)."
+          }
+        ]
+      },
+      {
+        "group": "Other",
+        "items": [
+          {
+            "name": "Originals or interview on request",
+            "detail": "The visa officer may ask for original documents or an interview at the Embassy in Islamabad, and may ask for any extra documents."
+          },
+          {
+            "name": "Police character certificate",
+            "detail": "Often requested by agencies. Not on the DFA minimum list."
+          }
+        ]
+      }
+    ],
+    "typeExtras": {
+      "9(a) Temporary Visitor e-Visa - Single Entry": [
+        {
+          "name": "Business visit (9(a-1)) – business owners",
+          "detail": "Invitation from a Philippine government or private entity, or endorsement from a recognised chamber of commerce; proof of business operations or income; business permit, licence or registration; 6-month bank statement or tax payments; hotel booking."
+        },
+        {
+          "name": "Business visit (9(a-1)) – employees",
+          "detail": "Certificate of employment at managerial level or above; endorsement letter from your company; employment certificate with salary, or a guarantee letter from the company or sponsor; hotel booking."
+        }
+      ],
+      "9(a) Temporary Visitor Visa - Multiple Entry (6 months)": [
+        {
+          "name": "Reason for repeat visits",
+          "detail": "Documents supporting several visits, such as an ongoing business relationship or family ties. Processing is 15-21 working days."
+        }
+      ],
+      "9(a) Temporary Visitor Visa - Multiple Entry (1 year)": [
+        {
+          "name": "Reason for repeat visits",
+          "detail": "Documents supporting frequent visits. Processing is 15-21 working days."
+        }
+      ]
+    }
   },
   {
     "slug": "uk",
@@ -6109,7 +14547,8 @@ export const VISA_RESEARCH: VisaResearch[] = [
           "AUSTRALIA_VISA",
           "NZ_VISA",
           "IRELAND_VISA",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "A valid visa for Australia, Canada, New Zealand or the USA counts. You do not have to be travelling to that country.",
@@ -6177,7 +14616,8 @@ export const VISA_RESEARCH: VisaResearch[] = [
           "AUSTRALIA_VISA",
           "NZ_VISA",
           "IRELAND_VISA",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "You must arrive and leave by air, with a confirmed flight leaving the UK before 23:59 on the day after you arrive.",
@@ -6482,7 +14922,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
         "summary": "Pakistanis who live legally in another country, such as a GCC state, the UK or an EU country, can apply for the same B1/B2 visa at the US embassy or consulate there instead of in Pakistan.",
         "requiresAny": [
           "GCC_RESIDENCE",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "You must be a resident of that country. US rules from September 2025 say visa applicants should apply in their country of nationality or residence.",
@@ -7164,7 +15606,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
         "kind": "Visa-free",
         "summary": "Permanent residents of the US, Canada, the UK, Japan, a Schengen country, or a Pacific Alliance member (Chile, Colombia or Peru) can visit Mexico without a visa for up to 180 days.",
         "requiresAny": [
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "It must be permanent residence. Mexican consulates state that temporary residence cards do not qualify.",
@@ -7192,7 +15636,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
         "summary": "Pakistanis living legally abroad, for example in the GCC, can apply for the same visitor visa at the Mexican embassy or consulate in that country instead of Tehran.",
         "requiresAny": [
           "GCC_RESIDENCE",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "You must show proof of legal stay in the country where you apply.",
@@ -7403,7 +15849,9 @@ export const VISA_RESEARCH: VisaResearch[] = [
         "summary": "Pakistanis living legally abroad, for example in the GCC, may apply for the VIVIS at the Brazilian embassy or consulate covering where they live.",
         "requiresAny": [
           "GCC_RESIDENCE",
-          "US_UK_EU_RESIDENCE"
+          "US_RESIDENCE",
+          "UK_RESIDENCE",
+          "EU_RESIDENCE"
         ],
         "conditions": [
           "Unconfirmed: each post sets its own rules. For a business visa, the Embassy of Brazil in Abu Dhabi asks for a UAE residence visa issued at least one year earlier; whether the same applies to the VIVIS could not be confirmed.",

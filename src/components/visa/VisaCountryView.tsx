@@ -222,16 +222,6 @@ export default function VisaCountryView({ country: c, related, rates }: Props) {
                         </div>
                         <div className="f-serif text-[21px] leading-snug" style={{ color: "var(--ink)" }}>{r.name}</div>
                         <p className="text-[14px] leading-relaxed mt-1 mb-0" style={{ color: "var(--ink-2)" }}>{r.summary}</p>
-                        {r.conditions.length > 0 && (
-                          <ul className="list-none p-0 mt-3 mb-0 space-y-1">
-                            {r.conditions.map((x) => (
-                              <li key={x} className="text-[13px] leading-snug flex gap-2" style={{ color: "var(--ink-2)" }}>
-                                <span className="f-mono" style={{ color: "var(--ink-3)" }}>—</span>
-                                {x}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
                         {!r.main && (
                           <div className="f-mono flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] mt-3" style={{ color: "var(--ink-2)" }}>
                             <span>Fee: {r.kind === "Visa-free" ? "none" : feeText(r.fee)}</span>
@@ -245,6 +235,21 @@ export default function VisaCountryView({ country: c, related, rates }: Props) {
                           </p>
                         )}
                       </button>
+                      {r.conditions.length > 0 && (
+                        <details key={`${r.id}-${on}`} open={on} className="px-5 pb-4 -mt-2 group">
+                          <summary className="f-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer list-none inline-flex items-center gap-2" style={{ color: "var(--ink-3)" }}>
+                            <span className="transition-transform group-open:rotate-90">▸</span> {r.conditions.length} condition{r.conditions.length > 1 ? "s" : ""}
+                          </summary>
+                          <ul className="list-none p-0 mt-2 mb-0 space-y-1">
+                            {r.conditions.map((x) => (
+                              <li key={x} className="text-[13px] leading-snug flex gap-2" style={{ color: "var(--ink-2)" }}>
+                                <span className="f-mono" style={{ color: "var(--ink-3)" }}>—</span>
+                                {x}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
                       <span className="sm:absolute sm:top-5 sm:right-5 block px-5 pb-4 sm:p-0">
                         {r.main || r.requiresAny.length === 0 ? (
                           <Rubber tone="ink" tilt={4} className="text-[10.5px]">Open to all</Rubber>
