@@ -9,18 +9,19 @@ import { DestinationCard } from "@/components/visa/VisaDestinations";
 import { FaqList, Flag, KindBadge, VisaJetMark } from "@/components/visa/VisaParts";
 import { ArrowIcon, CheckIcon, ClockIcon, ShieldIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { CONTACT } from "@/lib/data";
-import { documentsFor, KIND_INFO, NATIONALITIES, pkr, VISA_FAQ, VISA_STEPS, type VisaCountry } from "@/lib/visa";
+import { documentsFor, KIND_INFO, money, NATIONALITIES, pkr, toUsd, totalUsd, usd, VISA_FAQ, VISA_STEPS, type Rates, type VisaCountry } from "@/lib/visa";
 
 interface Props {
   country: VisaCountry;
   related: VisaCountry[];
+  rates: Rates;
 }
 
 function scrollToApply() {
   document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export default function VisaCountryView({ country: c, related }: Props) {
+export default function VisaCountryView({ country: c, related, rates }: Props) {
   // "?passport=…" from the search widget (Pakistan unless chosen otherwise)
   const [passport, setPassport] = useState("Pakistan");
   useEffect(() => {
@@ -31,9 +32,9 @@ export default function VisaCountryView({ country: c, related }: Props) {
   const [speed, setSpeed] = useState<"standard" | "urgent">("standard");
   const type = c.types.find((t) => t.name === typeName) ?? c.types[0];
 
-  const urgentAdd = speed === "urgent" ? c.urgentFee : 0;
-  const priced = type && type.govFee !== null && type.serviceFee !== null && urgentAdd !== null;
-  const unitTotal = priced ? (type.govFee as number) + (type.serviceFee as number) + (urgentAdd as number) : null;
+  const unitTotal = totalUsd(c, type, rates, speed === "urgent");
+  const govUsd = type?.fee ? toUsd(type.fee, rates) : null;
+  const sourceHosts = Array.from(new Set(c.sources.map((u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } }).filter(Boolean)));
   const docs = documentsFor(c);
   const forWho = passport === "Pakistan" ? "Pakistani passport holders" : `${passport} passport holders`;
 
@@ -81,9 +82,11 @@ export default function VisaCountryView({ country: c, related }: Props) {
             {[
               ["Type", c.kind],
               ["Processing", c.processing || "On request"],
+              ...(type?.fee ? [["Govt. fee", type.fee.amount === 0 ? "Free" : money(type.fee.amount, type.fee.currency)]] : []),
               ...(type?.stay ? [["Stay", type.stay]] : []),
               ...(type?.validity ? [["Validity", type.validity]] : []),
-            ].map(([k, v]) => (
+              ...(type?.entries ? [["Entries", type.entries]] : []),
+            ].filter(([, v]) => v.length <= 40).map(([k, v]) => (
               <div key={k} className="rounded-xl bg-white/[0.06] border border-white/10 px-4 py-2.5">
                 <div className="font-mono text-[9px] tracking-[1.5px] uppercase text-white/40">{k}</div>
                 <div className="font-heading text-[14px] font-semibold text-white">{v}</div>
@@ -103,7 +106,7 @@ export default function VisaCountryView({ country: c, related }: Props) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {c.types.map((t) => {
                   const on = t.name === typeName;
-                  const total = t.govFee !== null && t.serviceFee !== null ? t.govFee + t.serviceFee : null;
+                  const total = totalUsd(c, t, rates);
                   return (
                     <button
                       key={t.name}
@@ -118,8 +121,18 @@ export default function VisaCountryView({ country: c, related }: Props) {
                           {on && <CheckIcon size={10} color="#fff" />}
                         </span>
                       </div>
-                      <p className="text-[13px] text-slate-500 mt-1 mb-3">{t.purpose}</p>
-                      <div className="font-heading text-[14px] font-bold text-midnight">{total !== null ? pkr(total) : "Quote on WhatsApp"}</div>
+                      <p className="text-[13px] text-slate-500 mt-1 mb-2">{t.purpose}</p>
+                      {(t.validity || t.stay || t.entries) && (
+                        <p className="text-[12px] text-slate-400 mb-3 leading-snug">
+                          {[t.validity && `Valid ${t.validity}`, t.stay && `Stay ${t.stay}`, t.entries && `${t.entries} entry`].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-[12px] text-slate-500">
+                          Govt. {t.fee ? (t.fee.amount === 0 ? "free" : money(t.fee.amount, t.fee.currency)) : "fee on quote"}
+                        </span>
+                        <span className="font-heading text-[14px] font-bold text-midnight">{total !== null ? usd(total) : "On quote"}</span>
+                      </div>
                     </button>
                   );
                 })}
@@ -133,7 +146,7 @@ export default function VisaCountryView({ country: c, related }: Props) {
                 {[
                   { id: "standard" as const, name: "Standard", text: `Typical ${c.processing || "timeline"}`, extra: "Included" },
                   ...(c.urgent
-                    ? [{ id: "urgent" as const, name: "Urgent", text: "Same-day checking & filing, earliest appointment", extra: c.urgentFee !== null ? `+ ${pkr(c.urgentFee)}` : "Quoted" }]
+                    ? [{ id: "urgent" as const, name: "Urgent", text: "Same-day checking & filing, earliest appointment", extra: c.urgentFeeUsd !== null ? `+ ${usd(c.urgentFeeUsd)}` : "Quoted" }]
                     : []),
                 ].map((s) => {
                   const on = speed === s.id;
@@ -156,7 +169,8 @@ export default function VisaCountryView({ country: c, related }: Props) {
                   );
                 })}
               </div>
-              <p className="text-[12px] text-slate-400 mt-2.5">Urgent speeds up our side of the work. The embassy&apos;s own decision time stays the same.</p>
+              {c.processingNote && <p className="text-[13px] text-slate-500 mt-3 mb-0"><strong className="text-midnight">Typical timing:</strong> {c.processingNote}</p>}
+              <p className="text-[12px] text-slate-400 mt-2">Urgent speeds up our side of the work. The embassy&apos;s own decision time stays the same.</p>
             </div>
 
             {/* documents */}
@@ -185,6 +199,19 @@ export default function VisaCountryView({ country: c, related }: Props) {
               <p className="text-[12px] text-slate-400 mt-4 mb-0">
                 Requirements can change and some applicants are asked for more. We give you a personal checklist after reviewing your profile.
               </p>
+              {sourceHosts.length > 0 && (
+                <p className="text-[12px] text-slate-400 mt-2 mb-0">
+                  Fees and rules checked against official sources{c.checkedOn ? ` (${c.checkedOn})` : ""}:{" "}
+                  {c.sources.slice(0, 6).map((u, i) => (
+                    <span key={u}>
+                      {i > 0 && ", "}
+                      <a href={u} target="_blank" rel="noopener noreferrer nofollow" className="text-accent-dark underline">
+                        {(() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } })()}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
 
             {/* steps */}
@@ -210,23 +237,48 @@ export default function VisaCountryView({ country: c, related }: Props) {
                 </div>
               </div>
               <div className="p-6">
-                {[
-                  ["Embassy / government fee", type?.govFee],
-                  ["VisaJet service fee", type?.serviceFee],
-                  ...(speed === "urgent" ? [["Urgent processing", c.urgentFee] as const] : []),
-                ].map(([k, v]) => (
-                  <div key={k as string} className="flex justify-between gap-3 py-2 text-[14px]">
-                    <span className="text-slate-500">{k}</span>
-                    <span className="font-medium text-midnight">{v === null || v === undefined ? "—" : pkr(v as number)}</span>
-                  </div>
-                ))}
-                <div className="flex justify-between items-end gap-3 pt-4 mt-2 border-t border-slate-100">
-                  <span className="font-heading text-[14px] font-semibold text-midnight">Total per traveller</span>
-                  <span className="font-heading text-[22px] font-bold text-midnight leading-none">{unitTotal !== null ? pkr(unitTotal) : "On quote"}</span>
+                <div className="flex justify-between gap-3 py-2 text-[14px]">
+                  <span className="text-slate-500">Government visa fee</span>
+                  <span className="text-right">
+                    <span className="block font-medium text-midnight">
+                      {type?.fee ? (type.fee.amount === 0 ? "Free" : money(type.fee.amount, type.fee.currency)) : "On quote"}
+                    </span>
+                    {type?.fee && type.fee.currency !== "USD" && govUsd !== null && type.fee.amount > 0 && (
+                      <span className="block text-[11px] text-slate-400">≈ {usd(govUsd)}</span>
+                    )}
+                  </span>
                 </div>
-                {unitTotal === null && (
-                  <p className="text-[12px] text-slate-400 mt-2 mb-0">Apply now and we&apos;ll confirm the exact amount before anything is paid.</p>
+                <div className="flex justify-between gap-3 py-2 text-[14px]">
+                  <span className="text-slate-500">VisaJet service fee</span>
+                  <span className="font-medium text-midnight">{usd(c.serviceFeeUsd)}</span>
+                </div>
+                {speed === "urgent" && (
+                  <div className="flex justify-between gap-3 py-2 text-[14px]">
+                    <span className="text-slate-500">Urgent processing</span>
+                    <span className="font-medium text-midnight">{c.urgentFeeUsd !== null ? usd(c.urgentFeeUsd) : "On quote"}</span>
+                  </div>
                 )}
+                {type?.feeNote && (
+                  <details className="mt-1 rounded-lg bg-amber-50/70 border border-amber-100 px-3 py-2 group">
+                    <summary className="text-[12px] font-semibold text-amber-800 cursor-pointer list-none flex items-center justify-between">
+                      Fee details &amp; extra charges
+                      <span className="transition-transform group-open:rotate-180">▾</span>
+                    </summary>
+                    <p className="text-[12px] text-amber-900/80 leading-relaxed mt-2 mb-0">{type.feeNote}</p>
+                  </details>
+                )}
+                <div className="flex justify-between items-end gap-3 pt-4 mt-3 border-t border-slate-100">
+                  <span className="font-heading text-[14px] font-semibold text-midnight">Total per traveller</span>
+                  <span className="text-right">
+                    <span className="block font-heading text-[22px] font-bold text-midnight leading-none">{unitTotal !== null ? usd(unitTotal) : "On quote"}</span>
+                    {unitTotal !== null && rates.PKR && <span className="block text-[12px] text-slate-400 mt-1">≈ {pkr(unitTotal * rates.PKR)}</span>}
+                  </span>
+                </div>
+                <p className="text-[11.5px] text-slate-400 mt-2 mb-0">
+                  {unitTotal === null
+                    ? "Apply now and we'll confirm the exact amount before anything is paid."
+                    : "Converted at today's exchange rate. The government fee is charged at the official rate on the day of filing."}
+                </p>
                 <button
                   type="button"
                   onClick={scrollToApply}
@@ -273,7 +325,7 @@ export default function VisaCountryView({ country: c, related }: Props) {
             </div>
           </ScrollReveal>
           <div className="rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-[0_16px_40px_rgba(11,22,40,0.06)]">
-            <VisaApplyForm key={passport} country={c} visaType={typeName} speed={speed} passport={passport} unitTotal={unitTotal} />
+            <VisaApplyForm key={passport} country={c} visaType={typeName} speed={speed} passport={passport} unitTotal={unitTotal} pkrRate={rates.PKR ?? null} />
           </div>
         </div>
       </section>
@@ -298,7 +350,7 @@ export default function VisaCountryView({ country: c, related }: Props) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {related.map((r) => (
-                <DestinationCard key={r.slug} c={r} />
+                <DestinationCard key={r.slug} c={r} rates={rates} />
               ))}
             </div>
           </div>

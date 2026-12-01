@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { VISA_SEED } from "@/lib/visa";
+import { VISA_SEED } from "@/lib/visaCatalog";
 
 const BASE = "https://billootravels.com";
 

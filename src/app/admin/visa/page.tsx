@@ -7,8 +7,10 @@ import {
   KIND_INFO,
   REGIONS,
   VISA_SEED_DEFAULTS,
+  SERVICE_FEE_USD,
   flagUrl,
-  pkr,
+  money as fmtMoney,
+  usd,
   type VisaCountry,
   type VisaKind,
   type VisaType,
@@ -210,7 +212,7 @@ function Applications() {
                 ["City", sel.city || "—"],
                 ["Travel date", sel.travel_date || "—"],
                 ["Travellers", String(sel.travellers)],
-                ["Quoted", sel.quoted_total !== null ? pkr(sel.quoted_total) : "Needs quote"],
+                ["Quoted (est.)", sel.quoted_total !== null ? usd(Number(sel.quoted_total)) : "Needs quote"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-3">
                   <dt className="text-slate-400">{k}</dt>
@@ -284,7 +286,7 @@ function Countries() {
   }, []);
 
   const shown = useMemo(() => list.filter((c) => c.name.toLowerCase().includes(q.toLowerCase())), [list, q]);
-  const unpriced = list.filter((c) => c.active && c.types.some((t) => t.govFee === null || t.serviceFee === null)).length;
+  const unpriced = list.filter((c) => c.active && c.types.some((t) => !t.fee)).length;
 
   async function save() {
     if (!edit) return;
@@ -293,7 +295,7 @@ function Countries() {
     const res = await fetch("/api/visa/countries", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug: edit.slug, data: edit }),
+      body: JSON.stringify({ slug: edit.slug, data: clean(edit) }),
     });
     const d = await res.json();
     setSaving(false);
@@ -301,9 +303,11 @@ function Countries() {
       setMsg({ ok: false, text: d.error || "Save failed" });
       return;
     }
+    const saved = clean(edit);
+    setEdit(saved);
     setList((l) => {
-      const i = l.findIndex((c) => c.slug === edit.slug);
-      return i >= 0 ? l.map((c) => (c.slug === edit.slug ? edit : c)) : [...l, edit];
+      const i = l.findIndex((c) => c.slug === saved.slug);
+      return i >= 0 ? l.map((c) => (c.slug === saved.slug ? saved : c)) : [...l, saved];
     });
     setIsNew(false);
     setMsg({ ok: true, text: "Saved — live on the website within a few minutes." });
@@ -312,7 +316,15 @@ function Countries() {
   const upd = (patch: Partial<VisaCountry>) => setEdit((e) => (e ? { ...e, ...patch } : e));
   const updType = (i: number, patch: Partial<VisaType>) =>
     setEdit((e) => (e ? { ...e, types: e.types.map((t, j) => (j === i ? { ...t, ...patch } : t)) } : e));
-  const money = (v: string) => (v.trim() === "" ? null : Math.max(0, Math.round(Number(v.replace(/[^\d.]/g, ""))) || 0));
+  const num = (v: string) => (v.trim() === "" ? null : Math.max(0, Number(v.replace(/[^\d.]/g, "")) || 0));
+  // lines are kept as typed while editing (so Enter works) and tidied on save
+  const lines = (v: string) => v.split("\n");
+  const clean = (c: VisaCountry): VisaCountry => ({
+    ...c,
+    documents: c.documents.map((l) => l.trim()).filter(Boolean),
+    notes: c.notes.map((l) => l.trim()).filter(Boolean),
+    sources: c.sources.map((l) => l.trim()).filter(Boolean),
+  });
 
   if (loading) return <Spinner />;
 
@@ -321,7 +333,7 @@ function Countries() {
       {!tableExists && <MigrationNote />}
       {unpriced > 0 && (
         <div className="mb-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-[13px] text-amber-800">
-          {unpriced} active {unpriced === 1 ? "country has" : "countries have"} visa types without fees — the website shows &quot;Quote on WhatsApp&quot; for those. Fill in both the embassy fee and service fee to show a price.
+          {unpriced} active {unpriced === 1 ? "country has" : "countries have"} visa types without a confirmed government fee — the website shows &quot;On quote&quot; for those. Every visa adds the USD service fee automatically.
         </div>
       )}
       <div className="grid grid-cols-1 xl:grid-cols-[360px_1fr] gap-5 items-start">
@@ -341,7 +353,7 @@ function Countries() {
           </div>
           <ul className="max-h-[70vh] overflow-auto">
             {shown.map((c) => {
-              const missing = c.types.some((t) => t.govFee === null || t.serviceFee === null);
+              const missing = c.types.some((t) => !t.fee);
               return (
                 <li key={c.slug}>
                   <button
@@ -404,6 +416,10 @@ function Countries() {
                   <label className={lbl}>Processing time</label>
                   <input className={field} value={edit.processing} onChange={(e) => upd({ processing: e.target.value })} placeholder="3–5 working days" />
                 </div>
+                <div className="sm:col-span-2 lg:col-span-4">
+                  <label className={lbl}>Timing details (shown on the country page)</label>
+                  <input className={field} value={edit.processingNote ?? ""} onChange={(e) => upd({ processingNote: e.target.value || undefined })} />
+                </div>
                 <div>
                   <label className={lbl}>Sort order</label>
                   <input className={field} type="number" value={edit.sort} onChange={(e) => upd({ sort: Number(e.target.value) || 0 })} />
@@ -414,19 +430,23 @@ function Countries() {
                 <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={edit.active} onChange={(e) => upd({ active: e.target.checked })} /> Show on website</label>
                 <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={edit.popular} onChange={(e) => upd({ popular: e.target.checked })} /> Popular</label>
                 <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={edit.urgent} onChange={(e) => upd({ urgent: e.target.checked })} /> Offer urgent</label>
+                <label className="flex items-center gap-2">
+                  Service fee (USD)
+                  <input className={`${field} w-[90px]`} value={edit.serviceFeeUsd} onChange={(e) => upd({ serviceFeeUsd: num(e.target.value) ?? SERVICE_FEE_USD })} />
+                </label>
                 {edit.urgent && (
                   <label className="flex items-center gap-2">
-                    Urgent fee (PKR)
-                    <input className={`${field} w-[120px]`} value={edit.urgentFee ?? ""} onChange={(e) => upd({ urgentFee: money(e.target.value) })} />
+                    Urgent extra (USD)
+                    <input className={`${field} w-[90px]`} value={edit.urgentFeeUsd ?? ""} placeholder="quote" onChange={(e) => upd({ urgentFeeUsd: num(e.target.value) })} />
                   </label>
                 )}
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-[13px] font-bold text-[#1E293B]">Visa types & fees (PKR, per traveller)</div>
+                  <div className="text-[13px] font-bold text-[#1E293B]">Visa types & official government fees (per traveller)</div>
                   <button
-                    onClick={() => upd({ types: [...edit.types, { name: "New visa type", purpose: "", govFee: null, serviceFee: null }] })}
+                    onClick={() => upd({ types: [...edit.types, { name: "New visa type", purpose: "", fee: null }] })}
                     className="text-[12px] font-semibold text-[#2B7CC4] bg-transparent border-none cursor-pointer"
                   >
                     + Add type
@@ -444,12 +464,26 @@ function Countries() {
                         <input className={field} value={t.purpose} onChange={(e) => updType(i, { purpose: e.target.value })} />
                       </div>
                       <div>
-                        <label className={lbl}>Embassy fee</label>
-                        <input className={field} value={t.govFee ?? ""} placeholder="—" onChange={(e) => updType(i, { govFee: money(e.target.value) })} />
+                        <label className={lbl}>Govt. fee (blank = quote)</label>
+                        <input
+                          className={field}
+                          value={t.fee?.amount ?? ""}
+                          placeholder="—"
+                          onChange={(e) => {
+                            const amount = num(e.target.value);
+                            updType(i, { fee: amount === null ? null : { amount, currency: t.fee?.currency || "USD" } });
+                          }}
+                        />
                       </div>
                       <div>
-                        <label className={lbl}>Service fee</label>
-                        <input className={field} value={t.serviceFee ?? ""} placeholder="—" onChange={(e) => updType(i, { serviceFee: money(e.target.value) })} />
+                        <label className={lbl}>Currency</label>
+                        <input
+                          className={field}
+                          value={t.fee?.currency ?? "USD"}
+                          maxLength={3}
+                          disabled={!t.fee}
+                          onChange={(e) => t.fee && updType(i, { fee: { ...t.fee, currency: e.target.value.toUpperCase() } })}
+                        />
                       </div>
                       <div>
                         <label className={lbl}>Validity</label>
@@ -459,9 +493,17 @@ function Countries() {
                         <label className={lbl}>Stay</label>
                         <input className={field} value={t.stay ?? ""} onChange={(e) => updType(i, { stay: e.target.value || undefined })} />
                       </div>
+                      <div>
+                        <label className={lbl}>Entries</label>
+                        <input className={field} value={t.entries ?? ""} onChange={(e) => updType(i, { entries: e.target.value || undefined })} />
+                      </div>
+                      <div className="col-span-2 lg:col-span-4">
+                        <label className={lbl}>Fee note (extra charges, child rate…)</label>
+                        <input className={field} value={t.feeNote ?? ""} onChange={(e) => updType(i, { feeNote: e.target.value || undefined })} />
+                      </div>
                       <div className="col-span-2 flex items-end justify-between gap-2">
                         <span className="text-[12px] text-slate-500 pb-2">
-                          Total: {t.govFee !== null && t.serviceFee !== null ? pkr(t.govFee + t.serviceFee) : "quote"}
+                          {t.fee ? `${fmtMoney(t.fee.amount, t.fee.currency)} + ${usd(edit.serviceFeeUsd)}` : "Govt. fee on quote"}
                         </span>
                         {edit.types.length > 1 && (
                           <button
@@ -479,12 +521,16 @@ function Countries() {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div>
-                  <label className={lbl}>Extra documents (one per line — added to the standard list)</label>
-                  <textarea rows={5} className={field} value={edit.extraDocs.join("\n")} onChange={(e) => upd({ extraDocs: e.target.value.split("\n").filter((l) => l.trim()) })} />
+                  <label className={lbl}>Required documents (one per line — empty uses a generic list)</label>
+                  <textarea rows={8} className={field} value={edit.documents.join("\n")} onChange={(e) => upd({ documents: lines(e.target.value) })} />
                 </div>
                 <div>
                   <label className={lbl}>Important notes (one per line — shown in a yellow box)</label>
-                  <textarea rows={5} className={field} value={edit.notes.join("\n")} onChange={(e) => upd({ notes: e.target.value.split("\n").filter((l) => l.trim()) })} />
+                  <textarea rows={8} className={field} value={edit.notes.join("\n")} onChange={(e) => upd({ notes: lines(e.target.value) })} />
+                </div>
+                <div className="lg:col-span-2">
+                  <label className={lbl}>Official sources (one link per line — shown on the page)</label>
+                  <textarea rows={3} className={field} value={edit.sources.join("\n")} onChange={(e) => upd({ sources: lines(e.target.value) })} />
                 </div>
               </div>
 
