@@ -2,15 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { REGIONS, fromUsd, pkr, routeOpen, usd, type Holding, type Rates, type VisaCountry } from "@/lib/visa";
+import { REGIONS, easierRoutesFor, fromUsd, pkr, usd, type Holding, type Rates, type VisaCountry } from "@/lib/visa";
 import { Flag, KindStamp, Rubber, useHoldings } from "@/components/visa/VisaParts";
 
 const TABS = ["Popular", "All", ...REGIONS] as const;
 
 /** Non-standard routes this traveller already qualifies for (e.g. Turkey eVisa with a UK visa). */
 export function easierRoutes(c: VisaCountry, held: Holding[]) {
-  if (!held.length) return [];
-  return c.routes.filter((r) => !r.main && r.requiresAny.length > 0 && routeOpen(r, held));
+  return easierRoutesFor(c.routes, held);
 }
 
 export function DestinationCard({ c, rates, held = [] }: { c: VisaCountry; rates: Rates; held?: Holding[] }) {
