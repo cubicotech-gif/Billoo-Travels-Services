@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CheckIcon } from "@/components/ui/Icons";
 import type { DocGroup } from "@/lib/visa";
 
 /** Grouped, tickable document checklist — progress is remembered on this device. */
@@ -33,63 +34,51 @@ export default function DocChecklist({ groups, storageKey }: { groups: DocGroup[
 
   return (
     <div>
-      <div className="flex items-center gap-4 mb-6">
-        <div className="flex-1 h-[6px]" style={{ background: "var(--paper-3)" }}>
-          <div className="h-full transition-all" style={{ width: `${pct}%`, background: "var(--ok)" }} />
+      <div className="flex items-center gap-3 mb-5">
+        <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
         </div>
-        <span className="f-mono text-[12px] whitespace-nowrap" style={{ color: "var(--ink-2)" }}>
-          {ready} / {ids.length} ready
+        <span className="text-[12px] font-semibold text-slate-500 whitespace-nowrap">
+          {ready} of {ids.length} ready
         </span>
       </div>
 
-      <div className="space-y-8">
-        {groups.map((g, gi) => (
-          <section key={g.group}>
-            <h4 className="f-mono flex items-baseline gap-3 text-[11.5px] uppercase tracking-[0.18em] m-0 mb-3 pb-2 border-b-2" style={{ color: "var(--ink)", borderColor: "var(--ink)" }}>
-              <span style={{ color: "var(--ink-3)" }}>{String.fromCharCode(65 + gi)}.</span>
-              {g.group}
-              <span className="ml-auto" style={{ color: "var(--ink-3)" }}>
+      <div className="space-y-6">
+        {groups.map((g) => (
+          <div key={g.group}>
+            <div className="flex items-center justify-between mb-2">
+              <h4 className="font-heading text-[14px] font-semibold text-midnight m-0">{g.group}</h4>
+              <span className="text-[11px] text-slate-400">
                 {g.items.filter((it) => done[`${g.group}::${it.name}`]).length}/{g.items.length}
               </span>
-            </h4>
-            <ul className="list-none p-0 m-0">
-              {g.items.map((it, ii) => {
+            </div>
+            <ul className="list-none p-0 m-0 space-y-2">
+              {g.items.map((it) => {
                 const id = `${g.group}::${it.name}`;
                 const on = !!done[id];
                 return (
-                  <li key={id} className="border-b border-dashed vj-rule">
+                  <li key={id}>
                     <button
                       type="button"
                       onClick={() => toggle(id)}
                       aria-pressed={on}
-                      className="w-full grid grid-cols-[22px_1fr_auto] gap-3 py-3 text-left bg-transparent border-none cursor-pointer"
+                      className={`w-full flex gap-3 text-left rounded-xl border px-4 py-3 cursor-pointer transition-colors ${
+                        on ? "border-emerald-200 bg-emerald-50/60" : "border-slate-200 bg-white hover:border-accent/40"
+                      }`}
                     >
-                      <span className="vj-check mt-0.5" style={on ? { background: "var(--ok)", borderColor: "var(--ok)" } : undefined}>
-                        {on && (
-                          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                            <path d="M2 6.5 5 9l5-6" fill="none" stroke="#fff" strokeWidth="2" />
-                          </svg>
-                        )}
+                      <span className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center mt-0.5 ${on ? "bg-emerald-500 border-emerald-500" : "border-slate-300 bg-white"}`}>
+                        {on && <CheckIcon size={11} color="#fff" />}
                       </span>
-                      <span>
-                        <span className="block text-[14.5px] leading-snug" style={{ color: "var(--ink)", textDecoration: on ? "line-through" : "none", textDecorationColor: "var(--ink-3)" }}>
-                          {it.name}
-                        </span>
-                        {it.detail && (
-                          <span className="block text-[13px] leading-relaxed mt-1" style={{ color: "var(--ink-2)" }}>
-                            {it.detail}
-                          </span>
-                        )}
-                      </span>
-                      <span className="f-mono text-[10.5px] pt-1" style={{ color: "var(--ink-3)" }}>
-                        {String.fromCharCode(65 + gi)}{ii + 1}
+                      <span className="min-w-0">
+                        <span className={`block text-[14px] leading-snug ${on ? "text-slate-500 line-through" : "text-ink"}`}>{it.name}</span>
+                        {it.detail && <span className="block text-[12.5px] leading-relaxed text-slate-500 mt-1">{it.detail}</span>}
                       </span>
                     </button>
                   </li>
                 );
               })}
             </ul>
-          </section>
+          </div>
         ))}
       </div>
     </div>

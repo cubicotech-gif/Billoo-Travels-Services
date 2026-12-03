@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { flagUrl, HOLDINGS, KIND_INFO, type Holding, type RouteKind } from "@/lib/visa";
+import { flagUrl, HOLDINGS, KIND_INFO, VISA_BRAND, type Holding, type RouteKind } from "@/lib/visa";
+import { ChevronDownIcon } from "@/components/ui/Icons";
 
 export function Flag({ code, name, size = 28 }: { code: string; name: string; size?: number }) {
   return (
@@ -10,75 +11,61 @@ export function Flag({ code, name, size = 28 }: { code: string; name: string; si
       src={flagUrl(code, size > 40 ? 160 : 80)}
       alt={`${name} flag`}
       width={size}
-      height={Math.round(size * 0.68)}
+      height={Math.round(size * 0.7)}
       loading="lazy"
-      className="object-cover shrink-0"
-      style={{ width: size, height: Math.round(size * 0.68), boxShadow: "0 0 0 1px rgba(23,34,58,0.12)" }}
+      className="rounded-[4px] object-cover shadow-[0_0_0_1px_rgba(15,23,42,0.08)] shrink-0"
+      style={{ width: size, height: Math.round(size * 0.7) }}
     />
   );
 }
 
-/** Rubber-stamp label. `tilt` in degrees; `thump` animates it landing. */
-export function Rubber({
-  children,
-  tone = "ink",
-  tilt = 0,
-  thump = false,
-  className = "",
-}: {
-  children: React.ReactNode;
-  tone?: "ok" | "no" | "blue" | "amber" | "ink";
-  tilt?: number;
-  thump?: boolean;
-  className?: string;
-}) {
+export function KindBadge({ kind }: { kind: RouteKind }) {
   return (
-    <span
-      className={`vj-rubber ${tone} ${thump ? "vj-thump" : ""} ${className}`}
-      style={{ transform: `rotate(${tilt}deg)`, ["--r" as string]: `${tilt}deg` }}
-    >
-      {children}
+    <span className={`inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-md border ${KIND_INFO[kind].tone}`}>
+      {KIND_INFO[kind].label}
     </span>
   );
 }
 
-export function KindStamp({ kind, tilt = -3, className = "" }: { kind: RouteKind; tilt?: number; className?: string }) {
+/** "VisaJet by Billoo" wordmark */
+export function VisaJetMark({ light = false }: { light?: boolean }) {
   return (
-    <Rubber tone={KIND_INFO[kind].stamp as "ok"} tilt={tilt} className={`text-[10px] ${className}`}>
-      {KIND_INFO[kind].label}
-    </Rubber>
-  );
-}
-
-/** "VisaJet by Billoo" wordmark — foil on dark, ink on paper */
-export function VisaJetMark({ light = false, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
-  const big = size === "lg";
-  return (
-    <span className="inline-flex items-center gap-2.5">
-      <svg width={big ? 34 : 26} height={big ? 34 : 26} viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke={light ? "#c9a45c" : "#17223a"} strokeWidth="1.5" />
-        <circle cx="20" cy="20" r="14.5" fill="none" stroke={light ? "#c9a45c" : "#17223a"} strokeWidth="0.75" strokeDasharray="1.5 2.2" />
-        <path d="M27.5 13.2 22 18.4l-9.1-2.4-1.5 1.4 7.2 4-3.4 3.6-2.7-.5-1.1 1.1 3.3 1.7 1.7 3.3 1.1-1.1-.5-2.7 3.6-3.4 4 7.2 1.4-1.5-2.4-9.1 5.2-5.5c.8-.9.8-2 .2-2.6-.6-.6-1.7-.6-2.6.2Z" fill={light ? "#c9a45c" : "#17223a"} />
-      </svg>
+    <span className="inline-flex items-center gap-2">
+      <span className="w-8 h-8 rounded-[9px] bg-gradient-to-br from-accent-bright to-accent-dark flex items-center justify-center shadow-[0_4px_14px_rgba(77,163,232,0.4)]">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+        </svg>
+      </span>
       <span className="leading-none">
-        <span className={`f-serif font-semibold tracking-tight ${big ? "text-[26px]" : "text-[19px]"} ${light ? "vj-foil" : ""}`} style={light ? undefined : { color: "var(--ink)" }}>
-          VisaJet
+        <span className={`font-heading font-bold text-[17px] tracking-tight ${light ? "text-white" : "text-midnight"}`}>
+          {VISA_BRAND.name}
         </span>
-        <span className={`f-mono ml-2 uppercase tracking-[0.2em] ${big ? "text-[11px]" : "text-[9.5px]"}`} style={{ color: light ? "var(--gold-soft)" : "var(--ink-3)" }}>
-          by Billoo
-        </span>
+        <span className={`font-display italic text-[13px] ml-1.5 ${light ? "text-accent-soft" : "text-accent"}`}>{VISA_BRAND.by}</span>
       </span>
     </span>
   );
 }
 
-/** Mono overline with a short rule — "§ 02 · DESTINATIONS" */
-export function Overline({ n, children, light = false }: { n?: string; children: React.ReactNode; light?: boolean }) {
+export function FaqList({ items }: { items: { q: string; a: string }[] }) {
+  const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="f-mono flex items-center gap-3 text-[11px] uppercase tracking-[0.22em]" style={{ color: light ? "var(--gold-soft)" : "var(--ink-3)" }}>
-      {n && <span>§ {n}</span>}
-      <span className="w-8 h-px" style={{ background: light ? "var(--gold)" : "var(--rule)" }} />
-      <span>{children}</span>
+    <div className="divide-y divide-slate-200 border-y border-slate-200">
+      {items.map((f, i) => (
+        <div key={f.q}>
+          <button
+            type="button"
+            onClick={() => setOpen(open === i ? null : i)}
+            aria-expanded={open === i}
+            className="w-full flex items-center justify-between gap-4 py-5 text-left bg-transparent border-none cursor-pointer"
+          >
+            <span className="font-heading text-[15px] font-semibold text-midnight">{f.q}</span>
+            <span className={`transition-transform ${open === i ? "rotate-180" : ""}`}>
+              <ChevronDownIcon />
+            </span>
+          </button>
+          {open === i && <p className="pb-5 -mt-1 text-[14px] leading-relaxed text-slate-500 max-w-[720px]">{f.a}</p>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -114,18 +101,8 @@ export function useHoldings(): [Holding[], (h: Holding[]) => void] {
   return [held, save];
 }
 
-/** Chips for picking held visas / residence permits */
-export function HoldingPicker({
-  options,
-  held,
-  onChange,
-  dark = false,
-}: {
-  options: Holding[];
-  held: Holding[];
-  onChange: (h: Holding[]) => void;
-  dark?: boolean;
-}) {
+/** Chips for picking visas / residence permits the traveller already holds */
+export function HoldingPicker({ options, held, onChange, dark = false }: { options: Holding[]; held: Holding[]; onChange: (h: Holding[]) => void; dark?: boolean }) {
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((h) => {
@@ -136,64 +113,26 @@ export function HoldingPicker({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(on ? held.filter((x) => x !== h) : [...held, h])}
-            className="f-mono inline-flex items-center gap-2 px-3 py-2 text-[12px] cursor-pointer transition-colors"
-            style={{
-              border: `1.5px ${on ? "solid" : "dashed"} ${on ? (dark ? "var(--gold)" : "var(--ok)") : dark ? "rgba(227,204,148,0.4)" : "var(--rule)"}`,
-              background: on ? (dark ? "rgba(201,164,92,0.14)" : "rgba(31,106,80,0.08)") : "transparent",
-              color: on ? (dark ? "var(--gold-soft)" : "var(--ok)") : dark ? "rgba(244,239,228,0.75)" : "var(--ink-2)",
-              borderRadius: 3,
-            }}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-heading text-[13px] font-medium border cursor-pointer transition-colors ${
+              on
+                ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                : dark
+                ? "bg-white/[0.06] border-white/15 text-white/75 hover:bg-white/[0.12]"
+                : "bg-white border-slate-200 text-slate-600 hover:border-accent hover:text-accent"
+            }`}
           >
-            <span className="w-3 h-3 inline-flex items-center justify-center" style={{ border: "1.5px solid currentColor", borderRadius: 1 }}>
-              {on && <span className="w-1.5 h-1.5" style={{ background: "currentColor" }} />}
+            <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${on ? "bg-emerald-500 text-white" : dark ? "border border-white/30" : "border border-slate-300"}`}>
+              {on ? "✓" : ""}
             </span>
             {HOLDINGS[h]}
           </button>
         );
       })}
       {held.length > 0 && (
-        <button type="button" onClick={() => onChange([])} className="f-mono text-[11px] underline bg-transparent border-none cursor-pointer px-2" style={{ color: dark ? "rgba(244,239,228,0.55)" : "var(--ink-3)" }}>
-          clear
+        <button type="button" onClick={() => onChange([])} className={`text-[12px] underline bg-transparent border-none cursor-pointer px-2 ${dark ? "text-white/50" : "text-slate-400"}`}>
+          Clear
         </button>
       )}
-    </div>
-  );
-}
-
-export function FaqList({ items }: { items: { q: string; a: string }[] }) {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <ol className="list-none p-0 m-0 border-t-2" style={{ borderColor: "var(--ink)" }}>
-      {items.map((f, i) => (
-        <li key={f.q} className="border-b" style={{ borderColor: "var(--rule)" }}>
-          <button
-            type="button"
-            onClick={() => setOpen(open === i ? null : i)}
-            aria-expanded={open === i}
-            className="w-full grid grid-cols-[44px_1fr_20px] items-baseline gap-3 py-5 text-left bg-transparent border-none cursor-pointer"
-          >
-            <span className="f-mono text-[12px]" style={{ color: "var(--ink-3)" }}>Q.{String(i + 1).padStart(2, "0")}</span>
-            <span className="f-serif text-[18px] font-medium" style={{ color: "var(--ink)" }}>{f.q}</span>
-            <span className="f-mono text-[16px]" style={{ color: "var(--ink-3)" }}>{open === i ? "−" : "+"}</span>
-          </button>
-          {open === i && (
-            <p className="pl-[56px] pr-8 pb-6 -mt-1 text-[15px] leading-relaxed m-0" style={{ color: "var(--ink-2)" }}>
-              {f.a}
-            </p>
-          )}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** Dotted-leader line: label ........ value */
-export function Leader({ label, value, strong = false }: { label: React.ReactNode; value: React.ReactNode; strong?: boolean }) {
-  return (
-    <div className={`flex items-end gap-2 py-1.5 ${strong ? "text-[15px]" : "text-[13.5px]"}`}>
-      <span style={{ color: strong ? "var(--ink)" : "var(--ink-2)", fontWeight: strong ? 600 : 400 }}>{label}</span>
-      <span className="vj-leader" />
-      <span className="f-mono text-right" style={{ color: "var(--ink)", fontWeight: strong ? 600 : 500 }}>{value}</span>
     </div>
   );
 }
